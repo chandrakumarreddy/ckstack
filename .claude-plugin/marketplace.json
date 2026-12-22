@@ -7,14 +7,17 @@
     {
       "name": "ckstack",
       "source": "./",
-      "description": "Build interactive offline courses, explain code, find root causes, and execute plans in parallel.",
+      "description": "Skills that take any task to a checked result: scope, research, design, fix, review and verify. Also builds offline courses, explains code, finds root causes, and executes plans in parallel.",
       "category": "education",
       "tags": [
         "course",
         "learning",
-        "teaching"
+        "teaching",
+        "debugging",
+        "code-review",
+        "verification"
       ]
     }
   ],
-  "description": "Agent skills for building courses, explaining code, finding root causes, and executing plans in parallel."
+  "description": "Skills that take any task to a checked result: scope, research, design, fix, review and verify. Also builds offline courses, explains code, finds root causes, and executes plans in parallel."
 }

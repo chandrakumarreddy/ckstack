@@ -4,6 +4,24 @@
 
 Skills for your AI coding assistant.
 
+Start with **solve**. Give it any task and it sets a finish line, picks the skills it needs, and checks the result.
+
+| Skill | What it does |
+| --- | --- |
+| `solve` | Takes any task from a rough request to a checked result, using the other skills as needed. |
+| `brief` | Turns a rough request into a brief an expert could act on. |
+| `research` | Answers a question from primary sources, with each important claim checked. |
+| `blueprint` | Compares two designs against real use cases before any code is written. |
+| `unblock` | Finds where a "can't be done" is really enforced, and a way through if there is one. |
+| `fix` | Reproduces a bug, proves its cause, fixes it, and looks for the same bug elsewhere. |
+| `redteam` | Tries to break a change before it ships, and reports only what it can show. |
+| `prove` | Checks every requirement against the real result: PASS, FAIL or NOT VERIFIED. |
+| `trim` | Makes code or writing simpler without changing what it does. |
+| `never-again` | Turns a repeated mistake into something the project prevents. |
+| `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
+
+Four larger skills go deeper on one job:
+
 - **course-builder** makes a full course on any subject. You name a topic, or hand it a PDF or a web link, and you get lessons, quizzes and practice exercises in one file that opens in your browser.
 - **learn** explains code in plain words. Point it at a project, a feature or a change and it tells you what it is, how it works and why it was built that way.
 - **interrogate** investigates why a system gives missing, wrong or slow results, then writes a plan to fix it.
@@ -38,7 +56,7 @@ If you use Claude Code, you can run these two lines inside it instead:
 /plugin install ckstack@ckstack
 ```
 
-Either way you get everything: `course-builder`, `learn`, `interrogate`, `parallel-swarm-execution`, and three small helpers that `learn` relies on.
+Either way you get every skill above, and three small helpers that `learn` relies on.
 
 **Step 2. Install two free tools that course-builder needs.**
 
@@ -64,9 +82,20 @@ npx skills add chandrakumarreddy/ckstack --skill learn --skill how --skill why -
 
 By hand: download this repo and copy the folders inside `skills/` into your assistant's skills folder.
 
-In Claude Code the plugin route names the skills `/ckstack:course-builder` and `/ckstack:learn`.
+In Claude Code the plugin route puts `ckstack:` before each name, such as `/ckstack:solve` and `/ckstack:learn`.
 
 </details>
+
+## Solve a task
+
+```
+solve: customers are charged twice when they refresh the checkout page
+solve: move our image uploads to the new storage service
+redteam: the changes on this branch
+unblock: the docs say this library can't stream responses
+```
+
+`solve` goes ahead with work that can be undone. It asks before it deletes data, deploys, messages people or spends money.
 
 ## Make a course
 

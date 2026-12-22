@@ -1,7 +1,7 @@
 {
   "name": "ckstack",
-  "version": "0.1.0",
-  "description": "Agent skills that build interactive offline courses, explain any codebase plainly, find root causes, and execute plans in parallel.",
+  "version": "0.2.0",
+  "description": "Skills that take any task to a checked result: scope, research, design, fix, review and verify. Also builds offline courses, explains code, finds root causes, and executes plans in parallel.",
   "license": "MIT",
   "keywords": [
     "course",
@@ -11,7 +11,11 @@
     "education",
     "agent-skills",
     "quiz",
-    "codebase-explanation"
+    "codebase-explanation",
+    "debugging",
+    "code-review",
+    "verification",
+    "research"
   ],
   "author": {
     "name": "chandrakumarreddy"

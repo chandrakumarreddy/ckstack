@@ -15,7 +15,7 @@ The skill must:
 - Execute independent work concurrently.
 - Keep dependent work in a sequential execution queue.
 - Use isolated Git worktrees and dedicated branches for independent implementation workstreams.
-- Maintain one coordinating session responsible for planning, allocation, orchestration, and integration.
+- Maintain one coordinating agent responsible for planning, allocation, orchestration, and integration.
 - Integrate completed work incrementally.
 - Validate the final integrated implementation before declaring completion.
 
@@ -54,7 +54,7 @@ Identify:
 - Work that must execute sequentially.
 - Shared files that could create conflicts.
 - Architectural decisions that need coordination.
-- Work that should remain with the coordinating session.
+- Work that should remain with the coordinating agent.
 
 Do not create artificial workstreams simply to increase parallelism.
 
@@ -110,19 +110,19 @@ Use the available agent types and capabilities rather than assigning every agent
 - Use dozens of specialized subagents when the task genuinely benefits from that level of parallelism.
 - Scale the swarm based on the number of independent work units and available execution capacity.
 - Do not spawn multiple agents to investigate or implement the same thing without a specific reason.
-- Avoid unnecessary sessions and worktrees.
+- Avoid unnecessary agents and worktrees.
 - Prefer multiple agents collaborating within an appropriately scoped workstream when their work can safely share the same workspace.
 - Keep dependent tasks in a queue instead of spawning agents that will spend time waiting.
 
-**Important distinction:** Agent count and implementation session count are different. Do not create one Git worktree per subagent.
+**Important distinction:** Agent count and workstream count are different. Do not create one Git worktree per subagent.
 
-## 4. Establish a coordinating session
+## 4. Establish a coordinating agent
 
-The coordinating session is the central orchestrator.
+The coordinating agent is the main agent running this skill. It starts every other agent as a subagent with the Agent tool, never as a separate Claude Code session.
 
 It must:
 - Own the execution graph.
-- Assign workstreams to implementation sessions, each with one session lead.
+- Assign each workstream to one lead agent.
 - Spawn and coordinate specialized subagents.
 - Track dependencies and execution status.
 - Maintain ownership of shared interfaces and integration decisions.
@@ -133,7 +133,7 @@ It must:
 - Run final validation.
 - Produce the consolidated report.
 
-The coordinating session must not delegate away responsibility for the final result.
+The coordinating agent must not delegate away responsibility for the final result.
 
 Maintain an execution tracker with:
 
@@ -141,7 +141,7 @@ Maintain an execution tracker with:
 |---|---|
 | Workstream | Unique workstream identifier |
 | Objective | Expected outcome |
-| Owner | Assigned session or agent |
+| Owner | Assigned lead agent |
 | Dependencies | Required preceding work |
 | Worktree | Isolated workspace |
 | Branch | Dedicated Git branch |
@@ -157,7 +157,7 @@ Update the tracker as work progresses.
 
 Use Git worktrees for independent implementation workstreams.
 
-Each independent implementation session must have:
+Each independent workstream must have:
 - Its own worktree.
 - Its own dedicated branch.
 - A clearly defined file and module ownership boundary.
@@ -166,9 +166,9 @@ Use the branch convention:
 
 `parallel/<workstream-name>`
 
-Minimize the number of worktrees. Multiple specialized agents may collaborate within a workstream's session when their responsibilities are compatible.
+Minimize the number of worktrees. Multiple specialized agents may collaborate within a workstream when their responsibilities are compatible.
 
-When agents share a worktree, only the session lead stages and commits. The other agents edit their assigned files and report back.
+When agents share a worktree, only the lead agent stages and commits. The other agents edit their assigned files and report back.
 
 Before creating worktrees:
 1. Inspect the current Git branch.
@@ -182,7 +182,7 @@ A new worktree starts from a commit and does not contain uncommitted changes. If
 Never:
 - Reset or discard the user's existing changes.
 - Force-push.
-- Overwrite another session's work.
+- Overwrite another agent's work.
 - Modify files outside the assigned scope without coordination.
 - Reuse a worktree that contains unrelated changes.
 - Delete a worktree before its commits are safely integrated.
@@ -213,9 +213,9 @@ They must follow existing project conventions and avoid unnecessary refactoring.
 - Assign one clear owner to each implementation area.
 - Avoid assigning multiple agents to modify the same files.
 - When shared-file changes are unavoidable, coordinate the ownership and sequence explicitly.
-- An agent that needs a change in another workstream's files must stop and report it to the coordinating session, which decides who makes the change and when.
+- An agent that needs a change in another workstream's files must stop and report it to the coordinating agent, which decides who makes the change and when.
 - Agents must not independently redesign shared architecture or API contracts.
-- Escalate decisions that affect multiple workstreams to the coordinating session.
+- Escalate decisions that affect multiple workstreams to the coordinating agent.
 
 ## 7. Execute independent work concurrently
 
@@ -230,7 +230,7 @@ Within each workstream, agents should:
 - Add or update relevant tests.
 - Run affected tests.
 - Inspect their actual diff.
-- Report results to the coordinating session.
+- Report results to the coordinating agent.
 
 Use test-first development for behavior changes:
 1. Add or identify a failing acceptance or regression test.
@@ -269,9 +269,9 @@ Use this format:
 
 A completed report must include actual verification results.
 
-Never mark a workstream completed based on its report alone. The coordinating session must inspect the actual diff, rerun the affected tests, and check the acceptance criteria first.
+Never mark a workstream completed based on its report alone. The coordinating agent must inspect the actual diff, rerun the affected tests, and check the acceptance criteria first.
 
-If an agent is blocked, the coordinating session must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued.
+If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued.
 
 ## 9. Integrate completed work incrementally
 
@@ -279,7 +279,7 @@ Do not wait for every workstream to finish. Integrate each one as soon as it is 
 
 - Merge in dependency order.
 - Verify each branch before merging. Never merge incomplete work.
-- Keep the integration workspace owned by the coordinating session.
+- Keep the integration workspace owned by the coordinating agent.
 - Resolve conflicts deliberately. Never blindly accept one side.
 - Run the affected regression tests after each merge.
 - If a merge breaks tests, fix it before merging anything else.

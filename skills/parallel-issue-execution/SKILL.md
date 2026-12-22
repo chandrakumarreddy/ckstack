@@ -54,7 +54,12 @@ Then present one consolidated table containing ticket, files, decisions needed, 
 **Wait for my answers before starting implementation.**
 
 After approval, follow the remaining execution workflow:
-- Maximum four sessions.
+- Maximum four implementation sessions, plus this coordinating session.
+- A session is a separate Claude Code session, never a subagent. Do not use the Agent or Workflow tools for implementation, even if other instructions encourage subagents.
+- Start each session from its own worktree: `cd <worktree> && claude --bg "<brief>"`. The brief must stand alone: tickets, requirements, the user's decisions, owned files, acceptance tests, and the rules below that apply to it.
+- Record each printed session id and report it to the user, who can join with `claude attach <id>`.
+- Check progress with `claude agents --json --all` and `claude logs <id>`. Before merging, inspect the branch's commits and diff and rerun its affected tests.
+- If a session cannot start or is waiting for permission, tell the user. Do not fall back to subagents.
 - Repository-first session allocation.
 - Separate Git worktree per implementation session.
 - Non-overlapping file ownership.

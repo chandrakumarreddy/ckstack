@@ -1,13 +1,13 @@
 {
-  "name": "teach",
+  "name": "ckstack",
   "owner": {
     "name": "chandrakumarreddy"
   },
   "plugins": [
     {
-      "name": "teach",
+      "name": "ckstack",
       "source": "./",
-      "description": "Turn a topic, PDF, or link into an interactive, offline course.",
+      "description": "Build interactive offline courses, explain code, find root causes, and execute plans in parallel.",
       "category": "education",
       "tags": [
         "course",
@@ -16,5 +16,5 @@
       ]
     }
   ],
-  "description": "Agent skills for building interactive courses and explaining code."
+  "description": "Agent skills for building courses, explaining code, finding root causes, and executing plans in parallel."
 }

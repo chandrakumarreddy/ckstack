@@ -1,7 +1,7 @@
 {
-  "name": "teach",
+  "name": "ckstack",
   "version": "0.1.0",
-  "description": "Agent skills that turn a topic, PDF, or link into an interactive, offline course, and explain any codebase plainly.",
+  "description": "Agent skills that build interactive offline courses, explain any codebase plainly, find root causes, and execute plans in parallel.",
   "license": "MIT",
   "keywords": [
     "course",
@@ -16,6 +16,6 @@
   "author": {
     "name": "chandrakumarreddy"
   },
-  "homepage": "https://github.com/chandrakumarreddy/teach-skill",
-  "repository": "https://github.com/chandrakumarreddy/teach-skill"
+  "homepage": "https://github.com/chandrakumarreddy/ckstack",
+  "repository": "https://github.com/chandrakumarreddy/ckstack"
 }

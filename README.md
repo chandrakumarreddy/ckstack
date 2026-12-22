@@ -1,11 +1,13 @@
-# teach
+# ckstack
 
-[![ci](https://github.com/chandrakumarreddy/teach-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/chandrakumarreddy/teach-skill/actions/workflows/ci.yml)
+[![ci](https://github.com/chandrakumarreddy/ckstack/actions/workflows/ci.yml/badge.svg)](https://github.com/chandrakumarreddy/ckstack/actions/workflows/ci.yml)
 
-Two add-ons for your AI coding assistant.
+Skills for your AI coding assistant.
 
 - **course-builder** makes a full course on any subject. You name a topic, or hand it a PDF or a web link, and you get lessons, quizzes and practice exercises in one file that opens in your browser.
 - **learn** explains code in plain words. Point it at a project, a feature or a change and it tells you what it is, how it works and why it was built that way.
+- **interrogate** investigates why a system gives missing, wrong or slow results, then writes a plan to fix it.
+- **parallel-swarm-execution** carries out an existing plan with many agents working at once in separate Git worktrees.
 
 ## What a course looks like
 
@@ -26,24 +28,24 @@ You need an AI coding assistant that supports "skills", such as Claude Code, Cur
 **Step 1. Add the skills.** Run this in a terminal. It asks which assistant you use.
 
 ```
-npx skills add chandrakumarreddy/teach-skill
+npx skills add chandrakumarreddy/ckstack
 ```
 
 If you use Claude Code, you can run these two lines inside it instead:
 
 ```
-/plugin marketplace add chandrakumarreddy/teach-skill
-/plugin install teach@teach
+/plugin marketplace add chandrakumarreddy/ckstack
+/plugin install ckstack@ckstack
 ```
 
-Either way you get everything: `course-builder`, `learn`, and three small helpers that `learn` relies on.
+Either way you get everything: `course-builder`, `learn`, `interrogate`, `parallel-swarm-execution`, and three small helpers that `learn` relies on.
 
 **Step 2. Install two free tools that course-builder needs.**
 
 - [uv](https://docs.astral.sh/uv/), which runs the course tool. Required.
 - [Node.js](https://nodejs.org), which lets the tool test the code in your lessons. Optional.
 
-`learn` needs nothing extra.
+The other skills need nothing extra.
 
 <details>
 <summary>Other ways to install</summary>
@@ -51,18 +53,18 @@ Either way you get everything: `course-builder`, `learn`, and three small helper
 Only the course builder:
 
 ```
-npx skills add chandrakumarreddy/teach-skill --skill course-builder
+npx skills add chandrakumarreddy/ckstack --skill course-builder
 ```
 
 Only `learn`, with its helpers:
 
 ```
-npx skills add chandrakumarreddy/teach-skill --skill learn --skill how --skill why --skill unslop
+npx skills add chandrakumarreddy/ckstack --skill learn --skill how --skill why --skill unslop
 ```
 
 By hand: download this repo and copy the folders inside `skills/` into your assistant's skills folder.
 
-In Claude Code the plugin route names the skills `/teach:course-builder` and `/teach:learn`.
+In Claude Code the plugin route names the skills `/ckstack:course-builder` and `/ckstack:learn`.
 
 </details>
 

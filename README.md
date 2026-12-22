@@ -21,6 +21,7 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
 | `interrogate` | Investigates why a system gives missing, wrong or slow results, then writes a plan to fix it. |
 | `parallel-swarm-execution` | Carries out an existing plan with many agents working at once in separate Git worktrees. |
+| `parallel-issue-execution` | Finds tickets in Slack and Linear, plans them in one table, then fixes them in up to four parallel sessions. |
 | `learn` | Explains a project, feature or change in plain words: what it is, how it works and why it was built that way. |
 | `course-builder` | Makes a full course on any subject, or from a PDF or web link, in one file that opens in your browser. |
 

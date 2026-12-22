@@ -19,13 +19,10 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `trim` | Makes code or writing simpler without changing what it does. |
 | `never-again` | Turns a repeated mistake into something the project prevents. |
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
-
-Four larger skills go deeper on one job:
-
-- **course-builder** makes a full course on any subject. You name a topic, or hand it a PDF or a web link, and you get lessons, quizzes and practice exercises in one file that opens in your browser.
-- **learn** explains code in plain words. Point it at a project, a feature or a change and it tells you what it is, how it works and why it was built that way.
-- **interrogate** investigates why a system gives missing, wrong or slow results, then writes a plan to fix it.
-- **parallel-swarm-execution** carries out an existing plan with many agents working at once in separate Git worktrees.
+| `interrogate` | Investigates why a system gives missing, wrong or slow results, then writes a plan to fix it. |
+| `parallel-swarm-execution` | Carries out an existing plan with many agents working at once in separate Git worktrees. |
+| `learn` | Explains a project, feature or change in plain words: what it is, how it works and why it was built that way. |
+| `course-builder` | Makes a full course on any subject, or from a PDF or web link, in one file that opens in your browser. |
 
 ## What a course looks like
 

@@ -235,10 +235,10 @@ and the module quiz).
 
 Required: `q` and `a`. `hint` is optional. The answer may contain markdown, including code.
 
-## Study plan & next steps (optional, course-level)
+## Study plan & next steps (course-level)
 
-Two optional top-level manifest fields make a course feel like a guided program. Include the
-study plan when the learner gave a time budget (hours/week, target duration).
+Two top-level manifest fields make a course feel like a guided program. Include next steps in
+every course, and the study plan only when the learner gave a time budget (hours/week, target duration).
 
 ```json
 "studyPlan": [
@@ -261,7 +261,10 @@ markdown. Inside JSON, write newlines in code as `\n`.
 **Runnable code** — put an `output` fence directly after any code fence. The viewer merges
 them into one card with a **Run** button that reveals the output. `js`/`javascript` blocks
 are editable and really execute (in a sandboxed worker, 3s limit); for them the `output`
-fence is optional and only used as a fallback.
+fence is only a fallback in the viewer. `validate` runs every JS block: it fails if the output
+differs or if a block without an `output` fence throws. It warns, without comparing, when the
+code uses the time or random numbers. Quizzes and other widgets may sit between the code and its
+output. Output printed more than 150 ms after the code starts is not seen, so keep delays short.
 
 ```python
 print(sum([1, 2, 3]))
@@ -295,16 +298,16 @@ Required: `q`, `answers` (≥1). Optional: `explain`.
 {"title": "Sum a list", "prompt": "Implement `sum(xs)` without using a loop.", "lang": "js", "starter": "const sum = xs => 0;", "hints": ["Think `reduce`.", "Start the accumulator at 0."], "solution": "const sum = xs => xs.reduce((a, b) => a + b, 0);", "explain": "A fold with identity 0.", "tests": [{"call": "sum([1,2])", "expect": 3}, {"call": "sum([])", "expect": 0}]}
 ```
 
-Required: `prompt`, `solution`. Optional: `title`, `lang`, `starter`, `hints`, `explain`, `expectedOutput`, `tests`. `expectedOutput` is shown for non-JS languages. `tests` are JS only: each `call` is an expression evaluated after the learner's code and compared to `expect` by JSON equality. `validate` runs `solution` against `tests` and fails if any test fails.
+Required: `prompt`, `solution`. Optional: `title`, `lang`, `starter`, `hints`, `explain`, `expectedOutput`, `tests`. `expectedOutput` is shown for non-JS languages. `tests` are JS only: each `call` is an expression evaluated after the learner's code and compared to `expect` by JSON equality. `validate` runs `solution` against `tests` and fails if any test fails or a JS challenge has none.
 
 <!-- widgets:end -->
 
-## FAQ (optional, course-level)
+## FAQ and glossary (course-level)
 
 `"faq": [ { "q": "Do I need to install anything?", "a": "No — everything runs in the page." } ]`
-
-`"glossary": [ { "term": "Goroutine", "definition": "A function running concurrently, scheduled by the Go runtime." } ]`
-adds a Glossary tab and one review card per term. Plain text, one sentence per definition.
 renders on the course outline under the "what's included" tiles (lessons, quizzes,
 challenges, playgrounds, illustrations, projects, duration, level — all counted
 automatically), alongside `outcomes` ("What you'll learn"), `prerequisites` and `audience`.
+
+`"glossary": [ { "term": "Goroutine", "definition": "A function running concurrently, scheduled by the Go runtime." } ]`
+adds a Glossary tab and one review card per term. Plain text, one sentence per definition.

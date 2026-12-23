@@ -16,6 +16,8 @@ Go back to the user's own words, not your plan. Write each requirement as a chec
 - What must still work as before.
 - What must not have happened, such as extra files, unrelated edits, or leaked secrets.
 
+If a requirement is vague, such as "cleaner", state the observable test you chose. If there is none, it is NOT VERIFIED.
+
 ## 2. Check the real thing
 
 Use the strongest evidence you can get at a fair cost:
@@ -25,13 +27,15 @@ Use the strongest evidence you can get at a fair cost:
 3. Read the final artifact in full.
 4. Run type checks, lint, and the build. These show that the code is well formed. They do not show that it is right.
 
+A check must not do harm. Use a test account or a copy for anything that writes, sends, charges, or deletes, then remove the test data. On a live system only read, unless the user approved more.
+
 | Work | Real check |
 |---|---|
 | Interface | Open it, do the task, look at the screen, try a narrow window |
 | API or service | Send the request, read the response, then read the stored record |
 | Command line tool | Run it from a clean folder with good and bad input |
 | Data | Compare counts and totals with the source, and trace several rows by hand |
-| Speed | Same machine and data, before and after, repeated runs, and proof that the work really ran |
+| Speed | Same machine, repeated runs, and proof that the work really ran |
 | Document | Open every link, recompute every figure, follow every instruction |
 | Configuration or deployment | Read the live value back from the running system |
 
@@ -39,25 +43,26 @@ Use the strongest evidence you can get at a fair cost:
 
 A check that cannot fail proves nothing.
 
-- Break the thing on purpose, or run the check on the old version. It must fail.
-- Confirm that the test you think ran did run. "0 tests" and "skipped" are not passes.
+- Run the check on the old version, or break the thing on purpose in a copy. It must fail. If you must break the original, save it first, restore it, and see the check pass again.
+- To claim a fix or a gain, run old and new with the same input and settings, and show both results.
+- Confirm that the test you think ran did run. "0 tests" and "skipped" are not passes. Read the exit status and failure count, not only the last lines.
 - Confirm that you are looking at the new version, not a cache or an old process.
-- If a result is surprisingly good, suspect the measurement first.
+- If a result is surprisingly good, or a check fails, confirm that the measurement is right before you act on it.
 
 Look at the side effects as well as the screen: files written, rows changed, messages sent.
 
 ## 4. Handle what does not pass
 
-Fix failures that are in scope, then rerun every check the fix could affect. Do not reword a requirement so that it passes. Do not hide a failure because it was there before you started. Say that it was.
+If the user asked only for a check, report failures and do not edit. Otherwise fix those that are in scope, then rerun every check the fix could affect. Do not reword a requirement so that it passes. Do not hide a failure because it was there before you started. Say that it was.
 
 ## 5. Report
 
 | Verdict | Means |
 |---|---|
-| PASS | You ran it in this session, after the last relevant change, and saw the expected result |
-| FAIL | You ran it and saw something else |
+| PASS | You ran the check, or read the final artifact where reading is the check, in this session, after the last relevant change, and saw the expected result |
+| FAIL | You ran or read it and saw something else |
 | NOT VERIFIED | You did not or could not run it. Give the reason and how to check |
 
-An unclear result is NOT VERIFIED.
+An unclear result is NOT VERIFIED. A PASS covers only the cases you ran. Mark the rest of a wider requirement NOT VERIFIED.
 
-**Reply:** one line on whether the work is done, then each check with its verdict and evidence, such as the command and the line that shows the result. Put FAIL and NOT VERIFIED first.
+**Reply:** one line on whether the work is done, then each check with its verdict and evidence, such as the command and the line that shows the result. Remove secrets and personal data from the evidence. Put FAIL and NOT VERIFIED first.

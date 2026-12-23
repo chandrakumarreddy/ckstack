@@ -13,12 +13,14 @@ Make the request deeper and more exact without making it bigger. A brief that ad
 Read the request, the conversation, and the files it points to. Write one sentence for each:
 
 - What the user asked for.
-- What they will do with the result.
+- Who will use the result, and what they will do with it.
 - What problem goes away if it works.
 
 If the request names a solution, such as "add a cache", check that the problem behind it is real. When a simpler route reaches the same goal, say so in one line and let the user choose.
 
 If the words could mean two different problems, name both and the sign that tells them apart. Look for that sign before you ask.
+
+If the request holds several outcomes that could each be finished and checked alone, give their order and write a brief for each.
 
 ## 2. Raise the standard
 
@@ -42,9 +44,13 @@ Turn each requirement into a statement that can be shown false.
 | "Handle errors well" | "A failed payment leaves the order unpaid and shows the user a retry button" |
 | "Write a good summary" | "A reader who has not seen the report can name the three risks and their owners" |
 
+If people or systems will use the result, say what should happen in the likeliest failures and unusual cases, such as empty, repeated, or refused input.
+
 Never invent a number. If a target is needed and none exists, write "measure the baseline, then agree a target".
 
 At least one check must come from outside the agent doing the work: a test, a measurement, a primary source, or a person.
+
+Then find the cheapest way to pass every check without doing the work, such as skipping a test or running on part of the data. Add a check that rules it out, or say in your reply that none does.
 
 ## 4. Settle what can be settled
 
@@ -57,15 +63,20 @@ At least one check must come from outside the agent doing the work: a test, a me
 Use only the sections that carry information:
 
 ```markdown
-**Goal.** The outcome and why it matters.
+**Goal.** The outcome, who it is for, and why it matters.
 **Start from.** Exact files, data, links, and the example to match.
 **Do.** The work, at the level of outcomes, with methods where they matter.
-**Do not.** Scope limits and approaches already ruled out.
+**If it goes wrong.** What should happen in the likeliest failures and unusual cases.
+**Do not.** Scope limits, what must keep working as it does now, and approaches already ruled out.
+**Ask first.** Actions that need approval, such as deleting data, deploying, messaging people, or spending money, and what to report if blocked.
 **Done when.** Checks that can fail.
+**Assumed.** What you filled in that the user did not say.
 **Decide by experiment.** Open choices and how to test them.
 **Return.** The form of the result.
 ```
 
+Open every file and link you name. Confirm that each method or tool you name exists and suits this case, and confirm what you say about how things work now. Mark what you could not confirm. Say where passwords, keys, and personal data are kept, and never copy them in.
+
 Read it as an agent with no memory of this conversation. Replace every "it", "the usual way", and "as discussed" with the actual thing.
 
-**Reply:** the brief in a block ready to copy, then up to three lines on what you changed and why, then any question only the user can answer. Do not start the task unless the user also asked for it to be done, as when `solve` calls this skill.
+**Reply:** the brief in a block ready to copy, then the assumptions the user should check, then up to three lines on what you changed and why, then any question only the user can answer. Do not start the task unless the user also asked for it to be done, as when `solve` calls this skill.

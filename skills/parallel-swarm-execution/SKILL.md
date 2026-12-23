@@ -1,5 +1,6 @@
 ---
 name: parallel-swarm-execution
+license: MIT
 description: Break an existing implementation plan into independent workstreams and execute them concurrently using specialized subagents, isolated Git worktrees, and coordinated integration. Use when asked to parallelize implementation, execute plans concurrently, or accelerate multiple engineering tasks, and the work is large enough to benefit. For tickets that must first be found in Slack or Linear, use parallel-issue-execution instead.
 ---
 
@@ -7,133 +8,53 @@ description: Break an existing implementation plan into independent workstreams 
 
 ## Objective
 
-Execute a large implementation plan as quickly as possible without sacrificing correctness, maintainability, or repository safety.
-
-The skill must:
-- Decompose the existing implementation plan into independent workstreams.
-- Use dozens of specialized subagents when the workload justifies it.
-- Execute independent work concurrently.
-- Keep dependent work in a sequential execution queue.
-- Use isolated Git worktrees and dedicated branches for independent implementation workstreams.
-- Maintain one coordinating agent responsible for planning, allocation, orchestration, and integration.
-- Integrate completed work incrementally.
-- Validate the final integrated implementation before declaring completion.
-
-The goal is to maximize useful parallelism, not maximize the number of agents.
+Execute a large implementation plan as quickly as possible without sacrificing correctness, maintainability, or repository safety. Maximize useful parallelism, not the number of agents.
 
 Start immediately. Do not stop after producing a plan or task breakdown. Proceed through implementation, integration, and final validation without waiting for approval, unless a step below says to stop and ask.
 
+This does not cover pushing, deploying, changing shared or live data, messaging people, spending money, or anything else that cannot be undone. Ask before any of these, and give every agent the same limit. While you wait, continue the work that does not need the answer.
+
 ## 1. Break down the existing implementation plan
 
-Start by reading the existing implementation plan and all relevant project documentation.
+Read the plan, the design documents it relies on, the source and tests it touches, and the existing Git changes and branches. Do not ask the user to paste information that is already in the context, the repository, or referenced files.
 
-Do not ask the user to paste information that already exists in the current context, repository, or referenced files.
+If there is no usable plan, or its tasks contradict each other, settle that before you start any agent. Use `brief` when the goal is unclear and `blueprint` when the shape is. Decide small conflicts from the user's request and list those decisions in the final report.
 
-Inspect:
-- The implementation plan.
-- Relevant architecture and design documents.
-- Existing repository structure.
-- Relevant source files and tests.
-- Existing Git changes and branches.
-- Dependencies between planned changes.
-- Existing conventions and implementation patterns.
-
-Convert the plan into concrete, independently executable work units.
-
-Each work unit must have:
+Convert the plan into concrete, independently executable work units. Each work unit must have:
 - A clear objective.
-- Specific implementation responsibilities.
 - Expected files or modules.
 - Dependencies on other work units.
 - Acceptance criteria.
 - Required tests.
-- Expected deliverables.
-
-Identify:
-- Independent work that can run concurrently.
-- Work that must execute sequentially.
-- Shared files that could create conflicts.
-- Architectural decisions that need coordination.
-- Work that should remain with the coordinating agent.
-
-Do not create artificial workstreams simply to increase parallelism.
 
 ## 2. Build the execution graph
 
-Create a dependency graph before spawning implementation agents.
+Create a dependency graph before spawning implementation agents. Represent dependencies explicitly.
 
-Classify work into:
-
-**Parallel work**
-- Independent modules.
-- Separate APIs or services.
-- Independent frontend and backend changes.
-- Independent test coverage.
-- Documentation and implementation tasks that do not depend on unfinished behavior.
-
-**Sequential work**
-- Changes that depend on another workstream's API or schema.
-- Database migrations required before dependent implementation.
-- Shared abstractions that must be established first.
-- Changes that require another workstream's output.
-
-**Coordinated work**
-- Shared types and interfaces.
-- Cross-module contracts.
-- Common configuration.
-- Files that multiple workstreams need to modify.
-
-Represent dependencies explicitly.
+| Kind | Examples | How it runs |
+|---|---|---|
+| Parallel | Independent modules, separate services, frontend and backend behind a settled contract | At the same time |
+| Sequential | Needs another unit's API, schema, migration, or shared abstraction | Queued until that unit is merged |
+| Coordinated | Shared types, cross-module contracts, common configuration, files that several units modify | Owned by the coordinating agent, settled first |
 
 Do not allow an agent to begin implementation against an unconfirmed interface or dependency.
 
-## 3. Create the swarm strategy
+Do not create artificial workstreams simply to increase parallelism. If no two units can run at once, or your agent cannot start subagents, do the units one at a time yourself. Sections 5 and 7 to 10 still apply, with the integration worktree as the only one.
 
-Use specialized agents according to the complexity and size of the task.
+## 3. Size the swarm
 
-Possible agent responsibilities include:
-- Architecture investigation.
-- Backend implementation.
-- Frontend implementation.
-- Database and migration work.
-- API contracts and integrations.
-- Test development.
-- Performance analysis.
-- Security analysis.
-- Regression investigation.
-- Documentation.
-
-Use the available agent types and capabilities rather than assigning every agent the same generic task.
-
-### Swarm sizing
-
-- Use dozens of specialized subagents when the task genuinely benefits from that level of parallelism.
-- Scale the swarm based on the number of independent work units and available execution capacity.
-- Do not spawn multiple agents to investigate or implement the same thing without a specific reason.
-- Avoid unnecessary agents and worktrees.
-- Prefer multiple agents collaborating within an appropriately scoped workstream when their work can safely share the same workspace.
+- Scale the swarm based on the number of independent work units and available execution capacity. Dozens of agents are right only when there are dozens of independent units.
+- Match each agent's specialty to its unit. Do not split one unit by role, such as code to one agent and its tests to another.
+- Do not have several agents investigate or implement the same thing without a specific reason.
 - Keep dependent tasks in a queue instead of spawning agents that will spend time waiting.
 
-**Important distinction:** Agent count and workstream count are different. Do not create one Git worktree per subagent.
+**Important distinction:** Agent count and workstream count are different. Do not create one Git worktree per subagent. Agents whose work fits together can share a workstream.
 
 ## 4. Establish a coordinating agent
 
-The coordinating agent is the main agent running this skill. It starts every other agent as a subagent with the Agent tool, never as a separate Claude Code session.
+The coordinating agent is the main agent running this skill. It starts every other agent as a subagent of this session, never as a separate session.
 
-It must:
-- Own the execution graph.
-- Assign each workstream to one lead agent.
-- Spawn and coordinate specialized subagents.
-- Track dependencies and execution status.
-- Maintain ownership of shared interfaces and integration decisions.
-- Prevent overlapping implementation.
-- Monitor agent progress.
-- Resolve blockers.
-- Integrate completed work.
-- Run final validation.
-- Produce the consolidated report.
-
-The coordinating agent must not delegate away responsibility for the final result.
+It owns the execution graph, the shared interfaces, the integration branch, and final validation. It assigns each workstream to one lead agent, monitors progress, and resolves blockers. It must not delegate away responsibility for the final result.
 
 Maintain an execution tracker with:
 
@@ -143,148 +64,101 @@ Maintain an execution tracker with:
 | Objective | Expected outcome |
 | Owner | Assigned lead agent |
 | Dependencies | Required preceding work |
-| Worktree | Isolated workspace |
-| Branch | Dedicated Git branch |
+| Worktree and branch | Isolated workspace |
 | Files | Owned implementation scope |
-| Status | Pending, running, blocked, completed |
+| Status | Pending, running, blocked, verified, merged |
 | Tests | Verification results |
 | Commit | Commit SHA |
 | Blockers | Outstanding issues |
 
-Update the tracker as work progresses.
+Keep it in a file that will not be committed, and update it whenever a status changes. A long run can outlive your memory of it. After an interruption, compare the tracker with the branches and commits, trust Git where they differ, and do not start finished work again.
 
 ## 5. Create isolated implementation workspaces
 
-Use Git worktrees for independent implementation workstreams.
-
-Each independent workstream must have:
-- Its own worktree.
-- Its own dedicated branch.
-- A clearly defined file and module ownership boundary.
-
-Use the branch convention:
-
-`parallel/<workstream-name>`
-
-Minimize the number of worktrees. Multiple specialized agents may collaborate within a workstream when their responsibilities are compatible.
-
-When agents share a worktree, only the lead agent stages and commits. The other agents edit their assigned files and report back.
-
 Before creating worktrees:
-1. Inspect the current Git branch.
-2. Inspect the working tree.
-3. Identify existing uncommitted changes.
-4. Preserve all user changes.
-5. Verify that the target branch and worktree do not already contain unrelated work.
+1. Inspect the current branch, the working tree, and existing worktrees.
+2. Identify uncommitted changes and preserve all of them.
+3. Verify that the target branches and worktrees do not already contain unrelated work.
 
 A new worktree starts from a commit and does not contain uncommitted changes. If the plan depends on them, stop and ask the user how to include them before creating worktrees. Do not commit or stash them without approval.
+
+Create one integration branch in its own worktree, such as `parallel/<plan-name>-integration`. Then give each independent workstream its own worktree, a branch named `parallel/<workstream-name>`, and a clear file ownership boundary. Minimize the number of worktrees.
+
+Before anyone edits, install what the worktree needs and run its affected tests once. Record failures that already exist, so that nobody mistakes them for new ones.
+
+A worktree isolates files only. Give workstreams that run at the same time their own ports, databases or schemas, caches, and test data. When one of these cannot be split, run the steps that use it one at a time.
+
+When agents share a worktree, only the lead agent stages and commits. The other agents edit their assigned files and report back. Tests there count only when no one else is halfway through an edit.
 
 Never:
 - Reset or discard the user's existing changes.
 - Force-push.
 - Overwrite another agent's work.
-- Modify files outside the assigned scope without coordination.
 - Reuse a worktree that contains unrelated changes.
-- Delete a worktree before its commits are safely integrated.
 
 ## 6. Assign explicit ownership to agents
 
-Every agent must receive a focused task with sufficient context.
+Every agent must receive a focused task that it can act on without this conversation:
 
-Include:
-
-1. Objective.
-2. Relevant implementation-plan section.
-3. Repository and worktree.
-4. Assigned files or modules.
-5. Expected behavior.
-6. Dependencies and interface contracts.
-7. Acceptance criteria.
-8. Required tests.
-9. Files or areas that must not be modified.
-10. Expected reporting format.
-
-Agents must inspect the existing implementation before making changes.
-
-They must follow existing project conventions and avoid unnecessary refactoring.
+1. Objective and the relevant section of the plan.
+2. Repository, worktree, and assigned files or modules.
+3. Expected behavior and acceptance criteria.
+4. Dependencies and interface contracts, with the real signatures.
+5. Required tests, and failures that existed before.
+6. Files or areas that must not be modified, and actions that need approval.
+7. The report format from section 8.
 
 ### Ownership rules
 
-- Assign one clear owner to each implementation area.
-- Avoid assigning multiple agents to modify the same files.
-- When shared-file changes are unavoidable, coordinate the ownership and sequence explicitly.
+- Assign one owner to each file. When a shared file must change, decide who changes it and in what order.
 - An agent that needs a change in another workstream's files must stop and report it to the coordinating agent, which decides who makes the change and when.
-- Agents must not independently redesign shared architecture or API contracts.
-- Escalate decisions that affect multiple workstreams to the coordinating agent.
+- Agents must not redesign shared architecture or API contracts. Decisions that affect several workstreams go to the coordinating agent.
+- Agents follow existing project conventions. They do not expand scope or refactor what the task does not need.
 
 ## 7. Execute independent work concurrently
 
 Start independent workstreams concurrently.
 
-Keep dependent work queued until its prerequisites are complete and verified. Release it as soon as they are, without waiting for unrelated workstreams.
+Keep dependent work queued until its prerequisites are merged into the integration branch and verified there. Release it as soon as they are, without waiting for unrelated workstreams. Start its worktree from the integration branch at that point, so that it builds on the real interface.
 
-Within each workstream, agents should:
-- Investigate the existing implementation.
-- Identify the smallest appropriate change.
-- Implement the assigned behavior.
-- Add or update relevant tests.
-- Run affected tests.
-- Inspect their actual diff.
-- Report results to the coordinating agent.
-
-Use test-first development for behavior changes:
+Agents inspect the existing implementation before they change it. For behavior changes they work test-first:
 1. Add or identify a failing acceptance or regression test.
 2. Run it and confirm that it fails for the expected reason.
-3. Implement the smallest appropriate fix.
+3. Implement the smallest appropriate change.
 4. Run the affected tests again.
-5. Inspect the final diff.
+5. Inspect the actual diff.
 
 Do not require artificial failing tests for purely structural changes where they do not provide meaningful coverage.
 
-Agents must not:
-- Expand scope without approval.
-- Make speculative changes.
-- Duplicate another agent's implementation.
-- Hide failing tests.
-- Report success without actual verification.
-- Change unrelated files to make their implementation easier.
-
 ## 8. Require structured agent reports
 
-Every agent must return a concise, evidence-based report.
-
-Use this format:
-
-### Workstream report
+Every agent must return a concise, evidence-based report:
 
 - **Workstream:** Name or identifier.
 - **Status:** Completed / Blocked / Partial.
 - **Implementation:** What changed.
 - **Files modified:** Exact file paths.
-- **Tests added:** Relevant tests.
-- **Verification:** Commands executed and actual results.
+- **Verification:** Tests added, commands executed, and actual results, including failures.
 - **Commit:** SHA, if committed.
 - **Blockers:** Outstanding issues.
 - **Integration notes:** Dependencies or considerations for other workstreams.
 
-A completed report must include actual verification results.
-
 Never mark a workstream completed based on its report alone. The coordinating agent must inspect the actual diff, rerun the affected tests, and check the acceptance criteria first.
 
-If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued.
+If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued. If an agent ends without a report or shows no progress, inspect its worktree before you restart it, because part of the work may be there.
+
+Never retry unchanged. Narrow the task, supply the missing fact, or use a new agent. After two failed attempts, mark the workstream blocked, keep what depends on it queued, and continue the rest.
 
 ## 9. Integrate completed work incrementally
 
-Do not wait for every workstream to finish. Integrate each one as soon as it is verified.
+Do not wait for every workstream to finish. Integrate each one into the integration branch as soon as it is verified. Merge that branch into the user's branch or a shared branch only if the user asked for it. Otherwise leave it ready and say so.
 
-- Merge in dependency order.
-- Verify each branch before merging. Never merge incomplete work.
-- Keep the integration workspace owned by the coordinating agent.
+- Merge in dependency order. Never merge incomplete work.
 - Resolve conflicts deliberately. Never blindly accept one side.
 - Run the affected regression tests after each merge.
 - If a merge breaks tests, fix it before merging anything else.
 - Confirm that shared interfaces remain compatible, and tell running workstreams about any change that affects them.
-- Remove a worktree and its branch only after its commits are integrated and verified.
+- Remove a worktree and its branch only after its commits are integrated and verified. Look for uncommitted and untracked files first. If there are any, keep the worktree and list them in the report. Never force the removal.
 
 ## 10. Validate the final implementation
 
@@ -294,12 +168,14 @@ After all workstreams are integrated:
 2. Run the full test suite, linting, type checks, and build.
 3. Exercise the behavior that crosses workstreams.
 4. Review the complete diff for unrelated changes.
-5. Confirm that the user's original uncommitted changes are intact.
+5. If the combined change is risky, wide, or hard to undo, run `redteam` on the complete diff and fix its blockers.
+6. Confirm that the user's original uncommitted changes are intact.
 
 Fix failures and rerun the checks they affect. Do not declare completion while a required check fails or has not been run.
 
 Finish with one consolidated report:
-- Completed work, with commits.
+- Completed work, with commits and the branch that holds it.
 - Verification commands and actual results.
-- Outstanding or blocked tasks.
+- Decisions you made where the plan was silent or contradictory.
+- Outstanding or blocked tasks, and actions waiting for approval.
 - Remaining risks.

@@ -52,7 +52,7 @@ the honest offline path; the streaming in-app tutor is a hosted feature (below).
 ## Content quality (the heart of the platform)  ✅
 
 The lesson contract in `references/pedagogy.md` is now a **substance bar** (mental model +
-two examples or a broken-then-fixed pair + pitfalls + how-to-think + a ~500-word target,
+two examples or a broken-then-fixed pair + pitfalls + how-to-think + a 1,300 to 2,300 word target,
 300-word hard floor counted on prose only). `SKILL.md` adds a **self-review gate** (draft →
 audit each lesson → expand thin ones before emitting). `course-builder validate --strict`
 **fails** the build on any lesson below the floor (depth checks are warnings). The sample Go

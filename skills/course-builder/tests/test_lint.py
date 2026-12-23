@@ -225,6 +225,44 @@ def test_snippet_that_throws_on_purpose_may_show_its_error(sample_course_dir: Pa
     assert any(sev == "error" and "prints" in msg for sev, msg in hidden)
 
 
+def test_js_without_an_output_block_must_still_run(sample_course_dir: Path):
+    broken = _exec_messages(sample_course_dir, _fence("js", "const a = 1;\na = 2;"))
+    working = _exec_messages(sample_course_dir, _fence("js", "const a = 1;"))
+    assert any(sev == "error" and "Assignment to constant" in msg for sev, msg in broken)
+    assert not any("throws" in msg for _, msg in working)
+
+
+def test_js_whose_output_varies_is_flagged_for_a_manual_check(sample_course_dir: Path):
+    varying = _exec_messages(sample_course_dir, _fence("js", "console.log(Date.now());") + _fence("output", "5"))
+    broken = _exec_messages(sample_course_dir, _fence("js", "Date.nope();") + _fence("output", "5"))
+    assert any(sev == "warn" and "by hand" in msg for sev, msg in varying)
+    assert any(sev == "error" and "throws" in msg for sev, msg in broken)
+
+
+def test_output_after_a_prediction_quiz_is_still_compared(sample_course_dir: Path):
+    quiz = _fence("quiz", '{"q": "What prints?", "options": ["1", "2"], "answer": 0, "explain": "It logs 1."}')
+    got = _exec_messages(sample_course_dir, _fence("js", "console.log(1);") + quiz + _fence("output", "2"))
+    assert any(sev == "error" and "prints" in msg for sev, msg in got)
+
+
+def test_unchecked_javascript_blocks_the_gate(sample_course_dir: Path, monkeypatch):
+    monkeypatch.setattr("course_builder.execcheck.shutil.which", lambda name: None)
+    course = _course_with_body(sample_course_dir, _PROSE + _fence("js", "console.log(1);") + _TAIL)
+    assert any(i.severity == "error" and "could not run" in i.message for i in lint_course(course))
+
+
+def test_js_fence_with_a_label_is_still_checked(sample_course_dir: Path):
+    got = _exec_messages(sample_course_dir, _fence("js title=demo", "console.log(1);") + _fence("output", "2"))
+    assert any(sev == "error" and "prints" in msg for sev, msg in got)
+
+
+def test_js_challenge_without_tests_is_a_blocking_error(sample_course_dir: Path):
+    import json
+    got = _exec_messages(sample_course_dir, _fence("challenge", json.dumps({
+        "prompt": "Implement sum.", "lang": "js", "solution": "const sum = ("})))
+    assert any(sev == "error" and "no `tests`" in msg for sev, msg in got)
+
+
 def test_infinite_loop_in_a_solution_is_reported_not_hung(sample_course_dir: Path):
     got = _exec_messages(sample_course_dir, _challenge("const sum = xs => { while (true) {} };"))
     assert any(sev == "error" and "sum([1,2])" in msg for sev, msg in got)
@@ -289,3 +327,15 @@ def test_course_without_a_glossary_is_nudged_to_add_one(sample_course_dir: Path)
     assert any(i.lesson_id == "glossary" and i.severity == "warn" for i in lint_course(bare))
     full = Course(manifest={**c.manifest, "glossary": [{"term": "T", "definition": "D"}]}, bodies=c.bodies, source_dir=c.source_dir)
     assert not any(i.lesson_id == "glossary" for i in lint_course(full))
+
+
+def test_module_quiz_answer_must_point_at_an_option(sample_course_dir: Path):
+    c = load_course(sample_course_dir)
+    quiz = c.modules[0]["quiz"]
+    question = quiz["questions"][0]
+
+    question["answerIndex"] = len(question["options"]) - 1
+    assert not any(i.lesson_id == quiz["id"] and i.severity == "error" for i in lint_course(c))
+
+    question["answerIndex"] = len(question["options"])
+    assert any(i.lesson_id == quiz["id"] and i.severity == "error" and "answerIndex" in i.message for i in lint_course(c))

@@ -7,9 +7,11 @@ import subprocess
 from dataclasses import dataclass
 from typing import Optional
 
+from . import widgets
 from .resources import read_text
 
 LIVE_LANGS = {"js", "javascript"}
+_BETWEEN = widgets.fences() - {"output"}
 _NONDETERMINISTIC = re.compile(r"Math\.random|\bDate\b|performance\.now")
 
 
@@ -35,10 +37,11 @@ def _norm(text: str) -> str:
 def _jobs(owner: str, blocks: list[tuple[str, str]]) -> list[_Job]:
     jobs: list[_Job] = []
     for i, (kind, raw) in enumerate(blocks):
-        if kind in LIVE_LANGS:
-            nxt = blocks[i + 1] if i + 1 < len(blocks) else ("", "")
-            if nxt[0] == "output" and not _NONDETERMINISTIC.search(raw):
-                jobs.append(_Job(owner, "snippet", raw, (), _norm(nxt[1])))
+        if kind.split(" ")[0] in LIVE_LANGS:
+            nxt = next((b for b in blocks[i + 1:] if b[0] not in _BETWEEN), ("", ""))
+            shown = _norm(nxt[1]) if nxt[0] == "output" else None
+            role = "varying" if shown is not None and _NONDETERMINISTIC.search(raw) else "snippet"
+            jobs.append(_Job(owner, role, raw, (), shown))
         elif kind == "challenge":
             try:
                 spec = json.loads(raw)
@@ -47,7 +50,10 @@ def _jobs(owner: str, blocks: list[tuple[str, str]]) -> list[_Job]:
             if not isinstance(spec, dict) or str(spec.get("lang", "")).lower() not in LIVE_LANGS:
                 continue
             tests = [t for t in spec.get("tests") or [] if isinstance(t, dict) and "call" in t and "expect" in t]
-            if not tests or not isinstance(spec.get("solution"), str):
+            if not isinstance(spec.get("solution"), str):
+                continue
+            if not tests:
+                jobs.append(_Job(owner, "untested", spec["solution"], (), None))
                 continue
             calls = tuple(str(t["call"]) for t in tests)
             expect = tuple(json.dumps(t["expect"], separators=(",", ":"), ensure_ascii=False) for t in tests)
@@ -76,8 +82,21 @@ def _passed(job: _Job, result: dict) -> list[bool]:
 
 
 def _judge(job: _Job, result: dict) -> list[Finding]:
-    if job.role == "snippet":
+    if job.role == "untested":
+        return [Finding("error", "js challenge has no `tests`, so its solution was not checked; "
+                        "add tests with a `call` and an `expect`.")]
+    if job.role in ("snippet", "varying"):
         got = _norm(result.get("out", ""))
+        if result.get("threw") and (job.expect is None or job.role == "varying"):
+            if job.expect and got and got in job.expect:
+                return []
+            return [Finding("error", f"js block throws {got!r}; fix the code, or show the error in an "
+                            "```output block if it is meant to fail.")]
+        if job.expect is None:
+            return []
+        if job.role == "varying":
+            return [Finding("warn", "js block uses the time or random numbers, so its ```output was not "
+                            "compared; check it by hand.")]
         if got == job.expect or (result.get("threw") and got and got in job.expect):
             return []
         return [Finding("error", "```output block does not match what the code prints: "

@@ -37,6 +37,6 @@ If the pin fails, undo the step. Do not change the pin to match the new code.
 
 Run the old and new versions on the same real inputs and compare the outputs. Explain every difference. When that is not possible, run the main paths by hand and say which paths you did not run.
 
-Search again for the old names. Then read the diff. If it did not remove what step 2 promised, undo it.
+Search again for the old names. Then read the diff. If it did not remove what step 2 promised, say so and recommend whether to undo it. Let the user decide.
 
 **Reply:** what a reader no longer needs to know, the pin and proof that it can fail, the old and new comparison, bugs found but not fixed, and anything not proven.

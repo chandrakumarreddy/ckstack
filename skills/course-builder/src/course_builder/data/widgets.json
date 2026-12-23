@@ -77,7 +77,7 @@
       "expectedOutput",
       "tests"
     ],
-    "note": "`expectedOutput` is shown for non-JS languages. `tests` are JS only: each `call` is an expression evaluated after the learner's code and compared to `expect` by JSON equality. `validate` runs `solution` against `tests` and fails if any test fails.",
+    "note": "`expectedOutput` is shown for non-JS languages. `tests` are JS only: each `call` is an expression evaluated after the learner's code and compared to `expect` by JSON equality. `validate` runs `solution` against `tests` and fails if any test fails or a JS challenge has none.",
     "example": {
       "title": "Sum a list",
       "prompt": "Implement `sum(xs)` without using a loop.",

@@ -7,4 +7,25 @@ disable-model-invocation: true
 
 # Why
 
-Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
+Take reasons from the record. Never present one you worked out from the code as recorded. Do not change any files. If the question is how it works, use `how`. The record is the commits and PR discussions that introduced the target and each later change, the issues they link, decision records, design docs, code comments, tests, and incident notes.
+
+## 1. Find the change that decided it
+
+The last commit to touch a line is often a move or a reformat. Search history for the text itself, and follow renames, until you reach the commit that introduced the behavior. Read its diff as well as its message, and report both if they disagree. Then do the same for each later change to the behavior. If the history is cut short, by a shallow clone or a bulk import, fetch the rest or look in the old repository. If you cannot, say where the record begins.
+
+Look for the alternatives the authors rejected and their reasons. If none are recorded, say so. Do not offer your own as theirs.
+
+Some questions need specific evidence:
+
+- **A number, limit, or threshold.** Find the measurement behind it, when it was taken, and under what load. If there is none, say the number has no recorded basis.
+- **A regression or incident.** Name the change that caused it and show the behavior before and after. Without that evidence, a matching date only makes it a suspect. To prove the cause, offer to run `fix`, which changes code.
+
+## 2. Check that the reason still holds
+
+See whether the constraint, bug, or dependency it names still exists. For a number, compare the load and data it was measured under with today's, and say whether the measurement still applies. Answer yes, no, or unknown, with evidence. When records conflict, give both with their dates and say which one the current code follows.
+
+## 3. Answer
+
+Lead with the reason, or say that none is recorded. Give each claim a commit hash, a PR or issue number, or a link, with its date, and quote the sentence that carries the reason. Mark your own inferences as inferences.
+
+End with what the record does not answer, which sources you searched, and which you could not open. A source you could not open may still hold the reason, so do not report it as "no record".

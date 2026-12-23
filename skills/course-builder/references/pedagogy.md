@@ -128,6 +128,9 @@ quiz, challenge and playground counts next to the lesson count. Hold the same ra
   ` ```output ` fence. For JS the gate runs the code and fails on a mismatch. A "predict the output" quiz *before* the output is a cheap, strong widget.
 - **Quiz distractors are misconceptions**, and `explain` says why the right answer is right
   and why the tempting wrong one is wrong.
+- **State every simplification.** When the lesson's version differs from the real thing, say so
+  where it first appears, in a `> **Note:**` callout that starts "Simplified:" and names what
+  the real thing does differently.
 - **Each module ends in practice**: a `challenge` or `project` lesson, then the module quiz.
   A challenge states the task, gives starter code, 2–3 hints that escalate (nudge → approach →
   near-solution), a solution, and an explanation of the solution's key decision. Thread
@@ -182,8 +185,9 @@ principles to any subject:
 
 ## Interview-ready content
 
-The course's job is to leave the learner able to *discuss the topic in an interview*, not
-just recognize terms. Bake that in:
+The course's job is to leave the learner able to *discuss the topic with an expert*, not
+just recognize terms. When their goal is not an interview, apply these rules to the talk they
+will really have (see `SKILL.md`, step 1). Bake that in:
 
 - **Teach the trade-offs, not just the mechanism.** Interviewers probe judgment: when to use
   X vs Y, what it costs, when *not* to use it. Every lesson with a real design choice should
@@ -209,6 +213,8 @@ just recognize terms. Bake that in:
   reason about a scenario; a bad one asks them to remember a definition verbatim.
 - Distractors must be plausible — common misconceptions make the best wrong answers. Avoid
   obviously silly options and "all/none of the above".
+- Vary the position of the right answer and keep options similar in length, so neither gives
+  it away.
 - Provide an explanation for the correct answer (one or two sentences on *why*). Optionally
   note why a tempting distractor is wrong.
 - Every question traces to a lesson objective in that module. Don't quiz on something the
@@ -250,7 +256,7 @@ stating what the reader should take from it.
 Every diagram should look like a clean whiteboard sketch drawn by a good lecturer. Learners
 judged that look far better than dense, animated, heavily coloured diagrams.
 
-- **Static by default.** No animation. Reach for the stepped player only when the lesson is
+- **Static by default.** Reach for the stepped player only when the lesson is
   about a state changing step by step.
 - **White background, no frame, no gradients, no shadows.**
 - **Outlines:** `stroke='#1e1e1e'`, `stroke-width` 1.2 to 1.5, round caps and joins.

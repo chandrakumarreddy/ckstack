@@ -6,7 +6,7 @@ For making something faster, smaller, or cheaper, or for moving any other number
 
 Find the real case the user means: the data size, history, load, device, and whether caches are warm. Measure what the user feels, such as time until the page can be used, not only what is easy to time.
 
-If your case is not slow, the case is wrong. Fix the case before you touch the code.
+If your case is not slow, you have not reproduced the complaint. Fix the case before you touch the code. If you cannot make it slow, report what you tried and stop.
 
 ## 2. Fix the target and the measurement
 
@@ -14,6 +14,8 @@ If your case is not slow, the case is wrong. Fix the case before you touch the c
 - **Target.** The user's number. If there is none, propose one and say it is your choice.
 - **Guard.** The tests that must stay green, and the other numbers that must not get worse, such as memory, cost, or accuracy.
 - **Command.** One repeatable command that prints the number, how much work was done, and how many errors occurred. A run that fails fast looks fast.
+
+Measure the build, versions, and settings that production uses. A debug build or a setting nobody ships gives a number nobody will see.
 
 Run the command several times on unchanged code. The spread is the noise. Report the median, and the slowest cases too when users feel them. Then run an easier case and a harder case. If the command cannot tell them apart, it measures the wrong thing.
 
@@ -32,11 +34,13 @@ Profile or trace the slow case. Write where the time goes, with shares that add 
 5. Do several at once.
 6. Do the same work faster.
 
-A cache is a second copy of a fact. Say what makes it out of date before you add one. If the fix moves a boundary or an owner of state, use `blueprint`.
+A cache is a second copy of a fact. Before you add one, say what makes it out of date, and put everything the result depends on in its key, such as user, tenant, language, and permissions. A key that leaves one out can show one user another's data.
+
+If the fix moves a boundary or an owner of state, use `blueprint`.
 
 ## 5. One change, one measurement
 
-For each attempt, log the idea, the mechanism you expect, before, after, guard result, and kept or undone. Compare before and after on the same machine under the same load.
+For each attempt, log the idea, the mechanism you expect, before, after, guard result, and kept or undone. Compare before and after on the same machine under the same load, and alternate the runs so that drift favors neither. When you compare two options, tune both as production would.
 
 Keep a change only when the gain is larger than the noise and the guard is green. Otherwise undo all of it. After each kept change, profile again, because the limit has moved.
 

@@ -10,8 +10,8 @@ objectives:
 
 <!--
 Write the body following references/pedagogy.md → Lesson anatomy + Teaching approach.
-A lesson must clear the substance bar: ~500+ words of prose (hard floor 300, excluding
-code), two worked examples (or one + a broken-then-fixed contrast), an explicit pitfalls
+A lesson must clear the substance bar: 1,300 to 2,300 words of prose (hard floor 300,
+excluding code), two worked examples (or one + a broken-then-fixed contrast), an explicit pitfalls
 section, a diagram where the concept is spatial/sequential, and a closing question.
 Teach a mental model, not just a fact. Structure (keep labels light):
   1. Why it matters — the concrete problem this solves

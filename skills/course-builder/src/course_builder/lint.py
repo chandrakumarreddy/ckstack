@@ -21,7 +21,7 @@ from .models import Course
 # A hard minimum of *prose* words (code blocks excluded). A three-sentence lesson
 # fails this; a real lesson clears it comfortably. The target is higher.
 MIN_PROSE_WORDS = 300
-TARGET_PROSE_WORDS = 500
+THIN_PROSE_WORDS = 500
 # For programming/technical lessons (any lesson that contains code at all), show the
 # concept in code rather than only describing it. A strong code lesson has several
 # runnable snippets: a worked example, a second/contrasting or broken-then-fixed pair,
@@ -100,7 +100,7 @@ def lint_course(course: Course) -> list[LintIssue]:
     ran = check_course([(l["id"], _blocks(course.bodies.get(l["id"], "")))
                         for m in course.modules for l in m.get("lessons", [])])
     if ran is None:
-        issues.append(LintIssue("code", course.title, "warn",
+        issues.append(LintIssue("code", course.title, "error",
             "could not run the course's JavaScript (is `node` installed?); challenge tests and "
             "```output blocks were not checked."))
         ran = {}
@@ -131,7 +131,7 @@ def lint_course(course: Course) -> list[LintIssue]:
                         f"cites source '{sid}', which course.json does not declare in `sources`."))
             if declared and not cited and kind in _CITING_TYPES:
                 issues.append(LintIssue(lid, title, "warn",
-                    "cites no source; add `sources` with a `loc`, or keep it as uncited general knowledge "
+                    "cites no source; add `sources` with a `loc`, or mark its claims unverified "
                     "and say so in the summary."))
 
             if kind in _PRACTICE_TYPES:
@@ -153,9 +153,9 @@ def lint_course(course: Course) -> list[LintIssue]:
                 issues.append(LintIssue(lid, title, "error",
                     f"only ~{words} words of prose (hard minimum {MIN_PROSE_WORDS}); expand the "
                     f"mental model, worked examples, and pitfalls."))
-            elif words < TARGET_PROSE_WORDS:
+            elif words < THIN_PROSE_WORDS:
                 issues.append(LintIssue(lid, title, "warn",
-                    f"~{words} words of prose; aim for {TARGET_PROSE_WORDS}+ for real depth."))
+                    f"~{words} words of prose; aim for 1,300 to 2,300 for real depth."))
 
             if english and not any(h in low for h in PITFALL_HINTS):
                 issues.append(LintIssue(lid, title, "warn",
@@ -190,6 +190,13 @@ def lint_course(course: Course) -> list[LintIssue]:
             issues.append(LintIssue(quiz.get("id", module.get("id", "") + "q"),
                 module.get("title", module.get("id", "")) + " quiz", "warn",
                 f"only {len(qs)} quiz question(s); aim for 3–5 per module."))
+        for number, question in enumerate(qs, 1):
+            answer, options = question["answerIndex"], question["options"]
+            if answer >= len(options):
+                issues.append(LintIssue(quiz.get("id", module.get("id", "") + "q"),
+                    module.get("title", module.get("id", "")) + " quiz", "error",
+                    f"question {number}: `answerIndex` is {answer}, but its {len(options)} options "
+                    f"are numbered 0 to {len(options) - 1}."))
     if not course.manifest.get("glossary"):
         issues.append(LintIssue("glossary", course.title, "warn",
             "no `glossary` in course.json; define the course's key terms (term + one-sentence definition)."))

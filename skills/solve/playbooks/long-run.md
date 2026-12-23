@@ -4,7 +4,7 @@ For work that will outlast one session, run while the user is away, or be handed
 
 ## Start
 
-Write one state file. Use the project's own handoff file if it has one. Otherwise put it where it survives a restart and will not be committed by accident.
+Write one state file. Use the project's own handoff file if it has one. Otherwise put it where it survives a restart and will not be committed by accident. If the file already holds unfinished work on another goal, leave it alone and use a new name.
 
 ```
 GOAL      the outcome, and the check that shows it is met
@@ -47,7 +47,9 @@ Pause when the user asks, or when your session is about to end.
 
 ## Resume
 
-1. Read the state file, then the project's instruction files.
+If there is no state file, build one from the branch, recent commits, uncommitted changes, open pull requests, and the earlier session's record if you can read it. Mark what you inferred, and confirm the goal with the user before you act on it.
+
+1. Read the project's instruction files, then the state file. Check that its GOAL and branch are the job the user means. If several files fit, ask which one.
 2. Compare it with reality: branch, recent commits, uncommitted changes, running processes. Where they disagree, trust reality and correct the file.
 3. Find out whether the step in NOW finished before you repeat it. Running it twice may do harm.
 4. Run the check for the last item in DONE. If it passes, trust the rest and go on from NEXT. If it fails, go back through DONE until one passes.

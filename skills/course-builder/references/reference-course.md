@@ -14,7 +14,7 @@ down for a narrow topic; never drop a part.
 | Case study | 1, in the last module | A `case-study` lesson that puts the whole subject into one real system |
 | Module quiz | 4 or 5 questions each | After the challenge lesson |
 | Projects | 6: 2 beginner, 3 intermediate, 1 advanced capstone | Exactly one capstone |
-| Manifest extras | 7 outcomes, 3 prerequisites, 16 glossary terms, 4 FAQ, 3 next steps | All present |
+| Manifest extras | 7 outcomes, 3 prerequisites, 16 glossary terms, 4 FAQ, 3 next steps | All present; add a `studyPlan` only when the learner gave a time budget |
 | Length | about 4 hours | 8 to 10 minutes a lesson |
 
 Module titles name the journey, not the jargon: "From web pages to token IDs", "Inside the

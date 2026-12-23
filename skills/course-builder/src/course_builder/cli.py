@@ -12,7 +12,7 @@ from . import __version__
 from .errors import CourseBuilderError
 from .ingest import ingest, load_index
 from .loader import load_course, scan_courses
-from .lint import lint_course
+from .lint import audit_prerequisites, lint_course
 from .rendering import build_library
 from .scaffold import new_course
 from .widgets import reference
@@ -52,6 +52,10 @@ def _validate_partial(args: argparse.Namespace, target: Path) -> int:
         todo = [l["id"] for l in lessons if l["id"] not in c.bodies]
         log.info("OK  outline: %s", c.summary())
         log.info("  %d of %d lesson(s) written. To write: %s", len(lessons) - len(todo), len(lessons), ", ".join(todo) or "none")
+        gaps = _report(c, audit_prerequisites(c.manifest), strict=True)
+        if gaps:
+            log.error("%d prerequisite gap(s) in the outline.", gaps)
+            return 1
         return 0
     known = {l["id"] for l in lessons}
     unknown = [lid for lid in args.lesson if lid not in known]

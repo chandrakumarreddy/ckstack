@@ -133,7 +133,9 @@ prerequisites, learning outcomes, then every module (title + summary) and every 
 within it (title + 1–3 concrete objectives). Then check it against
 `references/pedagogy.md` → *Outline checks*: prerequisite ordering, no concept used
 before it's introduced, consistent difficulty throughout, no overlap or gaps between
-lessons.
+lessons. Give every lesson entry `teaches` (the terms it introduces) and `needs` (the terms
+it relies on); the outline gate audits them. Plan the first lesson and the first quiz by
+`references/pedagogy.md` → *First session*.
 
 **Shape every module like an educative.io module.** Lessons are bite-sized (one idea each);
 the module's last lesson is a hands-on **practice lesson** — `"type": "challenge"` (a coding
@@ -151,7 +153,8 @@ thumbs-up when building from sources.
 Each module ends with a 3–5 question quiz. Follow `references/pedagogy.md` → *Quiz
 design*: single-best-answer questions that test understanding and application (not
 recall trivia), plausible distractors, and an explanation for the correct answer.
-Every question must trace back to a lesson objective in that module.
+Every question must trace back to a lesson objective. From module 2 on, exactly one
+question per quiz revisits an earlier module; the rest test that module.
 
 ### 4. Design the projects (minimum 5)
 
@@ -207,7 +210,9 @@ lesson template — both live under the **skill's base directory** at
 > there. The **current working directory** is the user's project — write `courses/` there.
 > The CLI below runs from the skill dir (via `--project`) but targets the cwd's `courses/`.
 
-Then run the outline gate. It validates the manifest and lists the lessons still to write:
+Then run the outline gate. It validates the manifest, audits prerequisites (each lesson's
+`needs` must be in an earlier lesson's `teaches` or named in the course `prerequisites`), and
+lists the lessons still to write:
 
 ```bash
 uv run --project "$SKILL_DIR" course-builder validate ./courses/<slug> --outline
@@ -226,7 +231,8 @@ uv run --project "$SKILL_DIR" course-builder validate ./courses/<slug> --lesson 
 
 The gate fails on a thin lesson, a widget that will not render, a JS challenge whose
 solution fails its own tests or has none, a JS snippet that throws without showing the error or
-whose ```output block differs from what the code prints, and a citation of an undeclared source. Fix and re-run until it exits 0.
+whose ```output block differs from what the code prints, a ```live block that throws
+or logs nothing, and a citation of an undeclared source. Fix and re-run until it exits 0.
 
 **Fan out when you can.** For a course of more than about six lessons, and when subagents
 are available, give each lesson (or each module) to its own subagent and run them in
@@ -266,6 +272,14 @@ of prose without a code block, visual, or widget. Widget syntax is in
   why / what-if" questions.
 - ```challenge gives starter code, hints, a solution, and an explanation. With
   `"lang": "js"` and `tests` the learner's code is graded in the browser.
+- Ask before you show. Put a ```quiz or ```check that asks for the output directly above
+  every runnable block whose output teaches something. Ask the lesson's first question within
+  its first 200 words, or 100 for the lesson that opens the course.
+- Before a new mechanism, pose a small problem the learner can attempt first, in a ```check.
+- ```quizset is a scored set: close the course's first lesson with three questions. ```live
+  wires a slider or a text box to a few lines of JS: use it where changing an input is the idea.
+- Mark every simplification with a `> **Note:**` callout that starts "Simplified:" and says
+  what the real thing does differently. Never write "the lecture" or "the source".
 
 **Diagrams.** Every lesson has at least one, in its first screen; a lesson that opens a new
 stage has two or three. All of them meet the standard of `references/diagrams/`.
@@ -298,7 +312,8 @@ for what no tool checks:
 - Each lesson teaches a mental model, not a list of facts, and delivers its objectives.
 - Code in languages other than JS is correct and its output is real. Only JS is executed.
 - JS that uses the time or random numbers shows believable output. The gate runs it but only warns.
-- Every quiz question traces to a lesson objective in its module. Answer each one from the
+- Every quiz question traces to a lesson objective, and from module 2 on exactly one
+  per quiz revisits an earlier module. Answer each one from the
   lesson text alone: the marked option is right and no other option is defensible.
 - When built from sources, each claim has a citation and matches the cited `loc`.
 - Every external link opens and supports what the text says. Remove any that does not.
@@ -363,7 +378,11 @@ Re-run both commands whenever you add or regenerate a course; the author can als
 - **`validate` says it could not run the course's JavaScript** → Node.js is missing. Ask the
   user before installing it; until then challenge tests and output blocks are unchecked and
   `--strict` fails.
-- **`validate --strict` reports a block "will not render"** → the named ```quiz / ```fill /
+- **`validate --outline` reports a prerequisite gap** → a lesson `needs` a term that no
+  earlier lesson lists in `teaches`. Teach it earlier, or name it in the course `prerequisites`.
+- **`validate` says a ```live block fails with its default values** → its `code` threw or
+  logged nothing. Each control's `name` is a constant the code reads; log at least one line.
+- **`validate --strict` reports a block "will not render"** → the named ```quiz / ```quizset / ```live / ```fill /
   ```check / ```challenge / ```diagram block has invalid JSON or a missing field; the message
   says which. Escape newlines in code strings as `\n` and double quotes as `\"`.
 - **`uv: command not found`** → ask the user before installing uv

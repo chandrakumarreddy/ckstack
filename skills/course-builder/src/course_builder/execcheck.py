@@ -42,6 +42,9 @@ def _jobs(owner: str, blocks: list[tuple[str, str]]) -> list[_Job]:
             shown = _norm(nxt[1]) if nxt[0] == "output" else None
             role = "varying" if shown is not None and _NONDETERMINISTIC.search(raw) else "snippet"
             jobs.append(_Job(owner, role, raw, (), shown))
+        elif kind == "live":
+            if widgets.problem("live", raw) is None:
+                jobs.append(_Job(owner, "live", widgets.live_source(json.loads(raw)), (), None))
         elif kind == "challenge":
             try:
                 spec = json.loads(raw)
@@ -101,6 +104,12 @@ def _judge(job: _Job, result: dict) -> list[Finding]:
             return []
         return [Finding("error", "```output block does not match what the code prints: "
                         f"output says {job.expect!r}, the code prints {got!r}.")]
+    if job.role == "live":
+        got = _norm(result.get("out", ""))
+        if result.get("threw") or not got:
+            return [Finding("error", "```live block fails with its default values: "
+                            + (got or "it logs nothing") + ".")]
+        return []
     passed = _passed(job, result)
     if job.role == "starter":
         if all(passed):

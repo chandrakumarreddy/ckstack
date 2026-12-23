@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import Any, Optional
 
 from . import widgets
 from .execcheck import LIVE_LANGS, check_course
@@ -38,6 +39,7 @@ EXAMPLE_HINTS = ("example", "for instance", "scenario", "script", "dialogue", "w
                  "consider this", "sample")
 
 _FENCE = re.compile(r"```.*?```", re.DOTALL)
+_FIGURE = re.compile(r"<figure\b.*?</figure>", re.DOTALL | re.IGNORECASE)
 # Capture each fenced block's info string (the language after the opening ```), so we can
 # count real code examples while ignoring ```diagram and ```check authoring blocks.
 _FENCE_INFO = re.compile(r"```([^\n`]*)\n.*?```", re.DOTALL)
@@ -53,6 +55,11 @@ _FENCE_BLOCK = re.compile(r"```([^\n`]*)\n(.*?)```", re.DOTALL)
 TARGET_INTERACTIVE = 2
 _PRACTICE_TYPES = {"challenge", "project"}
 _CITING_TYPES = {"lesson", "case-study"}
+_QUESTION_FENCES = widgets.question_fences()
+FIRST_CHECK_WORDS = 200
+OPENING_CHECK_WORDS = 100
+PREDICT_GAP_WORDS = 60
+_NARRATION = re.compile(r"\bthe (?:lecture|source)(?:['’]s)?\b(?!\s+(?:code|files?|of)\b)", re.IGNORECASE)
 
 
 def _blocks(md: str) -> list[tuple[str, str]]:
@@ -81,16 +88,57 @@ class LintIssue:
     message: str
 
 
+def _prose(md: str) -> str:
+    return _FIGURE.sub(" ", _FENCE.sub(" ", md))
+
+
 def _prose_words(md: str) -> int:
-    """Word count with fenced code blocks removed."""
-    prose = _FENCE.sub(" ", md)
+    """Word count with fenced code blocks and figures removed."""
+    prose = _prose(md)
     unspaced = len(_UNSPACED.findall(prose))
     return len(_WORD.findall(_UNSPACED.sub(" ", prose))) + -(-unspaced // UNSPACED_CHARS_PER_WORD)
 
 
+def _words_before_first_question(md: str) -> Optional[int]:
+    for match in _FENCE_BLOCK.finditer(md):
+        if match.group(1).strip().lower() in _QUESTION_FENCES:
+            return _prose_words(md[:match.start()])
+    return None
+
+
+def _has_predict(md: str) -> bool:
+    found = list(_FENCE_BLOCK.finditer(md))
+    for ask, code in zip(found, found[1:]):
+        asked, lang = ask.group(1).strip().lower(), code.group(1).strip().lower()
+        if (asked in _QUESTION_FENCES and lang and lang not in _NON_CODE_FENCES
+                and _prose_words(md[ask.end():code.start()]) <= PREDICT_GAP_WORDS):
+            return True
+    return False
+
+
+def audit_prerequisites(manifest: dict[str, Any]) -> list[LintIssue]:
+    lessons = [l for m in manifest.get("modules", []) for l in m.get("lessons", [])]
+    if not any(l.get("teaches") or l.get("needs") for l in lessons):
+        return [LintIssue("outline", manifest.get("title", ""), "warn",
+            "no lesson declares `teaches` or `needs`, so the prerequisite audit did not run; list the "
+            "terms each lesson introduces and the ones it relies on.")]
+    stated = " ".join(manifest.get("prerequisites", [])).lower()
+    taught: set[str] = set()
+    issues: list[LintIssue] = []
+    for lesson in lessons:
+        for term in lesson.get("needs", []):
+            if term.lower() not in taught and term.lower() not in stated:
+                issues.append(LintIssue(lesson["id"], lesson.get("title", lesson["id"]), "error",
+                    f"needs '{term}', which no earlier lesson teaches and `prerequisites` does not name; "
+                    "teach it first or state it as a prerequisite."))
+        taught.update(term.lower() for term in lesson.get("teaches", []))
+    return issues
+
+
 def lint_course(course: Course) -> list[LintIssue]:
     """Return content-quality issues for every lesson in the course."""
-    issues: list[LintIssue] = []
+    issues: list[LintIssue] = audit_prerequisites(course.manifest)
+    first_id = next((l["id"] for m in course.modules for l in m.get("lessons", [])), None)
     english = course.manifest.get("language", "en").lower().split("-")[0] == "en"
     declared = {s["id"] for s in course.manifest.get("sources", [])}
     if not declared and course.source_dir and (course.source_dir / "sources" / "index.json").exists():
@@ -134,6 +182,17 @@ def lint_course(course: Course) -> list[LintIssue]:
                     "cites no source; add `sources` with a `loc`, or mark its claims unverified "
                     "and say so in the summary."))
 
+            for term in lesson.get("teaches", []):
+                if term.lower() not in low:
+                    issues.append(LintIssue(lid, title, "warn",
+                        f"declares that it teaches '{term}', but the text never names it."))
+
+            told = len(_NARRATION.findall(_prose(body))) if english and declared else 0
+            if told:
+                issues.append(LintIssue(lid, title, "warn",
+                    f"narrates its origin {told} time(s) (\"the lecture\", \"the source\"); state the fact "
+                    "directly and let `sources` carry the citation."))
+
             if kind in _PRACTICE_TYPES:
                 if kind == "challenge" and not any(f == "challenge" for f, _ in blocks):
                     issues.append(LintIssue(lid, title, "error",
@@ -148,6 +207,14 @@ def lint_course(course: Course) -> list[LintIssue]:
                 issues.append(LintIssue(lid, title, "warn",
                     f"only {interactive} interactive widget(s); aim for {TARGET_INTERACTIVE}+ per lesson "
                     f"(```quiz, ```fill, ```check, ```challenge, or a code block with an ```output)."))
+
+            limit = OPENING_CHECK_WORDS if lid == first_id else FIRST_CHECK_WORDS
+            before = _words_before_first_question(body)
+            if before is None or before > limit:
+                lead = "no question widget" if before is None else f"~{before} words before the first question"
+                issues.append(LintIssue(lid, title, "warn",
+                    f"{lead}; ask one (```quiz, ```fill or ```check) within the first {limit} words"
+                    + (", since this lesson opens the course." if lid == first_id else ".")))
 
             if words < MIN_PROSE_WORDS:
                 issues.append(LintIssue(lid, title, "error",
@@ -178,6 +245,11 @@ def lint_course(course: Course) -> list[LintIssue]:
                     f"only {code_n} code example(s); for a programming topic show more — aim for "
                     f"{TARGET_CODE_EXAMPLES}+ runnable snippets (worked example, a contrasting or "
                     f"broken-then-fixed pair, and a snippet in the exercise or pitfalls)."))
+
+            if code_n and not _has_predict(body):
+                issues.append(LintIssue(lid, title, "warn",
+                    "no predict-before-output; put a ```quiz or ```check that asks for a snippet's output "
+                    "directly above at least one code block."))
 
             asks = any(q in low[-240:] for q in QUESTION_MARKS) or (not english and any(f == "check" for f, _ in blocks))
             if not any(h in low for h in CHECK_HINTS) and not asks:

@@ -671,6 +671,19 @@ body{font-family:var(--ui);letter-spacing:-.003em}
 .fill-in.no{border-color:var(--bad);background:var(--bad-bg)}
 .lesson-quiz .explain{margin-top:10px}
 .lesson-challenge{border-color:#FCD34D}
+.lesson-quizset,.lesson-live{margin:22px 0;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface)}
+.lesson-quizset{background:var(--surface2)}
+.lesson-quizset .lesson-quiz{margin:12px 0}
+.qs-title{margin:0 0 4px;font-size:17px}
+.qs-score{font-weight:800;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.qs-score.done{color:var(--good)}
+.live-row{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:14px;color:var(--ink2)}
+.live-label{flex:0 0 auto;min-width:96px;font-weight:600}
+.live-in{flex:1;min-width:0}
+.live-in[type=text]{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-family:var(--mono);font-size:14px;background:#fff;color:var(--ink)}
+.live-in[type=range]{accent-color:var(--accent)}
+.live-val{flex:0 0 auto;min-width:36px;text-align:right;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.lesson-live .codeout{border:1px solid #1E2A40;border-radius:11px;margin:12px 0 0}
 .ch-title{margin:0 0 6px;font-size:17px}
 .ch-prompt{font-size:15px;line-height:1.6;color:var(--ink2)}
 .ch-code{display:block;width:100%;box-sizing:border-box;margin:10px 0;border:1px solid #1E2A40;border-radius:11px;background:#0E1524;color:#D6DEEB;font-family:var(--mono);font-size:13.5px;line-height:1.55;padding:12px 14px;resize:vertical;tab-size:2}
@@ -1002,3 +1015,7 @@ main.landing{display:block;padding:0 0 40px}
 @media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:36px 20px;gap:28px}.hero-h{font-size:32px}.learn ul,.about{grid-template-columns:1fr}.learn{padding:24px 20px}.about{padding:0}.card.lesson .lesson-h1{font-size:28px}.rm-mod{padding:4px 16px}}
 .read figure.diagram{overflow-x:auto}
 .read figure.diagram svg+svg{margin-top:18px}
+.read figure.diagram svg text{font-size:16px}
+
+.hero-card li.inc-link{cursor:pointer}
+.hero-card li.inc-link:hover b{text-decoration:underline}

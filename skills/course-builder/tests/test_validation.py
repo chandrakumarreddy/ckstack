@@ -109,6 +109,27 @@ def test_outline_validates_before_any_lesson_is_written(courses_tree, caplog):
     assert main(["validate", str(course)]) == 1
 
 
+def test_outline_gate_fails_on_a_term_needed_before_it_is_taught(courses_tree, caplog):
+    import json
+    import logging
+    from course_builder.cli import main
+    course = courses_tree / "sample-basics"
+    manifest = json.loads((course / "course.json").read_text())
+    lessons = manifest["modules"][0]["lessons"]
+    lessons.append({"id": "m1l2", "title": "Second lesson", "file": "lessons/m1l2.md"})
+
+    def gate(first: dict, second: dict) -> int:
+        lessons[0].update(first)
+        lessons[1].update(second)
+        (course / "course.json").write_text(json.dumps(manifest))
+        return main(["validate", str(course), "--outline"])
+
+    caplog.set_level(logging.INFO)
+    assert gate({"needs": ["closure"], "teaches": []}, {"teaches": ["closure"], "needs": []}) == 1
+    assert "m1l1" in caplog.text and "closure" in caplog.text
+    assert gate({"teaches": ["closure"], "needs": []}, {"needs": ["closure"], "teaches": []}) == 0
+
+
 def test_single_lesson_gate_fails_only_on_that_lessons_errors(courses_tree):
     from course_builder.cli import main
     course = courses_tree / "sample-basics"

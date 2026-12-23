@@ -515,7 +515,7 @@ function outlineHTML(c){
     inc(IC.doc, k.lessons+' lessons', 'across '+c.modules.length+' modules')+
     (nq?inc(IC.quiz, nq+' quizzes', 'with instant feedback'):"")+
     (k.challenges?inc(IC.bolt, k.challenges+' challenges', 'with hints and solutions'):"")+
-    (k.projects?inc(IC.wrench, k.projects+' projects', 'to build'):"")+
+    (k.projects?'<li class="inc-link" onclick="openProjects()">'+IC.wrench+'<span><b>'+k.projects+' projects</b> to build &rarr;</span></li>':"")+
     '</ul></div></div></section>';
   h+='<section class="sec">';
   if((c.outcomes||[]).length) h+='<div class="learn"><h2>What you\'ll learn</h2><ul>'+
@@ -540,6 +540,7 @@ function outlineHTML(c){
     h+='<div class="rm-lesson" onclick="openQuiz(\''+m.id+'\')"><span class="rm-dot"></span><a>Module quiz</a></div></details>';
   });
   h+='</div></section>';
+  h+=outlineProjectsHTML(c);
   const faq=(c.faq||[]).map(f=>'<details class="faq"><summary>'+esc(f.q)+'</summary><div>'+marked.parse(String(f.a||""))+'</div></details>').join("");
   h+='<section class="sec tail">'+studyPlanHTML(c)+
     (faq?'<div class="included"><div class="inc-faq"><h3>FAQ</h3>'+faq+'</div></div>':"")+
@@ -633,6 +634,24 @@ function mapHTML(c){
 }
 
 /* ---------- render ---------- */
+function outlineProjectsHTML(c){
+  const all=c.projects||[];
+  if(!all.length) return "";
+  const projects=all.slice().sort((a,b)=>(a.capstone?1:0)-(b.capstone?1:0));
+  let h='<section class="roadmap" id="projects"><div class="rm-in">'+
+    '<div class="rm-head"><h2>Projects</h2><span>'+projects.length+' end-to-end builds</span></div>'+
+    '<div class="proj-grid">';
+  projects.forEach((pr,i)=>{
+    const badge=pr.capstone?'<span class="pill pill-cap">'+IC.award+' Capstone</span>':(pr.difficulty?'<span class="pill">'+esc(pr.difficulty)+'</span>':"");
+    const hrs=pr.estimatedHours?'<span class="ptime">~'+pr.estimatedHours+'h</span>':"";
+    h+='<button class="pcard'+(pr.capstone?" pcard-cap":"")+'" onclick="openProject(\''+pr.id+'\')">'+
+      '<div class="pcard-top"><span class="pnum">'+(i+1)+'</span>'+badge+hrs+'</div>'+
+      '<h3 class="pcard-title">'+esc(pr.title)+'</h3>'+
+      '<p class="pcard-sum">'+esc(pr.summary)+'</p>'+
+      '<span class="pcard-go">Open project '+IC.arrow+'</span></button>';
+  });
+  return h+'</div><div style="margin-top:16px"><button class="btn" onclick="openProjects()">View all projects '+IC.arrow+'</button></div></div></section>';
+}
 function projectsHTML(c){
   const all = c.projects || [];
   // Non-capstone first (in order), capstone(s) last — the hard finisher.
@@ -695,7 +714,7 @@ function projectHTML(c){
 /* ---------- lesson enhancement: interactive diagrams ---------- */
 function enhanceLesson(){
   const art=document.querySelector("article.read");
-  if(art){ enhanceDiagrams(art); enhanceChecks(art); enhanceQuizzes(art); enhanceFills(art); enhanceChallenges(art); highlightCode(art); enhanceRunnable(art); enhanceCallouts(art); enhanceZoom(art); enhanceSectionNav(art); applyHighlights(art); }
+  if(art){ enhanceDiagrams(art); enhanceChecks(art); enhanceQuizzes(art); enhanceFills(art); enhanceChallenges(art); enhanceLive(art); highlightCode(art); enhanceRunnable(art); enhanceCallouts(art); enhanceZoom(art); enhanceSectionNav(art); applyHighlights(art); }
 }
 // A sticky "section tab" rail built from the lesson's real H2 headings — the
 // data-honest version of the mockup's lesson tabs (jump + scroll-spy active).
@@ -810,7 +829,7 @@ function highlightCode(art){
   art.querySelectorAll("pre > code").forEach(code => {
     if(code.dataset.hl) return;
     var cls=code.className||"";
-    if(/language-(diagram|check|quiz|fill|challenge|output)/.test(cls)) return;
+    if(/language-(diagram|check|quiz|fill|challenge|live|output)/.test(cls)) return;
     var m=cls.match(/language-([\w-]+)/);
     var lang=m?m[1].toLowerCase():"go";                         // course is Go-first; default to go
     var spec=HL_LANG[lang]||HL_LANG.go;
@@ -826,12 +845,13 @@ function tokenizeCode(src, spec){
   var parts=[];
   if(spec.block) parts.push("\\/\\*[\\s\\S]*?\\*\\/");
   (spec.line||[]).forEach(function(p){ parts.push(escapeRe(p)+"[^\\n]*"); });
-  var commentRe = parts.length ? "("+parts.join("|")+")" : "()";
+  var commentRe = parts.length ? "("+parts.join("|")+")" : "([^\\s\\S])";
   var strParts=['`[^`]*`','"(?:\\\\.|[^"\\\\])*"'];
   if(spec.sq) strParts.push("'(?:\\\\.|[^'\\\\])*'");
   var re=new RegExp(commentRe+"|("+strParts.join("|")+")|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|([A-Za-z_]\\w*)","g");
   var out="", last=0, mt;
   while((mt=re.exec(src))){
+    if(mt[0]===""){ re.lastIndex++; continue; }
     out+=esc(src.slice(last, mt.index));
     last=re.lastIndex;
     if(mt[1]) out+='<span class="tk-c">'+esc(mt[1])+'</span>';
@@ -875,39 +895,59 @@ function widgetSpec(code){ try{ return JSON.parse(code.textContent); }catch(e){ 
 function swapPre(code, node){ const pre=code.parentElement; pre.parentNode.replaceChild(node, pre); }
 function isJSLang(l){ return l==="js" || l==="javascript"; }
 
+function quizCard(s, tag, done){
+  const ans=new Set([].concat(s.answer));
+  const multi=ans.size>1;
+  const box=document.createElement("div"); box.className="lesson-quiz";
+  box.innerHTML='<div class="lw-tag">'+esc(tag)+'</div><div class="lc-q"><span class="lc-n">?</span><span>'+mdInline(s.q)+'</span></div>'+
+    (multi?'<div class="lc-hint">Select all that apply.</div>':"");
+  const picked=new Set(), opts=[];
+  const grade=()=>{
+    opts.forEach((o,k)=>{ o.classList.add("locked"); o.classList.remove("sel");
+      if(ans.has(k)) o.classList.add("correct"); else if(picked.has(k)) o.classList.add("wrong"); });
+    const right=picked.size===ans.size && [...picked].every(k=>ans.has(k));
+    const ex=document.createElement("div"); ex.className="explain";
+    ex.innerHTML="<b>"+(right?"Correct.":"Not quite.")+"</b> "+mdInline(s.explain||"");
+    box.appendChild(ex);
+    if(check) check.remove();
+    if(done) done(right);
+  };
+  let check=null;
+  s.options.forEach((opt,k)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="opt"; b.innerHTML=mdInline(opt);
+    b.onclick=()=>{ if(b.classList.contains("locked")) return;
+      if(multi){ picked.has(k)?picked.delete(k):picked.add(k); b.classList.toggle("sel"); }
+      else { picked.add(k); grade(); } };
+    opts.push(b); box.appendChild(b);
+  });
+  if(multi){ check=document.createElement("button"); check.type="button"; check.className="lc-toggle"; check.textContent="Check answer";
+    check.onclick=()=>{ if(picked.size) grade(); }; box.appendChild(check); }
+  return box;
+}
+function isQuizSpec(s){ return !!(s && s.q && Array.isArray(s.options)); }
 function enhanceQuizzes(art){
   art.querySelectorAll("pre > code.language-quiz").forEach(code => {
     const s=widgetSpec(code);
-    if(!s || !s.q || !Array.isArray(s.options)) return;
-    const ans=new Set([].concat(s.answer));
-    const multi=ans.size>1;
-    const box=document.createElement("div"); box.className="lesson-quiz";
-    box.innerHTML='<div class="lw-tag">Quiz</div><div class="lc-q"><span class="lc-n">?</span><span>'+mdInline(s.q)+'</span></div>'+
-      (multi?'<div class="lc-hint">Select all that apply.</div>':"");
-    const picked=new Set(), opts=[];
-    const grade=()=>{
-      opts.forEach((o,k)=>{ o.classList.add("locked"); o.classList.remove("sel");
-        if(ans.has(k)) o.classList.add("correct"); else if(picked.has(k)) o.classList.add("wrong"); });
-      const right=picked.size===ans.size && [...picked].every(k=>ans.has(k));
-      const ex=document.createElement("div"); ex.className="explain";
-      ex.innerHTML="<b>"+(right?"Correct.":"Not quite.")+"</b> "+mdInline(s.explain||"");
-      box.appendChild(ex);
-      if(check) check.remove();
+    if(isQuizSpec(s)) swapPre(code, quizCard(s, "Quiz"));
+  });
+  art.querySelectorAll("pre > code.language-quizset").forEach(code => {
+    const s=widgetSpec(code);
+    const qs=s && Array.isArray(s.questions) ? s.questions.filter(isQuizSpec) : [];
+    if(!qs.length) return;
+    const set=document.createElement("div"); set.className="lesson-quizset";
+    set.innerHTML='<div class="lw-tag">Quick win</div>'+(s.title?'<h4 class="qs-title">'+mdInline(s.title)+'</h4>':"");
+    const score=document.createElement("div"); score.className="qs-score";
+    let right=0, seen=0;
+    const show=()=>{
+      const all=seen===qs.length;
+      score.textContent=right+" / "+qs.length+" correct"+(all ? (right===qs.length ? ". Clean sweep." : ". The explanations above cover the ones you missed.") : "");
+      score.classList.toggle("done", all);
     };
-    let check=null;
-    s.options.forEach((opt,k)=>{
-      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.innerHTML=mdInline(opt);
-      b.onclick=()=>{ if(b.classList.contains("locked")) return;
-        if(multi){ picked.has(k)?picked.delete(k):picked.add(k); b.classList.toggle("sel"); }
-        else { picked.add(k); grade(); } };
-      opts.push(b); box.appendChild(b);
-    });
-    if(multi){ check=document.createElement("button"); check.type="button"; check.className="lc-toggle"; check.textContent="Check answer";
-      check.onclick=()=>{ if(picked.size) grade(); }; box.appendChild(check); }
-    swapPre(code, box);
+    qs.forEach((q,k)=>set.appendChild(quizCard(q, "Question "+(k+1)+" of "+qs.length, ok=>{ seen++; if(ok) right++; show(); })));
+    show(); set.appendChild(score);
+    swapPre(code, set);
   });
 }
-
 function enhanceFills(art){
   art.querySelectorAll("pre > code.language-fill").forEach(code => {
     const s=widgetSpec(code);
@@ -933,18 +973,18 @@ function enhanceFills(art){
   });
 }
 
-function runJS(src, calls, cb){
+function runJS(src, calls, cb, wait){
   const body='self.onmessage=function(e){var o=[];var f=function(a){return [].map.call(a,function(x){return typeof x==="object"&&x!==null?JSON.stringify(x):String(x);}).join(" ");};'+
     'console.log=console.info=console.warn=console.error=function(){o.push(f(arguments));};var r=[];'+
     'try{var t=(0,eval)(e.data.src+"\\n;["+e.data.calls.map(function(c){return "function(){return ("+c+")}";}).join(",")+"]");'+
     't.forEach(function(fn){try{r.push({v:JSON.stringify(fn())});}catch(x){r.push({e:String(x)});}});}catch(x){o.push(String(x));}'+
-    'setTimeout(function(){postMessage({out:o.join("\\n"),res:r});},e.data.calls.length?0:150);};';
+    'setTimeout(function(){postMessage({out:o.join("\\n"),res:r});},e.data.wait!=null?e.data.wait:(e.data.calls.length?0:150));};';
   let w;
   try{ w=new Worker(URL.createObjectURL(new Blob([body],{type:"text/javascript"}))); }catch(e){ cb(null); return; }
   const timer=setTimeout(()=>{ w.terminate(); cb({out:"Timed out after 3s (infinite loop?)",res:[]}); },3000);
   w.onmessage=e=>{ clearTimeout(timer); w.terminate(); cb(e.data); };
   w.onerror=()=>{ clearTimeout(timer); w.terminate(); cb(null); };
-  w.postMessage({src:src,calls:calls||[]});
+  w.postMessage({src:src,calls:calls||[],wait:wait});
 }
 
 function enhanceRunnable(art){
@@ -974,6 +1014,45 @@ function enhanceRunnable(art){
   });
 }
 
+function liveSource(s, values){
+  return s.controls.map(c=>"const "+c.name+" = "+JSON.stringify(values[c.name])+";\n").join("")+s.code;
+}
+function enhanceLive(art){
+  art.querySelectorAll("pre > code.language-live").forEach(code => {
+    const s=widgetSpec(code);
+    if(!s || !Array.isArray(s.controls) || !s.controls.length || typeof s.code!=="string") return;
+    const box=document.createElement("div"); box.className="lesson-live";
+    box.innerHTML='<div class="lw-tag">Try it live</div>'+(s.title?'<h4 class="ch-title">'+mdInline(s.title)+'</h4>':"")+
+      (s.prompt?'<div class="ch-prompt">'+mdInline(s.prompt)+'</div>':"");
+    const out=document.createElement("div"); out.className="codeout";
+    out.innerHTML='<div class="codeout-h">Output</div><pre></pre>';
+    const values={};
+    let seq=0, timer=null;
+    const run=()=>{
+      const mine=++seq;
+      runJS(liveSource(s, values), [], r=>{
+        if(mine===seq) out.querySelector("pre").textContent=r ? (r.out||"(no output)") : "Live code cannot run in this browser.";
+      }, 0);
+    };
+    s.controls.forEach(c=>{
+      const range=c.type==="range";
+      const row=document.createElement("label"); row.className="live-row";
+      const name=document.createElement("span"); name.className="live-label"; name.textContent=c.label||c.name;
+      const input=document.createElement("input"); input.className="live-in"; input.type=range?"range":"text";
+      const shown=document.createElement("span"); shown.className="live-val";
+      if(range){ input.min=c.min; input.max=c.max; input.step=c.step||"any"; }
+      else input.spellcheck=false;
+      input.value=c.value;
+      const read=()=>{ values[c.name]=range?Number(input.value):input.value; shown.textContent=range?input.value:""; };
+      read();
+      input.addEventListener("input", ()=>{ read(); clearTimeout(timer); timer=setTimeout(run, 120); });
+      row.appendChild(name); row.appendChild(input); row.appendChild(shown); box.appendChild(row);
+    });
+    box.appendChild(out);
+    swapPre(code, box);
+    run();
+  });
+}
 function enhanceChallenges(art){
   art.querySelectorAll("pre > code.language-challenge").forEach(code => {
     const s=widgetSpec(code);
@@ -1037,12 +1116,12 @@ function typeTag(l){ return LESSON_TYPES[l.type] ? '<span class="ltype ltype-'+l
 function courseCounts(c){
   const bodies=Object.values(c._bodies||{}).join("\n");
   const n=re=>(bodies.match(re)||[]).length;
-  const codeLangs=n(/^```(?!diagram|check|quiz|fill|challenge|output)[a-zA-Z]/gm);
+  const codeLangs=n(/^```(?!diagram|check|quiz|fill|challenge|live\s*$|output)[a-zA-Z]/gm);
   return {
     lessons: totalLessons(c),
-    quizzes: c.modules.filter(m=>m.quiz && m.quiz.questions && m.quiz.questions.length).length + n(/^```(quiz|fill|check)\s*$/gm),
+    quizzes: c.modules.filter(m=>m.quiz && m.quiz.questions && m.quiz.questions.length).length + n(/^```(quiz|quizset|fill|check)\s*$/gm),
     challenges: n(/^```challenge\s*$/gm),
-    playgrounds: n(/^```output\s*$/gm) + Math.max(0, n(/^```(js|javascript)\s*$/gm) - n(/^```(js|javascript)\s*\n(?:(?!```)[\s\S])*```\s*\n+```output/gm)),
+    playgrounds: n(/^```output\s*$/gm) + n(/^```live\s*$/gm) + Math.max(0, n(/^```(js|javascript)\s*$/gm) - n(/^```(js|javascript)\s*\n(?:(?!```)[\s\S])*```\s*\n+```output/gm)),
     illustrations: n(/^```diagram\s*$/gm) + n(/<figure class=["']diagram["']/g),
     snippets: codeLangs,
     projects: (c.projects||[]).length,

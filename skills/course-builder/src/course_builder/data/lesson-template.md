@@ -34,6 +34,10 @@ Open with the concrete problem this lesson solves — something the reader recog
 Explain how the thing actually works, building from what the reader already knows. This
 is the part that lets them reason about cases the lesson didn't show.
 
+```check
+{ "q": "Before you run it: what will this return, and why?", "a": "The result, and the reason in one sentence." }
+```
+
 ```sql
 -- a real, runnable example beats an abstract one
 SELECT ...;

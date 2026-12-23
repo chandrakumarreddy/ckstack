@@ -12,10 +12,12 @@ down for a narrow topic; never drop a part.
 | Modules | 6, one per stage of the subject's own pipeline, in order | Each module is one stage or one question; the order is the order a practitioner meets them |
 | Lessons | 27, four or five per module | Last lesson of every module is a `challenge` or a `project` |
 | Case study | 1, in the last module | A `case-study` lesson that puts the whole subject into one real system |
-| Module quiz | 4 or 5 questions each | After the challenge lesson |
+| Module quiz | 4 or 5 questions each; from module 2 on, one revisits an earlier module | After the challenge lesson |
 | Projects | 6: 2 beginner, 3 intermediate, 1 advanced capstone | Exactly one capstone |
-| Manifest extras | 7 outcomes, 3 prerequisites, 16 glossary terms, 4 FAQ, 3 next steps | All present; add a `studyPlan` only when the learner gave a time budget |
-| Length | about 4 hours | 8 to 10 minutes a lesson |
+| Manifest extras | 7 outcomes, 3 prerequisites, 24 glossary terms, 4 FAQ, 3 next steps | All present; add a `studyPlan` only when the learner gave a time budget |
+| Length | about 5 hours | 9 to 16 minutes a lesson |
+| First lesson | A guess-the-next-word `quiz` 53 words in; ends with a 3-question `quizset` | Act before you define |
+| Vocabulary | Every lesson declares `teaches` and `needs` | The outline gate audits the order |
 
 Module titles name the journey, not the jargon: "From web pages to token IDs", "Inside the
 model: the decoder-only Transformer", "Generating text: decoding strategies". Challenge
@@ -39,7 +41,8 @@ Every teaching lesson has these sections, in this order:
 | Prose | 1,300 to 2,300 words |
 | Diagrams | at least 1; 2 or 3 in a lesson that introduces a new stage; the first lesson has 3 |
 | Runnable code | 3 to 5 `js` blocks, each followed by its ```` ```output ```` |
-| Checks | 1 to 3 `quiz`, 1 or 2 `fill`, 1 to 3 `check` |
+| Checks | First question within 200 words; a predict question above 96 of 98 runnable blocks |
+| Live controls | 2 `live` blocks in the course (a tokenizer box, a temperature slider) |
 | Challenge lessons | 900 to 1,800 words, 1 diagram, 1 `challenge` block with tests, 1 or 2 runnable blocks |
 
 The first diagram sits in the first screen of the lesson, right under the hook. Each later

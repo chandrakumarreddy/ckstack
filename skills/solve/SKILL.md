@@ -39,6 +39,7 @@ Choose the smallest size that fits. Move up when a surprise shows you were wrong
 | You do not know how this code works | `how` |
 | You do not know why it was built this way | `why` |
 | The change needs new types, boundaries, or an API | `blueprint` |
+| The design is large, contested, or moves who owns state across modules or services | `architect` |
 | Something is broken and you can trigger it | `fix` |
 | A live system gives missing, wrong, or slow output and the cause is unclear | `interrogate` |
 | Someone or something says it cannot be done | `unblock` |

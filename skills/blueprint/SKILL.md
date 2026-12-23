@@ -1,7 +1,7 @@
 ---
 name: blueprint
 license: MIT
-description: Design the types, boundaries, and call sites of a change before writing it, by comparing two different shapes against real use cases. Use for "design this", "architect this", "what should the API look like", "review this design", or when a change crosses modules and the wrong shape would be costly to undo.
+description: Design the types, boundaries, and call sites of a change before writing it, by comparing two different shapes against real use cases. Use for "design this", "what should the API look like", "review this design", or when a change crosses modules and the wrong shape would be costly to undo. For a large or contested design, use architect.
 ---
 
 # Blueprint

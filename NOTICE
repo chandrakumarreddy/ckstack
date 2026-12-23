@@ -1,6 +1,7 @@
 The learn, how, why and unslop skills are adapted from pstack 0.15.51
 (https://github.com/cursor/plugins/tree/main/pstack), used under the MIT License below.
 learn is pstack's teach skill, renamed.
+architect builds on ideas from pstack's architect and arena skills.
 
 MIT License
 

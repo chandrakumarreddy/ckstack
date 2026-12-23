@@ -12,6 +12,7 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `brief` | Turns a rough request into a brief an expert could act on. |
 | `research` | Answers a question from primary sources, with each important claim checked. |
 | `blueprint` | Compares two designs against real use cases before any code is written. |
+| `architect` | Has independent designs compete for a large change, picks one with evidence, and keeps the code true to it. |
 | `unblock` | Finds where a "can't be done" is really enforced, and a way through if there is one. |
 | `fix` | Reproduces a bug, proves its cause, fixes it, and looks for the same bug elsewhere. |
 | `redteam` | Tries to break a change before it ships, and reports only what it can show. |
@@ -219,4 +220,4 @@ One test opens the viewer in headless Chrome or Brave and is skipped when neithe
 
 MIT. See `LICENSE`.
 
-`learn` and its helpers `how`, `why` and `unslop` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. `learn` is pstack's `teach` skill, renamed, with its Cursor and Claude Code specific instructions removed. See `NOTICE`.
+`learn` and its helpers `how`, `why` and `unslop` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. `architect` builds on ideas from pstack's `architect` and `arena` skills. `learn` is pstack's `teach` skill, renamed, with its Cursor and Claude Code specific instructions removed. See `NOTICE`.

@@ -218,7 +218,7 @@ function sidebarCollapsed(){ try{ return localStorage.getItem("cb-sidebar")==="1
 function toggleSidebar(){ try{ localStorage.setItem("cb-sidebar", sidebarCollapsed()?"0":"1"); }catch{} render(); }
 function shellOpen(active){
   const link=(label,on,key)=>'<button class="sn-link'+(active===key?" active":"")+'" onclick="'+on+'">'+label+'</button>';
-  return '<div class="app"><header class="snav">'+
+  return '<div class="app app-'+active+'"><header class="snav">'+
     '<button class="sn-brand" onclick="openLibrary()" aria-label="My Learning"><span class="brand-mark">'+IC.grad+'</span></button>'+
     link("My Learning","openLibrary()","library")+link("Create","openGenerate()","generate")+link("Dashboard","openDashboard()","dashboard")+
     '</header><div class="appbody">';
@@ -235,21 +235,6 @@ function progressCardHTML(){
     '<div class="prog-card-bar"><div style="width:'+p+'%"></div></div>'+
     '<div class="prog-card-meta">'+done+' of '+total+' lessons · '+started+' course'+(started===1?"":"s")+' started</div></div>';
 }
-// A language/topic monogram tile for course cards (the Go/JS/Py squares in the mockup).
-function langTile(c){
-  var h=((c.slug||"")+" "+(c.title||"")+" "+(c.topic||"")).toLowerCase();
-  var map=[
-    [/\bgolang\b|\bgo\b/,{label:"Go",bg:"#E0F2F1",fg:"#00838F"}],
-    [/type ?script|\bts\b/,{label:"TS",bg:"#DBEAFE",fg:"#1D4ED8"}],
-    [/java ?script|\bjs\b/,{label:"JS",bg:"#FEF3C7",fg:"#B45309"}],
-    [/python|\bpy\b/,{label:"Py",bg:"#E0E7FF",fg:"#4F46E5"}],
-    [/\brust\b/,{label:"Rs",bg:"#FBE7DD",fg:"#B4400F"}],
-    [/\breact\b/,{label:"Re",bg:"#E0F2FE",fg:"#0369A1"}]
-  ];
-  for(var i=0;i<map.length;i++) if(map[i][0].test(h)) return map[i][1];
-  var w=(c.title||"?").replace(/[^A-Za-z ]/g,"").trim().split(/\s+/);
-  return {label:((w[0]?w[0][0]:"?")+(w[1]?w[1][0]:"")).toUpperCase(),bg:"var(--accent-bg)",fg:"var(--accent-d)"};
-}
 function hashHue(t){ var h=0; for(var i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))>>>0; return h%360; }
 function nextUp(c){
   const d=getDone(c.slug);
@@ -260,43 +245,58 @@ function resumeCourse(slug){
   const c=allCourses().find(function(x){ return x.slug===slug; }); if(!c) return;
   const n=nextUp(c); openCourse(slug); if(n) openLesson(n.m.id,n.l.id);
 }
+const COVERS=["#B5301F","#1D50AE","#146B48","#85235F","#A04800","#0B6577"];
+function coverOf(c){
+  const used=[];
+  for(const o of allCourses()){
+    let i=hashHue(o.slug||o.title||"")%COVERS.length;
+    if(used.length%COVERS.length===0) used.length=0;
+    while(used.includes(i)) i=(i+1)%COVERS.length;
+    used.push(i);
+    if(o.slug===c.slug) return COVERS[i];
+  }
+  return COVERS[hashHue(c.slug||c.title||"")%COVERS.length];
+}
+function levelOf(c){ return c.difficulty ? c.difficulty.charAt(0).toUpperCase()+c.difficulty.slice(1) : ""; }
+function mostLessons(c){ return Math.max.apply(null,[1].concat(c.modules.map(function(m){ return m.lessons.length; }))); }
+function blocksHTML(c,m){
+  const dn=getDone(c.slug), n=nextUp(c);
+  return m.lessons.map(function(l){ return '<i'+(dn.has(l.id)?' class="on"':n&&n.l===l?' class="next"':"")+'></i>'; }).join("");
+}
+function artHTML(c){
+  return '<div class="bk-art'+(totalLessons(c)>14?" bk-rows":"")+'" style="--n:'+mostLessons(c)+'" aria-hidden="true">'+
+    c.modules.map(function(m){ return '<span style="--l:'+m.lessons.length+'">'+blocksHTML(c,m)+'</span>'; }).join("")+'</div>';
+}
+function bookHTML(c,title){
+  return '<div class="bk'+((c.title||"").length>34?" bk-long":"")+'" style="--cv:'+coverOf(c)+'">'+title+artHTML(c)+'</div>';
+}
 function featuredHTML(c){
-  const n=nextUp(c), p=pct(c), tot=totalLessons(c), dn=getDone(c.slug), started=dn.size>0;
-  const R=24, C=2*Math.PI*R;
+  const n=nextUp(c), dn=getDone(c.slug), started=dn.size>0;
   const rows=c.modules.slice(0,6).map(function(m,i){
     const md=m.lessons.filter(function(l){ return dn.has(l.id); }).length, full=md===m.lessons.length, cur=n&&n.m===m;
     return '<li class="ft-mod'+(full?" done":cur?" cur":"")+'"><span class="ft-dot">'+(full?IC.check:(i+1))+'</span>'+
-      '<span class="ft-mod-t">'+esc(m.title)+'</span><span class="ft-mod-n">'+md+'/'+m.lessons.length+'</span></li>';
+      '<span class="ft-mod-t">'+esc(m.title)+'</span><span class="ft-mod-n">'+(md&&!full?md+' of ':'')+m.lessons.length+(md&&!full?' done':' lesson'+(m.lessons.length===1?"":"s"))+'</span></li>';
   }).join("");
-  const more=c.modules.length>6 ? '<p class="ft-more">+'+(c.modules.length-6)+' more modules</p>' : "";
-  const mins=n.l.estimatedMinutes ? ' · '+n.l.estimatedMinutes+' min' : "";
+  const more=c.modules.length>6 ? '<p class="ft-more">and '+(c.modules.length-6)+' more module'+(c.modules.length===7?"":"s")+'</p>' : "";
+  const mins=n.l.estimatedMinutes ? '<span class="ft-min">'+n.l.estimatedMinutes+' minutes</span>' : "";
   return '<section class="ft" onclick="resumeCourse(\''+c.slug+'\')">'+
-    '<div class="ft-l"><span class="ft-tag"><i></i>'+(started?"Continue learning":"Start here")+'</span>'+
-    '<h2 class="ft-title">'+esc(c.title)+'</h2>'+
-    '<p class="ft-sub">'+esc(c.subtitle||"")+'</p>'+
-    '<div class="ft-next"><div class="ft-next-txt"><span class="ft-next-k">Up next · Module '+(n.i+1)+mins+'</span>'+
-    '<span class="ft-next-t">'+esc(n.l.title)+'</span></div>'+
-    '<button class="ft-go" type="button">'+(started?"Resume":"Start")+' '+IC.arrow+'</button></div></div>'+
-    '<div class="ft-r"><div class="ft-r-head"><svg class="ft-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="'+R+'"/>'+
-    '<circle class="ft-ring-v" cx="30" cy="30" r="'+R+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p/100)).toFixed(1)+'"/>'+
-    '<text x="30" y="34.5" text-anchor="middle">'+p+'%</text></svg>'+
-    '<div><div class="ft-r-t">Your path</div><div class="ft-r-s">'+dn.size+' of '+tot+' lessons done</div></div></div>'+
-    '<ol class="ft-mods">'+rows+'</ol>'+more+'</div></section>';
+    bookHTML(c,'<h2 class="bk-title">'+esc(c.title)+'</h2>')+
+    '<div class="ft-page"><p class="ft-k">Module '+(n.i+1)+' of '+esc(c.title)+'</p>'+
+    '<h3 class="ft-next'+(n.l.title.length>26?" long":"")+'">'+esc(n.l.title)+'</h3>'+
+    '<div class="ft-act"><button class="ft-go" type="button">'+(started?"Resume lesson":"Start lesson")+'</button>'+mins+'</div>'+
+    '<h4 class="ft-path">Your path <span>'+dn.size+' of '+totalLessons(c)+' lessons done</span></h4><ol class="ft-mods">'+rows+'</ol>'+more+'</div></section>';
 }
 function cardHTML(c){
   const tot=totalLessons(c); const p=pct(c);
-  const x = c._uploaded ? '<button class="card-x" title="Remove from library" onclick="event.stopPropagation();removeCourse(\''+c.slug+'\')">&times;</button>' : "";
+  const x = c._uploaded ? '<button class="kc-x" title="Remove from library" aria-label="Remove '+esc(c.title)+' from library" onclick="event.stopPropagation();removeCourse(\''+c.slug+'\')">Remove</button>' : "";
   const st = p>=100 ? "done" : p>0 ? "progress" : "new";
   const hay=((c.title||"")+" "+(c.subtitle||"")+" "+(c.topic||"")+" "+(c.difficulty||"")).toLowerCase().replace(/[<>"]/g,"");
   const nm=c.modules.length;
-  return '<div class="kc" data-status="'+st+'" data-search="'+hay+'" style="--h:'+hashHue(c.slug||c.title||"")+'" onclick="openCourse(\''+c.slug+'\')">'+x+
-    '<div class="kc-cover"><span class="kc-mono">'+esc(langTile(c).label)+'</span>'+
-    (c.difficulty?'<span class="kc-level">'+esc(c.difficulty.charAt(0).toUpperCase()+c.difficulty.slice(1))+'</span>':"")+'</div>'+
-    '<div class="kc-body"><h3 class="kc-title">'+esc(c.title)+'</h3>'+
-    '<p class="kc-sub">'+esc(c.subtitle||"")+'</p>'+
-    '<div class="kc-foot"><span>'+nm+' module'+(nm===1?"":"s")+' · '+tot+' lessons</span>'+
-    '<span class="kc-st kc-st-'+st+'">'+(p>=100?"Completed":p>0?p+"%":"Not started")+'</span></div>'+
-    '<div class="kc-bar"><span style="width:'+p+'%"></span></div></div></div>';
+  return '<div class="kc" data-status="'+st+'" data-search="'+hay+'" onclick="openCourse(\''+c.slug+'\')">'+
+    '<div class="bk" style="--cv:'+coverOf(c)+'">'+artHTML(c)+'</div>'+
+    '<div class="kc-main"><h3 class="kc-t"><button type="button">'+esc(c.title)+'</button></h3><p class="kc-sub">'+esc(c.subtitle||"")+'</p></div>'+
+    '<div class="kc-meta"><p class="kc-foot">'+(c.difficulty?esc(levelOf(c))+", ":"")+nm+' module'+(nm===1?"":"s")+', '+tot+' lesson'+(tot===1?"":"s")+'</p>'+
+    '<p class="kc-st">'+(p>=100?"Completed":p>0?p+"% done":"Not started")+'</p>'+x+'</div></div>';
 }
 var catQ="", catTab="all";
 function filterCatalog(q){ catQ=(q||"").trim().toLowerCase(); applyCatalog(); }
@@ -307,7 +307,7 @@ function setCatTab(t){
 }
 function applyCatalog(){
   var any=false;
-  document.querySelectorAll(".catalog .kc").forEach(function(e){
+  document.querySelectorAll(".catalog .kc:not(.kc-new)").forEach(function(e){
     var show=(!catQ || (e.getAttribute("data-search")||"").indexOf(catQ)>=0) && (catTab==="all" || e.getAttribute("data-status")===catTab);
     e.style.display = show ? "" : "none"; if(show) any=true;
   });
@@ -317,10 +317,10 @@ function applyCatalog(){
 function libraryHTML(){
   const courses=allCourses();
   const cards=courses.map(cardHTML).join("");
-  const empty='<div class="empty">'+IC.book+'<h3>No courses yet</h3>'+
+  const empty='<div class="empty"><div class="bk" style="--cv:'+COVERS[0]+'" aria-hidden="true"><div class="bk-art" style="--n:3"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i></span></div></div><div class="empty-txt"><h3>No courses yet</h3>'+
     '<p>Generate one with your AI coding agent using the course-builder skill, or upload a course file you already have.</p>'+
-    '<div class="empty-actions"><button class="btn btn-dark" onclick="openGenerate()">'+IC.spark+' Generate course</button>'+
-    '<button class="btn" onclick="pickFile()">'+IC.upload+' Upload course</button></div></div>';
+    '<div class="empty-actions"><button class="btn btn-dark" onclick="openGenerate()">Generate course</button>'+
+    '<button class="btn" onclick="pickFile()">Upload course</button></div></div></div>';
   catQ=""; catTab="all";
   let done=0, total=0; const cnt={all:courses.length,progress:0,new:0,done:0};
   courses.forEach(function(c){ const p=pct(c); done+=getDone(c.slug).size; total+=totalLessons(c); cnt[p>=100?"done":p>0?"progress":"new"]++; });
@@ -329,23 +329,24 @@ function libraryHTML(){
   const hello=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
   const nc=courses.length+' course'+(courses.length===1?"":"s");
   const sub=!courses.length ? "Your shelf is empty. Build your first course below." :
-    done ? '<b>'+done+'</b> of <b>'+total+'</b> lessons done across '+nc+(streak>0?' · <b>'+streak+'-day</b> streak':"") :
+    courses.length===1 ? (done&&streak>0?'<b>'+streak+'-day</b> streak':"Ready when you are.") :
+    done ? '<b>'+done+'</b> of <b>'+total+'</b> lessons done across '+nc+(streak>0?', <b>'+streak+'-day</b> streak':"") :
     '<b>'+total+'</b> lessons across '+nc+', ready when you are.';
   const feat=courses.find(function(c){ const p=pct(c); return p>0&&p<100&&nextUp(c); })||courses.find(function(c){ return pct(c)===0&&nextUp(c); });
-  const add='<div class="kc-new" onclick="openGenerate()"><span class="kc-new-plus">+</span><b>Create a course</b>'+
-    '<span>Give your AI agent a topic or source files and it builds the course.</span>'+
-    '<button type="button" class="kc-new-up" onclick="event.stopPropagation();pickFile()">'+IC.upload+' or upload a course file</button></div>';
+  const add='<div class="kc kc-new" onclick="openGenerate()"><div class="bk bk-blank" aria-hidden="true">+</div><div class="kc-main"><h3 class="kc-t"><button type="button">Create a course</button></h3>'+
+    '<p class="kc-sub">Give your AI agent a topic or source files and it builds the course.</p>'+
+    '<button type="button" class="kc-up" onclick="event.stopPropagation();pickFile()">or upload a course file</button></div></div>';
   return shellOpen("library")+'<main><div class="page home" id="dropzone">'+
-    '<div class="home-top"><div><p class="home-date">'+now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+'</p>'+
-    '<h1 class="home-h">'+hello+'</h1><p class="home-sub">'+sub+'</p></div>'+
-    '<div class="home-actions"><button class="btn" onclick="pickFile()">'+IC.upload+' Upload</button>'+
-    '<button class="btn btn-dark" onclick="openGenerate()">'+IC.spark+' New course</button></div></div>'+
     '<input type="file" id="fileInput" accept=".json,application/json" multiple style="display:none" onchange="onUploadFiles(this.files)">'+
-    (courses.length ? (feat?featuredHTML(feat):"")+
-      '<div class="lib-head"><h2 class="lib-h">Library</h2>'+
+    '<div class="sheet"><div class="home-in"><div class="home-top"><h1 class="home-h">'+hello+'</h1><p class="home-sub">'+sub+'</p>'+
+    '<p class="home-date">'+now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+'</p></div>'+
+    (courses.length ? (feat?featuredHTML(feat):"") : empty)+'</div></div>'+
+    (courses.length ? '<div class="shelf"><div class="home-in"><div class="lib-head"><h2 class="lib-h">Library</h2>'+
       '<div class="home-tabs">'+tab("all","All")+tab("progress","In progress")+tab("new","Not started")+tab("done","Completed")+'</div>'+
-      '<label class="home-search">'+IC_SEARCH+'<input type="text" placeholder="Search courses" oninput="filterCatalog(this.value)"></label></div>'+
-      '<div class="catalog">'+cards+add+'</div><p id="catNone" class="cat-none" style="display:none">No courses match.</p>' : empty)+
+      '<label class="home-search">'+IC_SEARCH+'<input type="text" placeholder="Search courses" aria-label="Search courses" oninput="filterCatalog(this.value)"></label>'+
+      '<div class="home-actions"><button class="btn" onclick="pickFile()">Upload</button>'+
+      '<button class="btn btn-dark" onclick="openGenerate()">New course</button></div></div>'+
+      '<div class="catalog">'+cards+add+'</div><p id="catNone" class="cat-none" style="display:none">No courses match.</p></div></div>' : "")+
     '</div></main></div></div>';
 }
 

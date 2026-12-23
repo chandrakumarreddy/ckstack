@@ -17,6 +17,7 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `fix` | Reproduces a bug, proves its cause, fixes it, and looks for the same bug elsewhere. |
 | `redteam` | Tries to break a change before it ships, and reports only what it can show. |
 | `prove` | Checks every requirement against the real result: PASS, FAIL or NOT VERIFIED. |
+| `land` | Takes finished work to a pull request that is ready to merge: commits, opens it, answers comments and gets the checks passing. |
 | `trim` | Makes code or writing simpler without changing what it does. |
 | `never-again` | Turns a repeated mistake into something the project prevents. |
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |

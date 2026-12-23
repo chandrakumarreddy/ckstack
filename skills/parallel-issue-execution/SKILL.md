@@ -74,8 +74,8 @@ As each green commit arrives, inspect its diff and rerun its affected tests your
 Once, at the end:
 
 1. Run the full suite, a check in the browser if the change has a user interface, and `prove` on the merged result, with each ticket's acceptance test as a check.
-2. Deliver the result as approved.
+2. Deliver the result as approved. For a pull request, follow `land` with the integration branch and all its tickets as one change.
 3. Draft the Linear comments. Each names the commit and the check that passed, and says whether the fix is merged or live. Post them from this session after the user approves the text. Do not close a ticket for a fix that is not live unless the user says so.
-4. Stop finished sessions. Remove a worktree only when its commits are in the branch you delivered, and nothing in it is uncommitted.
+4. Stop finished sessions. Remove a session's worktree only when its commits are in the branch you delivered, and nothing in it is uncommitted. Keep the integration worktree while its pull request is open.
 
 **Reply:** one row for every ticket in the table: passed, failed, not verified, or blocked, with evidence, commit, and what is left.

@@ -36,7 +36,7 @@ Profile or trace the slow case. Write where the time goes, with shares that add 
 
 A cache is a second copy of a fact. Before you add one, say what makes it out of date, and put everything the result depends on in its key, such as user, tenant, language, and permissions. A key that leaves one out can show one user another's data.
 
-If the fix moves a boundary or an owner of state, use `blueprint`.
+If the fix moves a boundary, use `blueprint`. If it moves who owns state across modules or services, use `architect`.
 
 ## 5. One change, one measurement
 

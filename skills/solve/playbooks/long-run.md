@@ -19,7 +19,7 @@ WHERE     branch, folders, key files, running processes
 
 Write state, not a story. Keep it under 60 lines. Never put passwords or tokens in it.
 
-Before the user leaves, ask in one message for every approval you can foresee. "Keep going" does not approve the actions in step 6 of `solve`.
+Before the user leaves, ask in one message for every approval you can foresee, with each action named on its own line. "Keep going" does not approve the actions in step 6 of `solve`.
 
 ## Run
 

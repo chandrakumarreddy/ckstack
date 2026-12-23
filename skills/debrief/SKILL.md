@@ -25,7 +25,7 @@ Lead with the one thing that matters most. Group the rest under two to four goal
 
 - **Payments.** Duplicate charges stopped after yesterday's release. None in 24 hours.
 - **Refunds.** Built and tested. Waiting on your first answer below.
-- **Search.** No change since Monday.
+- **Search.** No change since Monday. Waiting on your second answer.
 - **Not checked:** the nightly import. I cannot open its logs.
 
 **Needs you (2):**
@@ -44,7 +44,7 @@ Use the real diff from the merge base. Check that every commit belongs to this c
 - **Where**, as a small table of area and what changed there. Mark where behavior changes and what is only generated, moved, or renamed. Add a diagram only when the flow between parts changed.
 - **Evidence.** What was run and what it showed.
 - **Risk.** The worst likely failure, how to undo it, and what is not verified. A revert does not restore deleted data or recall a message, so say whether the effect can be undone too.
-- **Your recommendation.** Merge, wait, or look closely at one named part. Do not say merge while a required check is failing or running, a conflict exists, or a review comment or requested change is open. Name what is open.
+- **Your recommendation.** Merge, wait, or look closely at one named part. Do not say merge while a required check is failing or running, a conflict exists, a requested change is open, a required approval is missing, or a review comment has no answer. Name what is open.
 
 ### Decision
 

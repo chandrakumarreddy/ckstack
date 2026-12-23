@@ -269,7 +269,6 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   @media (max-width:860px){
-    .layout{grid-template-columns:1fr}
     aside{border-right:0;border-bottom:1px solid var(--line)}
     main{padding:24px 18px 70px}
     .card{padding:24px 20px}
@@ -727,7 +726,7 @@ body{font-family:var(--ui);letter-spacing:-.003em}
 
 .layout>aside{position:sticky;top:53px;align-self:start;height:calc(100vh - 53px);overflow-y:auto;scrollbar-width:none}
 .layout>aside::-webkit-scrollbar{display:none}
-@media (max-width:860px){.layout>aside{position:static;height:auto;overflow:visible}}
+@media (max-width:860px){.layout>aside{display:none}}
 
 body:has(.layout){background:var(--surface)}
 .chead{display:flex;align-items:center;gap:16px;height:52px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -1012,7 +1011,7 @@ main.landing{display:block;padding:0 0 40px}
 .card.lesson .bc{margin-bottom:18px}
 .card.lesson .lesson-h1{font-size:38px;line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}
 .card.lesson .obj li{font-size:15px;color:var(--ink)}
-@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:36px 20px;gap:28px}.hero-h{font-size:32px}.learn ul,.about{grid-template-columns:1fr}.learn{padding:24px 20px}.about{padding:0}.card.lesson .lesson-h1{font-size:28px}.rm-mod{padding:4px 16px}}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:36px 20px;gap:28px}.hero-h{font-size:32px}.learn ul,.about{grid-template-columns:1fr}.learn{padding:24px 20px}.about{padding:0}.card.lesson .lesson-h1{font-size:28px}.rm-mod{padding:4px 16px}.layout{grid-template-columns:minmax(0,1fr)}}
 .read figure.diagram{overflow-x:auto}
 .read figure.diagram svg+svg{margin-top:18px}
 .read figure.diagram svg text{font-size:16px}

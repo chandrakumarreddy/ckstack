@@ -35,3 +35,4 @@
 - 2026-12-10: Figure text rule lowered from 12px to 10px — why: user asked for smaller; supersedes the 12px entry
 - 2026-12-10: Figure text rule set to 16px — why: user request; supersedes the 10px entry
 - 2026-12-23: Library page: next lesson and Start first, a plain cover drawn from the course's real lessons beside it, courses as full-width rows; Jost embedded for this page only — why: picked by the user from three directions, then blind-judged rounds; supersedes the dark featured panel and hashed-hue grid
+- 2026-12-23: Screens up to 860px hide the side outline on lesson, quiz and project pages — why: a later column rule left 24px for the text, and the Outline tab has the same links, search and progress; not: stacking the outline above every lesson

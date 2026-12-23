@@ -108,6 +108,17 @@ R.raw=document.querySelectorAll('code.language-quiz,code.language-quizset,code.l
 R.lesson=document.body.innerText;
 R.lang=document.querySelector('main').lang;
 R.dir=document.querySelector('main').dir;
+const phone=document.createElement('iframe');
+phone.style.cssText='width:390px;height:844px;border:0';
+document.body.appendChild(phone);
+const copy=document.documentElement.cloneNode(true);
+copy.querySelectorAll('script,iframe,img').forEach(e=>e.remove());
+phone.contentDocument.write('<!doctype html>'+copy.outerHTML);
+phone.contentDocument.close();
+await W(300);
+R.phoneText=phone.contentDocument.querySelector('article.read').getBoundingClientRect().width;
+R.phoneOverflow=phone.contentDocument.documentElement.scrollWidth-phone.clientWidth;
+phone.remove();
 location.hash='#/course/sample-basics';
 await W(600);
 R.outline=document.body.innerText;
@@ -202,6 +213,11 @@ def test_every_lesson_widget_renders_and_responds(probe_result: dict):
     assert r["liveStart"] == "abab"
     assert r["live"] == "catcatcatcat"
     assert "Based on" in r["lesson"] and "pp. 3-4" in r["lesson"]
+
+
+def test_lesson_text_fills_a_phone_screen(probe_result: dict):
+    assert probe_result["phoneText"] >= 300
+    assert probe_result["phoneOverflow"] <= 0
 
 
 def test_course_outline_shows_counts_and_sources(probe_result: dict):

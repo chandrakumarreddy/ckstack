@@ -24,6 +24,7 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `land` | Takes finished work to a pull request that is ready to merge: commits, opens it, answers comments and gets the checks passing. |
 | `trim` | Makes code or writing simpler without changing what it does. |
 | `rules-or-model` | Audits one module for hand-written rules a language model would handle better, and model calls that plain code should replace. |
+| `write-article` | Helps you write your own Medium articles and X posts: interviews you, outlines, critiques your draft, checks facts and draws plain figures. |
 | `never-again` | Turns a repeated mistake into something the project prevents. |
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
 | `interrogate` | Investigates why a system gives missing, wrong or slow results, then writes a plan to fix it. |

@@ -356,7 +356,9 @@ reader, interactive quizzes, a map view, and progress tracking. It also writes a
 shareable one-file bundle (`<slug>.course.json`) into each course folder.
 
 Open `library.html` in a browser. Go through the outline, one lesson of each type, a quiz, and a
-challenge, and look at every diagram for cut or overlapping text. Fix what you see and build
+challenge, and look at every diagram for cut or overlapping text. Then open the lessons with the
+longest code lines, the widest table, and the longest title at phone width, about 390 pixels. The
+page must not scroll sideways. Fix what you see and build
 again. If you cannot open it, say that the look was not checked. Then tell the author the path; they double-click `library.html` to open it (it runs fully offline).
 
 Other commands (same `--project "$SKILL_DIR"` pattern, run from the user's project):
@@ -392,6 +394,9 @@ Re-run both commands whenever you add or regenerate a course; the author can als
   directory with `--project "$SKILL_DIR"` and a `./courses/` target.
 - **`uv sync` / build import errors** → `--project` must point at the skill's base directory
   (the one with `pyproject.toml`).
+- **An existing library still has the old look after the skill was updated** → `library.html`
+  keeps the viewer it was built with. Run `build` again. It rewrites `library.html` and the
+  `<slug>.course.json` bundles, and leaves the lessons and `course.json` as they are.
 - **Schema validation error on build** → the message names the offending field and course;
   fix the `course.json` to match `src/course_builder/data/course.schema.json` (common causes:
   fewer than 5 projects, an `id` not matching its pattern, a missing required field).

@@ -16,6 +16,7 @@ Write a short brief:
 
 - where the code is, how to run it, and how to run its tests;
 - what it promises, from the request, the spec, the docs, its tests, and its callers. Quote the source, and mark what you inferred;
+- where real records or files are, if they are safe to read, because made-up ones are tidier;
 - what must not change: public names, stored formats, and behavior others rely on.
 
 Leave out your opinion, how it was built, and what you suspect.

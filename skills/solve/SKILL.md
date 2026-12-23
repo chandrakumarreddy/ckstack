@@ -8,17 +8,20 @@ description: Take any task from a rough request to a proven result. Sizes the ta
 
 Get the user the outcome they asked for, with evidence that it works.
 
-1. **Set the finish line.** Say what will be true when this is done, and the check that can show it is false. Read the project's instruction files for limits.
+1. **Set the finish line.** Say what will be true when this is done, and the check that can show it is false. Read the project's instruction files for limits. If the thing to change appears in more than one place, such as a look shared by several pages, list the places first. Cover them all, or name the ones you leave out before you start.
 2. **Question the named fix.** If the request names a fix, check that it reaches the outcome within those limits. If it does not, or something simpler does, build what reaches the outcome and say why. Ask first if that changes what the user gets.
-3. **Do the riskiest part first**, with the cheapest test that can fail. Then work in steps that each end in a check.
-4. **Check the real thing.** Leave a test for behavior you added or changed. Never loosen a check to pass it.
+3. **Do the riskiest part first**, with the cheapest test that can fail. Then work in steps that each end in a check. Put each check at the earliest step that can show the fault.
+4. **Check the real thing**, with the user's own data when you can read it. A sample is short and tidy, and passes where real data fails. Leave a test for behavior you added or changed. Never loosen a check to pass it.
 5. **Read the final diff.** Remove what the request did not need. Leave the user's uncommitted work as it is.
+6. **Check that the user has it.** Files already built, copies already installed, and pages already open keep the old version. Update the ones the request covers, and tell the user about the rest.
 
 Ask only when two readings lead to different work and nothing you can read or try settles it. Otherwise state your assumption and go on.
 
 Get approval before you delete data, deploy, message people, spend money, rewrite shared history, or widen the scope. If a tool or permission is refused, do not reach the same end another way.
 
 After two failed fixes for the same check, stop and test what both assumed.
+
+A message that arrives while you work adds to the task, unless it says to stop or replaces part of it. Finish both.
 
 ## Other skills and playbooks
 

@@ -41,7 +41,7 @@ Run each request more than once, because results vary. If the results are the sa
 
 For each failure, find the line that caused it or the line that is missing. Change one thing, then run every request again except those set aside, because a repair for one can break another. Correct the general reason and not the single example, or the text will fit only your tests. Before you add a line, try to make an existing one clearer or to remove one. Never drop or weaken a safety rule, an approval step, or a promise to the user to make the text shorter or to pass a request.
 
-When every request passes and a round changes nothing, run the ones you set aside. If one fails, correct the general reason, run all of them again, and set a new one aside for the next check. Then read the whole text once as a stranger. Check that its header is valid for the tools that load it, that every link and file it names exists, that every script and command runs, and that it says nothing twice.
+When every request passes and a round changes nothing, run the ones you set aside. If one fails, correct the general reason, run all of them again, and set a new one aside for the next check. Then read the whole text once as a stranger. Check that its header is valid for the tools that load it, that every link and file it names exists, that every list or readme describing it still matches, and that it says nothing twice. Run every script and command as a reader would paste it: from another folder, and in both bash and zsh.
 
 Keep the requests beside the text or in the project's tests, so that the next change can be checked.
 

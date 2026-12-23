@@ -20,6 +20,8 @@ If the request names a solution, such as "add a cache", check that the problem b
 
 If the words could mean two different problems, name both and the sign that tells them apart. Look for that sign before you ask.
 
+If the request points at one example of something that appears in many places, such as one page of a site, list the places and write which are in scope.
+
 If the request holds several outcomes that could each be finished and checked alone, give their order and write a brief for each.
 
 ## 2. Raise the standard
@@ -50,7 +52,7 @@ Never invent a number. If a target is needed and none exists, write "measure the
 
 At least one check must come from outside the agent doing the work: a test, a measurement, a primary source, or a person.
 
-Then find the cheapest way to pass every check without doing the work, such as skipping a test or running on part of the data. Add a check that rules it out, or say in your reply that none does.
+Then find the cheapest way to pass every check without doing the work, such as skipping a test, running on a sample, or changing only the place the user pointed at. Add a check that rules it out, or say in your reply that none does.
 
 ## 4. Settle what can be settled
 

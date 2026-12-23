@@ -28,6 +28,8 @@ Before the user leaves, ask in one message for every approval you can foresee, w
 3. Update the state file before you start the next item, and before anything risky.
 4. Every few items, reread GOAL and ask whether the last ones moved its check. If not, change the approach.
 
+New request while you work? Add it to NEXT, tell the user where it went, and go on. It does not cancel what is in NOW unless the user says so.
+
 Blocked on one item? Record it, and go on with the items that do not depend on it. Choose reversible options yourself and list them in DECIDED. When every remaining item is blocked, stop and say so.
 
 To wait for something outside, use your agent's notifications or scheduled wake-ups. Without them, check at the pace the thing really changes. Set a limit for the wait, and decide now what you will do when it passes.

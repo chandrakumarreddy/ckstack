@@ -63,7 +63,8 @@ Do not ask what you could find out, and do not ask again about something they se
 
 - Translate internal names. Write "the nightly import", not the job's identifier. Give the identifier only if they need it to act. Link each item that waits on them, but never make them open the link to decide.
 - Use numbers with a comparison: "2.1 s, down from 6 s". Check each at its source, and label what you inferred.
-- Bad news counts as what matters most. Put it first, with what is being done about it. Name anything that failed, was skipped, or was changed outside the request.
+- Bad news counts as what matters most. Put it first, with what is being done about it. Name anything that failed, was skipped, or was changed outside the request. If an earlier report was wrong, say what was wrong and what is true.
+- When you propose to rebuild, reset, replace, or clean something, say what is kept and what is lost. People hear "start from scratch".
 - Separate what is done, what is running, and what is planned. "Written" is not "tested", and "merged" is not "deployed".
 - Keep a status under about 120 words, but never drop an item that waits on the user. Offer detail on one named topic.
 - Leave out secrets and personal data. Say so if a needed fact is private.

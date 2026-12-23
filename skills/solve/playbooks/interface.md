@@ -2,9 +2,13 @@
 
 For building or changing something people see and use. If it also does something new, follow `build.md` for that behavior and write its test first.
 
+When the look itself is the hard part, such as a redesign, use `design-rounds`.
+
 ## 1. Know the person and the task
 
 Write who uses this screen, the one thing they came to do, and the device they hold. The most important action should be the easiest to see.
+
+List every screen that shares the look or the component you will change. The person sees one product, so a new look on one screen makes the others look broken. Cover them all, or agree with the user which ones wait.
 
 Read the project's design rules and two similar screens. Reuse its components, spacing, colors, type, icons, and words. Do not add a new library, color, or pattern when the project has one. If the user gave a design, match it, and ask about what it does not show.
 
@@ -43,7 +47,7 @@ Reading the code is not a check. Run it in a real browser or device.
 
 1. Do the whole task as the person would, with the mouse and then with the keyboard alone.
 2. Take a screenshot and look at it: alignment, spacing, cut or overlapping text, contrast, what the eye sees first.
-3. Repeat at about 320, 768, and 1280 pixels wide, with text enlarged to 200%, and in dark mode if the project has one. The page must not scroll sideways.
+3. Repeat at about 320, 768, and 1280 pixels wide, with text enlarged to 200%, and in dark mode if the project has one. The page must not scroll sideways. Test that with a script on every real page, not by eye on one, because long code, long links, wide tables, and long titles break it.
 4. Force each state from section 2. Slow the network, return an error, empty the list, and use long content.
 5. Read the browser's console and network log. There should be no new errors, failed requests, or repeated calls.
 6. Run the project's accessibility check if it has one. It finds only some of the problems.

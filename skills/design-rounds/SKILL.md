@@ -5,9 +5,10 @@ compatibility: Screenshots need uv and Playwright's headless Chromium (`uvx play
 description: >-
   Make a page, screen, component, slide, poster or chart look much better by trying
   really different directions, then improving the winner in rounds that a blind judge
-  scores from screenshots. Keeps the best version until one beats it; the original can
-  win. Use for "make this look better", "this looks like AI made it", "generic UI",
-  "redesign this", or "create a great-looking page". Not for a single small style fix.
+  scores from screenshots, then carrying it to every screen that shares the design.
+  Keeps the best version until one beats it; the original can win. Use for "make this
+  look better", "this looks like AI made it", "generic UI", "redesign this", or
+  "create a great-looking page". Not for a single small style fix.
 ---
 
 # Design rounds
@@ -21,14 +22,15 @@ Find problems at the earliest step that can show them. A round should be spent o
 ## 1. Set up
 
 1. Write one line each: who uses this, what they came to do, and what they should notice first.
-2. Ask once, in one message: two or three things whose look they love (a site, an app, a poster, a shop, an object), what they dislike or are tired of, and what must not change. If they have none or are away, take references from the subject's own world, not from other websites.
-3. Use real content. Never invent numbers, quotes, logos or customers.
-4. List every fact on the page, rank them, and give each one place. Cut the repeats. Fix wrong words now: "1 lessons", a label that is the same on every item, two numbers that disagree.
-5. Work on a new branch. If there are uncommitted changes, use a separate worktree.
-6. If nothing exists yet, build the plain version first. That is the original.
-7. Make the test pages once, and never change them between versions: empty, new, in use, one item, many items, and very long names. One tidy state hides broken ones.
-8. Write a short script that uses every feature once, by mouse and by keyboard. Run it on the original.
-9. Take the original's screenshots, and check it:
+2. List every screen that shares this design. Pick the one or two that people see most for the rounds. The winner goes to all the others in step 5, so tell the user now if that is more than they want.
+3. Ask once, in one message: two or three things whose look they love (a site, an app, a poster, a shop, an object), what they dislike or are tired of, and what must not change. If they have none or are away, take references from the subject's own world, not from other websites.
+4. Use real content, the longest the user has as well as the usual. Never invent numbers, quotes, logos or customers.
+5. List every fact on the page, rank them, and give each one place. Cut the repeats. Fix wrong words now: "1 lessons", a label that is the same on every item, two numbers that disagree.
+6. Work on a new branch. If there are uncommitted changes, use a separate worktree.
+7. If nothing exists yet, build the plain version first. That is the original.
+8. Make the test pages once, and never change them between versions: empty, new, in use, one item, many items, and very long names. One tidy state hides broken ones.
+9. Write a short script that uses every feature once, by mouse and by keyboard. Run it on the original.
+10. Take the original's screenshots, and check it:
 
 ```
 uv run --no-project --with playwright python <skill directory>/scripts/shoot.py OUT_DIR empty=URL_OR_FILE many=URL_OR_FILE long=URL_OR_FILE
@@ -91,7 +93,16 @@ It prints the full path of every shuffled screenshot. Paste those paths into the
 - **Going in circles:** a change undoes an earlier one, or the judge's reasons repeat. Stop.
 - **Round 100.**
 
-Every ten rounds, and at the end, judge the best against the original with three new judges. Position can sway them, so set the best version's letter: `blind.py ORIGINAL_DIR BEST_DIR VOTE_DIR A` for one judge, `B` for the next, `A` or `B` for the third. The majority decides. If two judges call the same thing odd, spend one more round on it. If the original wins, restore it and say so.
+Every ten rounds, and at the end, judge the best against the original with three new judges. Position can sway them, so set the best version's letter: `blind.py ORIGINAL_DIR BEST_DIR VOTE_DIR A` for one judge, `B` for the next, `A` or `B` for the third. The majority decides. If two judges call the same thing odd, spend one more round on it. If the user calls something odd, it is odd, whatever the judges say. If the original wins, restore it and say so.
+
+## 5. Carry it through
+
+A new front page on old inner pages looks broken, so the work is not done when the rounds are.
+
+1. Move the winner's typefaces, colors, corners and spacing into shared values, and point the old styles at them. That changes most screens at once.
+2. Go through the list from setup, one screen at a time. Restyle what the shared values did not reach, and delete the old rules you replaced.
+3. Run `shoot.py` on every screen with the user's real content, then look at them side by side. They must look like one product.
+4. If the design is built into files or installed copies the user already has, say which ones still show the old look, and offer to rebuild them.
 
 ## The usual AI look
 
@@ -106,4 +117,4 @@ These are defaults, not choices. Use one only if the subject asks for it:
 
 ## Reply
 
-Show the original and the winner side by side. Then the idea in one sentence, rounds run, won and lost, the final vote against the original, what you did not check, and the branch. Do not merge it.
+Show the original and the winner side by side. Then the idea in one sentence, rounds run, won and lost, the final vote against the original, every screen that has the new look and any that does not, what you did not check, and the branch. Do not merge it.

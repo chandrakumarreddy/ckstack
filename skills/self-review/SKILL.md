@@ -19,6 +19,7 @@ Review only. Do not edit, stage, stash, commit, or switch branches unless the us
 - every caller and reader of what changed: positional arguments, field names, formats, new status values, scheduled jobs, deploy settings;
 - a check, limit, or test that was removed or loosened, and what it protected;
 - the project's written rules;
+- places the change should have reached and did not, such as other screens with the same look or other copies of the same logic;
 - whether it does what was asked, and anything nobody asked for.
 
 **Prove it.** Run what you can in a copy outside the project. Keep a finding only if you can name the input or state that makes it fail. Put anything serious but unsettled as a question. Leave out taste, and give a serious older problem one line apart from the findings.

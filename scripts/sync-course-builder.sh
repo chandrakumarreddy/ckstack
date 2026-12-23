@@ -6,6 +6,6 @@ mkdir -p "$DEST"
 rsync -a --delete --delete-excluded \
   --exclude .venv --exclude __pycache__ --exclude .pytest_cache --exclude '*.egg-info' \
   --exclude .DS_Store --exclude 'courses/library.html' --exclude '*.course.json' \
-  --exclude plan.md --exclude 'SKILL.md references' \
+  --exclude plan.md --exclude '*.bak*' --exclude 'SKILL.md references' \
   --exclude .git "$SRC/" "$DEST/"
 echo "synced $SRC -> $DEST"

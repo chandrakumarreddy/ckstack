@@ -13,6 +13,7 @@ Show that the work does what was asked. Believing it works, compiling it, and be
 Go back to the user's own words, not your plan, including every later correction. Where they conflict, the latest wins. Write each requirement as a check with an expected result. Include:
 
 - Everything asked for explicitly, including format, names, and places.
+- Every place the request covers, such as each page, size, language, or file. List them before you check the first one.
 - What must still work as before.
 - What must not have happened, such as extra files, unrelated edits, or leaked secrets. Read the whole final diff, untracked files included, to check this.
 
@@ -28,6 +29,8 @@ Use the strongest evidence you can get at a fair cost:
 4. Run type checks, lint, and the build. These show that the code is well formed. They do not show that it is right.
 
 A check must not do harm. Use a test account or a copy for anything that writes, sends, charges, or deletes, then remove the test data and stop the processes you started, and nothing else. On a live system only read, unless the user approved more.
+
+Use the user's real data when you can read it, all of it if a script can. A sample is short and tidy. If you used only a sample, say so in the verdict.
 
 For each behavior, also try one boundary case and one failure case that its requirement covers.
 
@@ -48,7 +51,7 @@ A check that cannot fail proves nothing.
 - Run the check on the old version, or break the thing on purpose in a copy. It must fail for the reason you expect, not from a setup or import error. If you must break the original, save it first, restore it, and see the check pass again.
 - To claim a fix or a gain, run old and new with the same input and settings, and show both results. For a bug, that input is the steps the user reported.
 - Confirm that the test you think ran did run. "0 tests" and "skipped" are not passes. Read the exit status and failure count, not only the last lines.
-- Confirm that you are looking at the new version, not a cache or an old process.
+- Confirm that you are looking at the new version, not a cache or an old process. Then confirm that the user will be too: files already built and copies already installed stay old until someone updates them.
 - If a result is surprisingly good, or a check fails, confirm that the measurement is right before you act on it.
 - When a comparison will be repeated, script it and rerun the script instead of looking again.
 
@@ -56,7 +59,7 @@ Look at the side effects as well as the screen: files written, rows changed, mes
 
 ## 4. Handle what does not pass
 
-If the user asked only for a check, report failures and do not edit. Otherwise fix those that are in scope, then rerun every check the fix could affect. Do not reword a requirement so that it passes. Do not hide a failure because it was there before you started. Say that it was.
+If the user asked only for a check, report failures and do not edit. Otherwise fix those that are in scope, then rerun every check the fix could affect. Do not reword a requirement so that it passes. Do not hide a failure because it was there before you started. Say that it was. If a check shows that something you said earlier was wrong, correct it at the top of the reply.
 
 ## 5. Report
 

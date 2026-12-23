@@ -29,7 +29,7 @@ If there is no difference from the base, say so and stop.
 
 ## 2. Clean and commit
 
-- Look in the diff for secrets, personal data, debug output, leftover conflict marks, local paths, and large or generated files the project does not keep. Leave them out of the commit. Edit out a line, but never delete a file you did not make. It may be the user's only copy.
+- Look in the diff for secrets, personal data, debug output, leftover conflict marks, local paths, backup copies, and large or generated files the project does not keep. If the repository is public, look for client names and internal names and links too, in file names and commit messages as well. Leave them out of the commit. Edit out a line, but never delete a file you did not make. It may be the user's only copy.
 - If a secret was ever committed, stop before you push and tell the user it must be replaced. If it was already pushed, deleting it does not help.
 - Turn a test that this change disabled back on and make it pass. Never delete it. If the requirement it states has changed, change the test and say so.
 - Look for what the change needs beside the code: a test that fails without it, documentation, a migration, configuration, a version or changelog entry if the project keeps them.
@@ -47,7 +47,7 @@ If the change is too large to review in one sitting and splits into parts that e
 4. If the commit changes after that, for any reason, including a hook that rewrites files, run the checks again.
 5. If the change needs steps in order, such as a migration before the code, or cannot be undone, write down the order and the way back.
 6. Look at what a push or a merge starts. If it deploys, ask first.
-7. Push only this branch, to the remote the project uses. If the push is rejected, fetch and see what is there. It may be someone else's work. Do not force it.
+7. Push only this branch, to the remote the project uses. If the user asked for a push straight to the base branch and no pull request, name the repository and the branch back to them before you push, unless they already named both. Do every step above first, then do section 5 on that commit. If the push is rejected, fetch and see what is there. It may be someone else's work. Do not force it.
 8. Confirm that the remote branch is at the commit you checked.
 
 If a check fails, use `fix`. If it also fails on the unchanged base, show that and do not hide it. Do not open a ready pull request on a failure this change caused. If the user wants it open anyway, open a draft and name the failure in it.
@@ -119,7 +119,7 @@ Read the pull request again from the host. Do not rely on what you saw earlier. 
 
 If anything on this list is missing, do not call it ready. Say "not ready" and name each thing that is failing, running, or waiting, and who it waits for. When only an approval is missing, say "waiting for approval from" that person.
 
-Do not merge or turn on automatic merging unless the user asked for it on this pull request. If they did, check the list again just before you merge, use the project's merge method, and check that the base is healthy afterward. "Merged" is not "deployed", so say which it is.
+Do not merge or turn on automatic merging unless the user asked for it on this pull request. If they did, check the list again just before you merge, use the project's merge method, and check that the base is healthy afterward. "Merged" is not "deployed" or "installed", so say which it is. If people get the work through a version number, a package, or a built file, say what still has to happen before they have it.
 
 Keep the branch and its worktree until the work is merged. A worktree made only to run checks can go once you are done with it. Before you remove any worktree you made, list its untracked files. Those exist nowhere else, so ask about them first.
 

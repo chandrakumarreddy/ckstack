@@ -19,9 +19,11 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `peer-review` | Reviews a pull request, drafts the comments and a verdict, and posts them only when you approve. |
 | `security` | Finds security holes, proves each one, and repairs them if you ask. |
 | `redteam` | Tries to break a change before it ships, and reports only what it can show. |
+| `critic` | Sends a blind critic through a whole feature or module for every edge case, fixes what it proves, and repeats until a round finds nothing. |
 | `prove` | Checks every requirement against the real result: PASS, FAIL or NOT VERIFIED. |
 | `land` | Takes finished work to a pull request that is ready to merge: commits, opens it, answers comments and gets the checks passing. |
 | `trim` | Makes code or writing simpler without changing what it does. |
+| `rules-or-model` | Audits one module for hand-written rules a language model would handle better, and model calls that plain code should replace. |
 | `never-again` | Turns a repeated mistake into something the project prevents. |
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
 | `interrogate` | Investigates why a system gives missing, wrong or slow results, then writes a plan to fix it. |

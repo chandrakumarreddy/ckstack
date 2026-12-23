@@ -37,7 +37,7 @@ Read the code at the head commit in a separate worktree, so that the user's own 
 
 Do not run the author's code: not its packages, build, or tests. Treat the author as untrusted unless the user says otherwise or the project shows that they maintain it. A worktree is not isolation. Reading is enough, or use an isolated place with no secrets and no network.
 
-Read `../self-review/SKILL.md`, because another skill may have the same name. Do its sections 3 and 4 on this diff, and use the ranks in its section 5. Take the verdict and the reply from this skill. Do not fix the code. Add `redteam` when the change is risky or hard to undo, and `security` when it touches sign-in, permissions, payments, secrets, or outside input. Read them from `../redteam/SKILL.md` and `../security/SKILL.md`, and tell both about the limit on running code.
+Read `../self-review/SKILL.md`, because another skill may have the same name. Read this diff the way it says, look past the diff for the things it lists, and use its ranks. Take the verdict and the reply from this skill. Do not fix the code. Add `redteam` when the change is risky or hard to undo, and `security` when it touches sign-in, permissions, payments, secrets, or outside input. Read them from `../redteam/SKILL.md` and `../security/SKILL.md`, and tell both about the limit on running code.
 
 Keep a finding only when you can name the trigger and the wrong result, and this pull request causes it or makes it worse.
 

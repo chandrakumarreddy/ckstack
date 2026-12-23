@@ -1,7 +1,7 @@
 ---
 name: prove
 license: MIT
-description: Verify that finished work meets the request by checking every requirement against the real result, and report PASS, FAIL, or NOT VERIFIED with evidence. Use before saying something is done, fixed, or working, or for "verify this", "are you sure", and "does it actually work". It checks what was asked. To look for bugs nobody listed use self-review.
+description: Verify that finished work meets the request by checking every requirement against the real result, and report PASS, FAIL, or NOT VERIFIED with evidence. Use before saying something is done, fixed, or working, or for "verify this", "are you sure", and "does it actually work". It checks what was asked. To look for bugs nobody listed use self-review for a change, or critic for a whole feature.
 ---
 
 # Prove

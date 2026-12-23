@@ -64,6 +64,11 @@ files and are referenced by path. Field reference:
       block; `challenge` and `project` lessons are exempt from the prose floor.
     - `sources` (object[], optional) — what this lesson is based on: `{ "id": "s1", "loc": "pp. 12-15" }`.
       `id` must be declared in the top-level `sources`; `loc` is free text (pages, a section).
+    - `teaches` (string[], optional) — the terms this lesson introduces, e.g. `["softmax", "logit"]`.
+      The linter warns when the lesson text never names one of them.
+    - `needs` (string[], optional) — the terms this lesson relies on. `validate --outline` fails
+      when one is neither in an earlier lesson's `teaches` nor part of a `prerequisites` entry
+      (matched without regard to case).
   - `quiz` (object) — one per module:
     - `id` (string) — `m1q`, `m2q`, …
     - `questions` (object[]): each has
@@ -72,6 +77,8 @@ files and are referenced by path. Field reference:
       - `options` (string[]) — 4 entries.
       - `answerIndex` (integer) — 0-based index of the correct option.
       - `explanation` (string) — why the answer is correct.
+
+    From module 2 on, exactly one question per quiz revisits an earlier module.
 
 Lesson `id`s must be unique and must match their filenames so the preview builder can find
 each body.
@@ -284,6 +291,14 @@ print(sum([1, 2, 3]))
 
 Required: `q`, `options` (≥2), `answer`, `explain`. `answer` must be within range of `options`.
 
+**Scored quiz set** — Several quick questions with a running score. Each entry of `questions` has the fields of an inline quiz.
+
+```quizset
+{"title": "Quick win", "questions": [{"q": "A send on a full buffered channel", "options": ["Panics", "Blocks"], "answer": 1, "explain": "It blocks until a receiver frees a slot."}, {"q": "A receive on an empty channel", "options": ["Blocks", "Returns zero at once"], "answer": 0, "explain": "It waits for a sender."}]}
+```
+
+Required: `questions` (≥2). Optional: `title`. Use it for a short scored win, such as the three questions that close a course's first lesson.
+
 **Fill in the blank** — Matched case-insensitively against any entry of `answers`.
 
 ```fill
@@ -299,6 +314,14 @@ Required: `q`, `answers` (≥1). Optional: `explain`.
 ```
 
 Required: `prompt`, `solution`. Optional: `title`, `lang`, `starter`, `hints`, `explain`, `expectedOutput`, `tests`. `expectedOutput` is shown for non-JS languages. `tests` are JS only: each `call` is an expression evaluated after the learner's code and compared to `expect` by JSON equality. `validate` runs `solution` against `tests` and fails if any test fails or a JS challenge has none.
+
+**Live control** — Inputs wired to a JS snippet that reruns on every change and shows what it prints.
+
+```live
+{"title": "Price a basket", "prompt": "Drag the slider and watch the total.", "controls": [{"name": "qty", "type": "range", "label": "Quantity", "min": 1, "max": 10, "step": 1, "value": 3}, {"name": "item", "type": "text", "label": "Item", "value": "pen"}], "code": "console.log(qty + \" x \" + item + \" = $\" + (qty * 1.5).toFixed(2));"}
+```
+
+Required: `controls` (≥1), `code`. Optional: `title`, `prompt`. Each control has `name` (a JS identifier that `code` reads as a constant), `type` (`text` or `range`), `value`, and an optional `label`. A `range` also needs `min` and `max` and may set `step`. `validate` runs `code` with the default values and fails if it throws or logs nothing.
 
 <!-- widgets:end -->
 

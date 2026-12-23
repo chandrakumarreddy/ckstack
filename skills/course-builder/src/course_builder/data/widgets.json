@@ -29,6 +29,46 @@
       ],
       "answer": 1,
       "explain": "It blocks until a receiver frees a slot."
+    },
+    "question": true
+  },
+  "quizset": {
+    "interactive": true,
+    "question": true,
+    "label": "Scored quiz set",
+    "intro": "Several quick questions with a running score. Each entry of `questions` has the fields of an inline quiz.",
+    "required": {
+      "questions": {
+        "type": "list",
+        "min": 2
+      }
+    },
+    "optional": [
+      "title"
+    ],
+    "note": "Use it for a short scored win, such as the three questions that close a course's first lesson.",
+    "example": {
+      "title": "Quick win",
+      "questions": [
+        {
+          "q": "A send on a full buffered channel",
+          "options": [
+            "Panics",
+            "Blocks"
+          ],
+          "answer": 1,
+          "explain": "It blocks until a receiver frees a slot."
+        },
+        {
+          "q": "A receive on an empty channel",
+          "options": [
+            "Blocks",
+            "Returns zero at once"
+          ],
+          "answer": 0,
+          "explain": "It waits for a sender."
+        }
+      ]
     }
   },
   "fill": {
@@ -54,7 +94,8 @@
         "0"
       ],
       "explain": "Capacity is 3; length counts queued values."
-    }
+    },
+    "question": true
   },
   "challenge": {
     "interactive": true,
@@ -99,6 +140,49 @@
           "expect": 0
         }
       ]
+    },
+    "question": true
+  },
+  "live": {
+    "interactive": true,
+    "question": false,
+    "label": "Live control",
+    "intro": "Inputs wired to a JS snippet that reruns on every change and shows what it prints.",
+    "required": {
+      "controls": {
+        "type": "list",
+        "min": 1
+      },
+      "code": {
+        "type": "text"
+      }
+    },
+    "optional": [
+      "title",
+      "prompt"
+    ],
+    "note": "Each control has `name` (a JS identifier that `code` reads as a constant), `type` (`text` or `range`), `value`, and an optional `label`. A `range` also needs `min` and `max` and may set `step`. `validate` runs `code` with the default values and fails if it throws or logs nothing.",
+    "example": {
+      "title": "Price a basket",
+      "prompt": "Drag the slider and watch the total.",
+      "controls": [
+        {
+          "name": "qty",
+          "type": "range",
+          "label": "Quantity",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "name": "item",
+          "type": "text",
+          "label": "Item",
+          "value": "pen"
+        }
+      ],
+      "code": "console.log(qty + \" x \" + item + \" = $\" + (qty * 1.5).toFixed(2));"
     }
   },
   "check": {
@@ -118,7 +202,8 @@
     "example": {
       "q": "Why does an unbuffered send block?",
       "a": "It waits for a receiver to take the value."
-    }
+    },
+    "question": true
   },
   "diagram": {
     "interactive": false,
@@ -143,6 +228,7 @@
           "svg": "<circle cx='20' cy='20' r='8'/>"
         }
       ]
-    }
+    },
+    "question": false
   }
 }

@@ -8,6 +8,7 @@ Read this when designing the outline and writing lessons and quizzes. It defines
 - Course sizing
 - Module decomposition
 - Outline checks
+- First session
 - Lesson anatomy
 - Writing style
 - Quiz design
@@ -62,6 +63,30 @@ Before writing any lesson prose, verify the skeleton:
 - **Consistent difficulty** — every lesson sits at the course's chosen level.
 - **Objectives are concrete** — each lesson's objectives are observable ("diagnose a slow
   query from its plan"), not vague ("understand queries").
+- **Vocabulary is declared** — every lesson entry lists `teaches` (the terms it introduces)
+  and `needs` (the terms it relies on). Include the maths: a logarithm or a gradient is a
+  term. The outline gate fails when a `needs` term is neither taught by an earlier lesson nor
+  named in `prerequisites`, and the linter warns when a lesson never names a term it claims
+  to teach.
+
+## First session
+
+Most learners who quit do so in the first sitting, and the first graded step loses more of
+them than any later one. Build the first lesson and the first module quiz for a fast, certain
+win.
+
+- **Act before you define.** The first lesson opens with an interaction in its first 100
+  words: a guess, a prediction, a choice. The definition comes after the learner has an
+  answer to compare it with. The linter warns when the opening lesson asks later than that.
+- **End the first lesson with a scored win.** A ` ```quizset ` of three tappable questions
+  that takes about two minutes and that anyone who read the lesson passes.
+- **Keep the first module quiz short and tappable.** Multiple choice only. No typed numeric
+  answers and no multi-step arithmetic.
+- **No setup.** Nothing to install, no account and no key before the first result. The first
+  runnable block runs in the page.
+- **Stay inside the stated prerequisites.** The first lesson uses no term that
+  `prerequisites` does not name. Define everything else where it first appears.
+- **Every later lesson asks its first question within 200 words.** The linter warns past that.
 
 ## Lesson anatomy
 
@@ -125,7 +150,21 @@ quiz, challenge and playground counts next to the lesson count. Hold the same ra
 - **Short text blocks.** At most ~150 words between one code block, visual or widget and the
   next. Split a long explanation around a snippet or a question.
 - **Every code block shows its output.** Run the code, paste the real output in an
-  ` ```output ` fence. For JS the gate runs the code and fails on a mismatch. A "predict the output" quiz *before* the output is a cheap, strong widget.
+  ` ```output ` fence. For JS the gate runs the code and fails on a mismatch.
+- **Predict before output (required).** Put a ` ```quiz ` or ` ```check ` that asks for the
+  output directly above every runnable block whose output teaches something. The viewer keeps
+  the output hidden until Run, so the learner commits, then sees the gap, then reads why. The
+  linter warns when a lesson has runnable code and no such question.
+- **Try it first.** Before a new mechanism (an algorithm, a formula, an architecture), pose a
+  small problem the learner can attempt with what they already know, in a ` ```check `. Then
+  present the mechanism as the answer to that problem. Use it for concepts, not for syntax.
+- **Live controls where state changes.** When the idea is "move this input and that output
+  moves", use a ` ```live ` block: a slider or a text box wired to a few lines of JS. One or
+  two in a course is enough. Structure that does not change belongs in a static figure.
+- **State every simplification (required).** When the lesson's version differs from the real
+  thing (a toy vocabulary, a rounded number, a trimmed format), say so where it first appears,
+  in a `> **Note:**` callout that starts "Simplified:" and names what the real thing does
+  differently. A simplification the learner discovers later reads as an error.
 - **Quiz distractors are misconceptions**, and `explain` says why the right answer is right
   and why the tempting wrong one is wrong.
 - **State every simplification.** When the lesson's version differs from the real thing, say so
@@ -153,6 +192,10 @@ than short-but-dense. The goal is *more to learn per minute*, not more minutes.
   sound impressive.
 - Cut filler: no throat-clearing intros, no "as we all know", no padding for length.
 - Be specific. "This index lets the planner skip the sort" beats "this improves performance".
+- Teach in your own voice. Never write "the lecture", "the source" or "the slides": state the
+  fact and let the lesson's `sources` carry the citation. The linter warns on these phrases.
+- Keep one name per thing across the whole course. If two names exist, give both once and
+  then use one.
 
 ## Teaching approach (exercise-driven, editor-first)
 
@@ -217,8 +260,10 @@ will really have (see `SKILL.md`, step 1). Bake that in:
   it away.
 - Provide an explanation for the correct answer (one or two sentences on *why*). Optionally
   note why a tempting distractor is wrong.
-- Every question traces to a lesson objective in that module. Don't quiz on something the
-  module never taught.
+- Every question traces to a lesson objective. From module 2 on, exactly one question in each
+  quiz revisits an objective from an earlier module, so recall is spaced and mixed. The rest
+  test that module's own lessons. Never quiz on something the course has not yet taught.
+- The first module's quiz follows *First session*: short, tappable, no typed numbers.
 
 ## Failure modes to avoid
 
@@ -229,6 +274,10 @@ will really have (see `SKILL.md`, step 1). Bake that in:
   another. Sequence should carry information.
 - **Vague objectives and quizzes** — "understand X" objectives and definition-recall questions.
 - **Fake concreteness** — examples that look specific but don't actually run or add up.
+- **Prerequisite cliff** — a term or a piece of maths used as if the learner already had it.
+  Declare it in `needs`, then teach it earlier or name it in `prerequisites`.
+- **Passive reading** — long prose, and code the learner only watches run. Ask first.
+- **Silent simplification** — a toy version presented as the real thing.
 
 ## Diagrams
 

@@ -56,6 +56,18 @@ hi
  "hints": ["Use reduce."], "solution": "%s",
  "tests": [{"call": "sum([1,2])", "expect": 3}, {"call": "sum([])", "expect": 0}]}
 ```
+
+```quizset
+{"title": "Warm-up", "questions": [
+ {"q": "One plus one", "options": ["2", "3"], "answer": 0, "explain": "Two."},
+ {"q": "Two plus two", "options": ["5", "4"], "answer": 1, "explain": "Four."}]}
+```
+
+```live
+{"controls": [{"name": "n", "type": "range", "label": "Times", "min": 1, "max": 5, "step": 1, "value": 2},
+              {"name": "word", "type": "text", "label": "Word", "value": "ab"}],
+ "code": "console.log(word.repeat(n));"}
+```
 """ % SOLUTION
 
 PROBE = """
@@ -71,7 +83,19 @@ cards.forEach(c=>c.querySelector('.coderun').click());
 const ch=document.querySelector('.lesson-challenge');
 const press=t=>[...ch.querySelectorAll('button')].find(b=>b.textContent.indexOf(t)===0).click();
 press('Run tests');
+const set=document.querySelector('.lesson-quizset');
+const asked=[...set.querySelectorAll('.lesson-quiz')];
+asked[0].querySelectorAll('.opt')[0].click();
+R.partial=set.querySelector('.qs-score').textContent;
+asked[1].querySelectorAll('.opt')[0].click();
+R.score=set.querySelector('.qs-score').textContent;
+const live=document.querySelector('.lesson-live');
+R.liveStart=live.querySelector('.codeout pre').textContent;
+const type=(sel,v)=>{ const el=live.querySelector(sel); el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); };
+type('.live-in[type=range]','4');
+type('.live-in[type=text]','cat');
 await W(1500);
+R.live=live.querySelector('.codeout pre').textContent;
 R.outputs=cards.map(c=>c.querySelector('.codeout pre').textContent);
 R.starter=ch.querySelector('.ch-score').textContent;
 ch.querySelector('.ch-code').value=SOLUTION;
@@ -80,7 +104,7 @@ await W(1500);
 R.solved=ch.querySelector('.ch-score').textContent;
 press('Show hint');
 R.hint=ch.querySelector('.ch-hints').textContent;
-R.raw=document.querySelectorAll('code.language-quiz,code.language-fill,code.language-challenge,code.language-output').length;
+R.raw=document.querySelectorAll('code.language-quiz,code.language-quizset,code.language-fill,code.language-challenge,code.language-live,code.language-output').length;
 R.lesson=document.body.innerText;
 R.lang=document.querySelector('main').lang;
 R.dir=document.querySelector('main').dir;
@@ -173,6 +197,10 @@ def test_every_lesson_widget_renders_and_responds(probe_result: dict):
     assert r["starter"].startswith("1 / 2")
     assert r["solved"].startswith("2 / 2")
     assert "Use reduce." in r["hint"]
+    assert r["partial"] == "1 / 2 correct"
+    assert r["score"].startswith("1 / 2 correct.")
+    assert r["liveStart"] == "abab"
+    assert r["live"] == "catcatcatcat"
     assert "Based on" in r["lesson"] and "pp. 3-4" in r["lesson"]
 
 

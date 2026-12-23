@@ -24,3 +24,13 @@
 - 2026-12-09: Viewer UI font is Inter, shipped as five Latin woff2 weights in static/fonts and inlined at build — why: user request, stays offline; not: Google Fonts link; supersedes Plus Jakarta Sans
 - 2026-12-10: Diagram style numbers in pedagogy.md follow the exemplars (stroke 1.2-1.5, rx 4-12, viewBox <=900); static also for sequences — why: cold-start proof found rules contradicting exemplars
 - 2026-12-10: Viewer home: greeting, dark featured-course panel (next lesson + module path), Library grid with hashed-hue covers and a create tile — why: user asked for a far better home screen
+- 2026-12-10: New widgets `quizset` (scored question set) and `live` (controls re-run JS); validate runs live code with its defaults — why: act-first lessons; not: free-form HTML
+- 2026-12-10: widgets.json entries carry a `question` flag that lint reads for the first-question and predict rules — why: one owner of which widgets ask
+- 2026-12-10: Lint warns on first question after 200 words (100 in lesson 1), no predict-before-output, "the lecture"/"the source" narration — why: review found passive lessons; not: errors
+- 2026-12-10: Lessons declare `teaches`/`needs`; --outline fails on a need not taught earlier or named in prerequisites — why: terms were used before taught; not: scanning prose
+- 2026-12-10: From module 2 on, exactly one quiz question revisits an earlier module — why: interleaved retrieval beats blocked review; not: separate review quizzes
+- 2026-12-10: Prose word counts exclude <figure> blocks — why: inline SVG labels inflated counts and hid late first questions
+- 2026-12-10: pedagogy.md First session: act within 100 words, end lesson 1 with a 3-question quizset, no setup, stay inside prerequisites — why: first-session drop-off research
+- 2026-12-10: Viewer forces 12px text inside lesson figures via one CSS rule — why: user request; not: rewriting font-size in each SVG
+- 2026-12-10: Figure text rule lowered from 12px to 10px — why: user asked for smaller; supersedes the 12px entry
+- 2026-12-10: Figure text rule set to 16px — why: user request; supersedes the 10px entry

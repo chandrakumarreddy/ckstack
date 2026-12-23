@@ -329,6 +329,126 @@ def test_course_without_a_glossary_is_nudged_to_add_one(sample_course_dir: Path)
     assert not any(i.lesson_id == "glossary" for i in lint_course(full))
 
 
+_QUIZ = '\n\n```quiz\n{"q": "Pick", "options": ["a", "b"], "answer": 1, "explain": "because"}\n```\n\n'
+_BRIEF = "A dense informative sentence on the subject at hand. " * 10
+_MIDDLE = "A dense informative sentence on the subject at hand. " * 16
+
+
+def _issues_for_second(sample_course_dir: Path, body: str, first: dict | None = None, second: dict | None = None):
+    import copy
+    c = load_course(sample_course_dir)
+    manifest = copy.deepcopy(c.manifest)
+    lessons = manifest["modules"][0]["lessons"]
+    lessons[0].update(first or {})
+    lessons.append({"id": "m1l2", "title": "Second lesson", "file": "lessons/m1l2.md", **(second or {})})
+    course = Course(manifest=manifest, bodies={**c.bodies, "m1l2": body}, source_dir=c.source_dir)
+    return [i for i in lint_course(course) if i.lesson_id == "m1l2"]
+
+
+def test_first_question_must_come_early(sample_course_dir: Path):
+    late = _issues_for_second(sample_course_dir, "## Concept\n\n" + _PROSE + _QUIZ + _TAIL)
+    assert any(i.severity == "warn" and "before the first question" in i.message for i in late)
+
+    early = _issues_for_second(sample_course_dir, "## Concept\n\n" + _MIDDLE + _QUIZ + _PROSE + _TAIL)
+    assert not any("first question" in i.message for i in early)
+
+    never = _issues_for_second(sample_course_dir, "## Concept\n\n" + _PROSE + _TAIL)
+    assert any("no question widget" in i.message for i in never)
+
+
+def test_the_lesson_that_opens_the_course_must_ask_sooner(sample_course_dir: Path):
+    slow = _issues_for_first(sample_course_dir, "## Concept\n\n" + _MIDDLE + _QUIZ + _PROSE + _TAIL)
+    assert any("opens the course" in i.message for i in slow)
+
+    quick = _issues_for_first(sample_course_dir, "## Concept\n\n" + _BRIEF + _QUIZ + _PROSE + _TAIL)
+    assert not any("first question" in i.message for i in quick)
+
+
+def test_inline_figures_do_not_count_as_prose(sample_course_dir: Path):
+    figure = "<figure class='diagram'><svg>" + "<text>label word</text> " * 400 + "</svg><figcaption>Cap</figcaption></figure>"
+    issues = _issues_for_first(sample_course_dir, "## Concept\n\nOne short sentence.\n\n" + figure)
+    assert any(i.severity == "error" and "hard minimum" in i.message for i in issues)
+
+
+def test_runnable_code_needs_a_predict_question_before_it(sample_course_dir: Path):
+    code = "```js\nconsole.log(1);\n```\n\n```output\n1\n```\n"
+    after = _issues_for_first(sample_course_dir, "## Concept\n\n" + _PROSE + "\n\n" + code + _QUIZ + _TAIL)
+    assert any(i.severity == "warn" and "predict-before-output" in i.message for i in after)
+
+    before = _issues_for_first(sample_course_dir, "## Concept\n\n" + _PROSE + _QUIZ + code + _TAIL)
+    assert not any("predict-before-output" in i.message for i in before)
+
+
+def test_lesson_that_narrates_its_source_is_flagged(sample_course_dir: Path):
+    def narrated(body: str, declared=_DECLARED) -> bool:
+        c = _course_with_sources(sample_course_dir, declared, [{"id": "s1"}] if declared else None)
+        lid = c.modules[0]["lessons"][0]["id"]
+        c = Course(manifest=c.manifest, bodies={**c.bodies, lid: body}, source_dir=c.source_dir)
+        return any(i.lesson_id == lid and i.severity == "warn" and "narrates its origin" in i.message for i in lint_course(c))
+
+    assert narrated(_PROSE + " The lecture groups these into four steps. The source's table lists them." + _TAIL)
+    assert not narrated(_PROSE + " Open the source code and read the source of the function." + _TAIL)
+    assert not narrated(_PROSE + " The lecture groups these into four steps." + _TAIL, declared=None)
+
+
+def test_declared_term_must_appear_in_the_lesson(sample_course_dir: Path):
+    body = "## Concept\n\n" + _PROSE + " A closure keeps its scope." + _TAIL
+    missing = _issues_for_second(sample_course_dir, body, second={"teaches": ["closure", "hoisting"]})
+    assert any("hoisting" in i.message for i in missing)
+    assert not any("'closure'" in i.message for i in missing)
+
+
+def test_prerequisite_audit_orders_needs_after_teaches(sample_course_dir: Path):
+    def gaps(first: dict, second: dict, prerequisites=None) -> list[str]:
+        import copy
+        c = load_course(sample_course_dir)
+        manifest = copy.deepcopy(c.manifest)
+        lessons = manifest["modules"][0]["lessons"]
+        lessons[0].update(first)
+        lessons.append({"id": "m1l2", "title": "Second lesson", "file": "lessons/m1l2.md", **second})
+        if prerequisites:
+            manifest["prerequisites"] = prerequisites
+        from course_builder.lint import audit_prerequisites
+        return [i.message for i in audit_prerequisites(manifest) if i.severity == "error"]
+
+    assert gaps({"teaches": ["Closure"]}, {"needs": ["closure"]}) == []
+    assert any("closure" in m for m in gaps({"needs": ["closure"]}, {"teaches": ["closure"]}))
+    assert any("closure" in m for m in gaps({"teaches": ["closure"], "needs": ["closure"]}, {}))
+    assert gaps({"needs": ["algebra"]}, {}, prerequisites=["School-level algebra"]) == []
+
+
+def test_live_widget_is_run_with_its_default_values(sample_course_dir: Path):
+    import json
+    spec = {"controls": [{"name": "n", "type": "range", "min": 1, "max": 5, "value": 2},
+                         {"name": "word", "type": "text", "value": "ab"}],
+            "code": "console.log(missing.repeat(n));"}
+    broken = _exec_messages(sample_course_dir, _fence("live", json.dumps(spec)))
+    assert any(sev == "error" and "```live block fails" in msg for sev, msg in broken)
+
+    spec["code"] = "const quiet = word.repeat(n);"
+    silent = _exec_messages(sample_course_dir, _fence("live", json.dumps(spec)))
+    assert any(sev == "error" and "```live block fails" in msg for sev, msg in silent)
+
+    spec["code"] = "console.log(word.repeat(n));"
+    fine = _exec_messages(sample_course_dir, _fence("live", json.dumps(spec)))
+    assert not any("```live" in msg for _, msg in fine)
+
+
+def test_live_and_quizset_specs_are_checked_field_by_field():
+    from course_builder import widgets
+    import json
+    control = {"name": "n", "type": "range", "min": 1, "max": 5, "value": 2}
+    assert widgets.problem("live", json.dumps({"controls": [control], "code": "console.log(n)"})) is None
+    for bad in ({**control, "name": "2n"}, {**control, "value": 9}, {**control, "type": "dial"},
+                {"name": "t", "type": "text", "value": 3}):
+        assert widgets.problem("live", json.dumps({"controls": [bad], "code": "console.log(1)"}))
+
+    good = {"q": "Pick", "options": ["a", "b"], "answer": 1, "explain": "because"}
+    assert widgets.problem("quizset", json.dumps({"questions": [good, good]})) is None
+    assert "question 2" in widgets.problem("quizset", json.dumps({"questions": [good, {**good, "answer": 7}]}))
+    assert widgets.problem("quizset", json.dumps({"questions": [good]}))
+
+
 def test_module_quiz_answer_must_point_at_an_option(sample_course_dir: Path):
     c = load_course(sample_course_dir)
     quiz = c.modules[0]["quiz"]

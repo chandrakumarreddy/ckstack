@@ -27,6 +27,13 @@ LESSON = """## Widgets
 
 Intro paragraph.
 
+Set `COURSE_BUILDER_EXTREMELY_LONG_ENVIRONMENT_VARIABLE_NAME_FOR_PHONES=enabled` first.
+
+| Setting | Default value | Environment variable | What it changes |
+| --- | --- | --- | --- |
+| retries | `exponential_backoff` | `COURSE_BUILDER_MAX_RETRIES` | Attempts before giving up |
+| timeout | `thirty_seconds_total` | `COURSE_BUILDER_TIMEOUT_SECONDS` | Longest wait for one call |
+
 ```quiz
 {"q": "Pick the second", "options": ["first", "second"], "answer": 1, "explain": "It is the second."}
 ```
@@ -113,6 +120,7 @@ phone.style.cssText='width:390px;height:844px;border:0';
 document.body.appendChild(phone);
 const copy=document.documentElement.cloneNode(true);
 copy.querySelectorAll('script,iframe,img').forEach(e=>e.remove());
+copy.querySelector('main').dir='ltr';
 phone.contentDocument.write('<!doctype html>'+copy.outerHTML);
 phone.contentDocument.close();
 await W(300);

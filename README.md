@@ -90,9 +90,14 @@ In Claude Code the plugin route puts `ckstack:` before each name, such as `/ckst
 ```
 solve: customers are charged twice when they refresh the checkout page
 solve: move our image uploads to the new storage service
+solve: the search page takes 6 seconds, get it under 1
+solve: split the billing module without changing what it does
+solve: pick up where yesterday's session stopped
 redteam: the changes on this branch
 unblock: the docs say this library can't stream responses
 ```
+
+`solve` has playbooks for three kinds of work: making things faster, restructuring code safely, and long jobs that pause and resume.
 
 `solve` goes ahead with work that can be undone. It asks before it deletes data, deploys, messages people or spends money.
 
@@ -220,4 +225,4 @@ One test opens the viewer in headless Chrome or Brave and is skipped when neithe
 
 MIT. See `LICENSE`.
 
-`learn` and its helpers `how`, `why` and `unslop` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. `architect` builds on ideas from pstack's `architect` and `arena` skills. `learn` is pstack's `teach` skill, renamed, with its Cursor and Claude Code specific instructions removed. See `NOTICE`.
+`learn` and its helpers `how`, `why` and `unslop` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License. `architect` builds on ideas from pstack's `architect` and `arena` skills, and the playbooks in `solve` on ideas from its `poteto-mode` skill. `learn` is pstack's `teach` skill, renamed, with its Cursor and Claude Code specific instructions removed. See `NOTICE`.

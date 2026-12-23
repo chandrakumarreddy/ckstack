@@ -54,7 +54,15 @@ Choose the smallest size that fits. Move up when a surprise shows you were wrong
 
 Use only the skills the task needs. If your agent cannot invoke a skill by name, read `../<skill>/SKILL.md` and follow it.
 
-For work no skill covers, such as writing, data, or operations, keep the same loop. Find the best existing example, copy its standard, make a small version, check it, then finish it.
+Some work needs a playbook. Read the file next to this one before you start, and follow it inside the loop in step 4.
+
+| The work is | Playbook |
+|---|---|
+| Making something faster, smaller, or cheaper, or moving a number to a target | `playbooks/speed.md` |
+| Changing structure while behavior stays the same | `playbooks/reshape.md` |
+| Longer than one session, unattended, paused, or picked up from earlier | `playbooks/long-run.md` |
+
+For work no skill or playbook covers, such as writing, data, or operations, keep the same loop. Find the best existing example, copy its standard, make a small version, check it, then finish it.
 
 ## 4. Work in checked steps
 
@@ -63,7 +71,7 @@ For work no skill covers, such as writing, data, or operations, keep the same lo
 3. Check it on the real thing before you start the next one.
 4. Keep it if it moved the outcome closer. Undo your own change if it did not.
 
-For large work, keep a short log in a scratch file: decision, reason, evidence. Reread the finish line after each step, because long tasks drift.
+For large work, keep the state file from `playbooks/long-run.md`. Reread the finish line after each step, because long tasks drift.
 
 Use subagents for independent questions or for a second opinion from someone who has not seen your reasoning. Give each one a question, the limits, and the evidence to return. Check what they claim before you rely on it.
 

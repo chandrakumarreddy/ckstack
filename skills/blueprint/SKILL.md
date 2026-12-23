@@ -15,10 +15,10 @@ Choose a shape that makes the code after it obvious. Skip this skill when the pr
 Trace every part of the system the change touches, from the user's action to stored data and back. Write down with file references:
 
 - What callers can do afterwards that they cannot do now, and the limits: what must not change, deadlines, speed, and what the user ruled out.
-- The main ways the data is read and written, and how much of it there is. Measure the sizes or mark them as guesses.
+- The main ways the data is read and written, and how much of it there is and how fast it grows. Measure the sizes or mark them as guesses.
 - Who owns each piece of state now, and who else writes it.
 - The project's existing way to do this kind of thing.
-- What outside code or data depends on the current shape. Stored records, public APIs, and message formats are the hard ones to change.
+- What outside code or data depends on the current shape. Stored records, public APIs, and message formats are the hard ones to change. Include behavior nobody documented, such as order and error text.
 
 ## 2. Write the uses first
 
@@ -28,7 +28,7 @@ If a call needs a comment to be understood, the shape is probably wrong.
 
 ## 3. Draw two shapes that differ
 
-Sketch two designs that differ in who owns the state or where the boundary sits. Different names for the same structure do not count. Give each one its types, function signatures, and module boundaries, with no bodies. State who may read or change each piece of data and where that is checked. State what a caller gets for each failure, in one consistent form, including when a timeout leaves the result unknown.
+Sketch two designs that differ in who owns the state or where the boundary sits. Different names for the same structure do not count. Give each one its types, function signatures, and module boundaries, with no bodies. When a schema already defines a shape, derive the type from it. Rewrite the two calls from step 2 for each design. State who may read or change each piece of data and where that is checked. State what a caller gets for each failure, in one consistent form, including when a timeout leaves the result unknown. State any call order, rule, or setting a caller must know.
 
 Include the shape you would choose if the new requirement had been there from the first day. It often removes more than it adds.
 
@@ -36,18 +36,18 @@ Include the shape you would choose if the new requirement had been there from th
 
 | Question | Bad sign |
 |---|---|
-| Is each fact stored once? | Two fields that can disagree |
-| Can a wrong state be written down? | Flags and optional fields where only some combinations are legal |
+| Is each fact stored once, and written by one owner? | Two fields that can disagree, or two modules that write the same one |
+| Can a wrong state be written down? | Flags and optional fields where only some combinations are legal, or two ids of the same type that can be swapped |
 | Is outside data parsed once, at the edge? | The same check repeated deeper in |
-| Can the rules run without a network, clock, or database? | A test needs mocks to check a decision |
-| What does each module hide? | Changing the storage or format would touch its callers |
-| Is a repeat safe after a crash halfway? | A retry adds a second record or leaves half a change |
+| Can the rules run without a network, clock, or database? | A test needs mocks to check a decision, or must reach past the public interface |
+| What does each module hide? | Changing the storage or format would touch its callers, or a request or framework type appears in the rules |
+| Is a repeat safe after a crash halfway? | A retry adds a second record or leaves half a change, or the key that detects repeats changes on each attempt |
 | Can two writers collide? | A read, then a write, with nothing guarding the gap |
 | Who may do this or see this, and where is it checked? | Each caller must remember to check, or an outside identifier is trusted |
 | Does a caller know what failed and what to do next? | Calls report errors in different ways, or a timeout looks like a failure |
 | Does it hold at the real size? | An unbounded list, a query in a loop, or a guessed size not marked as one |
 | Can one choice change without touching the others? | A copy of a function for each combination, or a row of booleans |
-| What would you delete? | A layer with one caller that only passes values along |
+| What would you delete? | A layer with one caller that only passes values along, or an interface with one implementation and no test stand-in |
 
 Then run every use case on the list through both designs. Reject a design that needs a special case for a case on the list. If both fail, return to step 3 with what you learned. If both pass, take the one whose callers need to know less.
 
@@ -56,8 +56,8 @@ If the choice depends on something you can test, such as speed or library behavi
 ## 5. Plan the path there
 
 - Order the work so that each step leaves the system working and can be checked.
-- For stored data or public interfaces, give the migration, how old and new run side by side, and how to go back. Remove the old form in a separate, later step, once usage shows that nothing depends on it.
-- For internal code, move every caller and delete the old path in the same piece of work.
+- For stored data, public interfaces, or services that deploy separately, give the migration, how old and new run side by side, and how to go back. Remove the old form in a separate, later step, once usage shows that nothing depends on it.
+- For internal code that deploys together, move every caller and delete the old path in the same piece of work.
 
 ## 6. Stop at enough
 

@@ -34,17 +34,17 @@ Then read every changed line, in its whole function and not only in the diff. St
 | Look at | For |
 |---|---|
 | Logic | Wrong condition, off by one, empty or missing values, wrong units or time zone, a case not handled |
-| Failure | Errors swallowed or hidden behind a default, no time limit, retries that repeat an effect, half-finished work, resources left open |
+| Failure | Errors swallowed, caught too broadly, or hidden behind a default, no time limit, retries that repeat an effect, half-finished work, resources left open |
 | State | Two at once, stale copies, order of events, a check separated from the act it protects |
-| Callers | Who else uses what changed: every caller, stored data, other services, new enum values that old branches do not handle |
+| Callers | Who else uses what changed: every caller, stored data, response and message formats, feature flags, other services, new enum values that old branches do not handle. A new setting, variable, port, or setup step that other machines or the live system do not have |
 | Removed code | What each deleted, skipped, or loosened check, test, or branch protected. Look in the history. Report it if nothing justifies the removal |
 | Data | Migrations that lock, lose data, or break the version still running. Queries with no limit or one per row |
 | Trust | Outside input used in a query, command, path, or page. Missing permission check. Secrets or personal data in code or logs. If this is the heart of the change, use `security` |
 | Tests | New behavior or a fixed bug with no test. Name the exact case that is untested. A test that would pass without the change, or that checks the mock |
-| Upkeep | A copy of a helper that exists, a layer with one use, a special case added to shared code, dead code, a name or comment that is now false |
+| Upkeep | A copy of a helper that exists, a layer with one use, logic in the wrong layer, a special case added to shared code, dead code, a name or comment that is now false. Name the simpler shape |
 | Rules | A written project rule broken. Quote the rule |
 
-Run the project's quick checks on the changed files: types, lint, and the tests that cover them, in modes that change no files. If the code under review is not what is in the folder, use a separate worktree, and remove it afterward. Do not run code from an author the user does not trust. A worktree does not protect against it. Report what the checks say and which you did not run, but do not list again what they already catch.
+Run the project's quick checks on the changed files: types, lint, and the tests that cover them, in modes that change no files. If the code under review is not what is in the folder, use a separate worktree, and remove it afterward. Do not run code from an author the user does not trust. A worktree does not protect against it. For the riskiest new condition, reverse it in a copy, under the same limits, and run its test. If the test still passes, report the missing case. Report what the checks say and which you did not run, but do not list again what they already catch.
 
 ## 4. Check each finding before you keep it
 
@@ -79,4 +79,4 @@ The verdict is **fix first** for any blocker or major. Otherwise it is **cannot 
 
 If the user asked for fixes, fix blockers and majors, one at a time. Fix minor ones only if the user asked for them. Test each one, and add a test that fails without it when behavior was wrong. Ask before any fix that changes what the product does or goes outside this change. Then review the new diff once more.
 
-**Reply:** the verdict and why, in one or two sentences. Then findings, worst first. Each has its rank, `file:line`, what goes wrong and when, the evidence, and the smallest fix. Never print a secret you find. Say where it is. If it was committed or sent anywhere, say that it must be cancelled and a new one made. Then requirements missing or added, open questions, the checks you ran with their results, and what you did not review. If you found nothing, say so and what you looked at. Do not add praise or filler.
+**Reply:** the verdict and why, in one or two sentences. Then findings, worst first. Each has its rank, `file:line`, what goes wrong and when, the evidence and whether you ran it or only read it, and the smallest fix. Never print a secret you find. Say where it is. If it was committed or sent anywhere, say that it must be cancelled and a new one made. Then requirements missing or added, open questions, the checks you ran with their results, and what you did not review. If you found nothing, say so and what you looked at. Do not add praise or filler.

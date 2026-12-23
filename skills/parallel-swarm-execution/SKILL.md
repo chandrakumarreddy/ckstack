@@ -82,13 +82,13 @@ Before creating worktrees:
 
 A new worktree starts from a commit and does not contain uncommitted changes. If the plan depends on them, stop and ask the user how to include them before creating worktrees. Do not commit or stash them without approval.
 
-Create one integration branch in its own worktree, such as `parallel/<plan-name>-integration`. Then give each independent workstream its own worktree, a branch named `parallel/<workstream-name>`, and a clear file ownership boundary. Minimize the number of worktrees.
+Create one integration branch in its own worktree, such as `parallel/<plan-name>-integration`. Then give each independent workstream its own worktree, a branch named `parallel/<workstream-name>`, and a clear file ownership boundary. Minimize the number of worktrees. Put them outside the repository or in a folder Git ignores. Start the integration branch from the commit the user is on, unpushed commits included, and every other worktree from the integration branch. Confirm the start commit in each worktree before work begins, because some tools start from the remote default branch.
 
 Before anyone edits, install what the worktree needs and run its affected tests once. Record failures that already exist, so that nobody mistakes them for new ones.
 
 A worktree isolates files only. Give workstreams that run at the same time their own ports, databases or schemas, caches, and test data. When one of these cannot be split, run the steps that use it one at a time.
 
-When agents share a worktree, only the lead agent stages and commits. The other agents edit their assigned files and report back. Tests there count only when no one else is halfway through an edit.
+Let only one agent edit in a worktree at a time. Other agents there may read, review, or run checks between edits.
 
 Never:
 - Reset or discard the user's existing changes.
@@ -145,7 +145,7 @@ Every agent must return a concise, evidence-based report:
 
 Never mark a workstream completed based on its report alone. The coordinating agent must inspect the actual diff, rerun the affected tests, and check the acceptance criteria first.
 
-If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued. If an agent ends without a report or shows no progress, inspect its worktree before you restart it, because part of the work may be there.
+If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued. Do not wait without a limit. Every few minutes, check which agents are still running. If an agent ends without a report or shows no progress, inspect its worktree before you restart it, because part of the work may be there.
 
 Never retry unchanged. Narrow the task, supply the missing fact, or use a new agent. After two failed attempts, mark the workstream blocked, keep what depends on it queued, and continue the rest.
 
@@ -154,11 +154,11 @@ Never retry unchanged. Narrow the task, supply the missing fact, or use a new ag
 Do not wait for every workstream to finish. Integrate each one into the integration branch as soon as it is verified. Merge that branch into the user's branch or a shared branch only if the user asked for it. Otherwise leave it ready and say so.
 
 - Merge in dependency order. Never merge incomplete work.
-- Resolve conflicts deliberately. Never blindly accept one side.
+- Resolve conflicts so that the intent of both sides survives. If they contradict each other, decide from the plan and list the decision in the report.
 - Run the affected regression tests after each merge.
 - If a merge breaks tests, fix it before merging anything else.
 - Confirm that shared interfaces remain compatible, and tell running workstreams about any change that affects them.
-- Remove a worktree and its branch only after its commits are integrated and verified. Look for uncommitted and untracked files first. If there are any, keep the worktree and list them in the report. Never force the removal.
+- Remove only worktrees and branches this run created, and each one only after its commits are integrated and verified. Look for uncommitted and untracked files first. If there are any, keep the worktree and list them in the report. Never force the removal.
 
 ## 10. Validate the final implementation
 

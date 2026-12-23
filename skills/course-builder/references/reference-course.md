@@ -10,7 +10,7 @@ down for a narrow topic; never drop a part.
 | Part | Reference course | Rule |
 | --- | --- | --- |
 | Modules | 6, one per stage of the subject's own pipeline, in order | Each module is one stage or one question; the order is the order a practitioner meets them |
-| Lessons | 27, four or five per module | Last lesson of every module is a `challenge` |
+| Lessons | 27, four or five per module | Last lesson of every module is a `challenge` or a `project` |
 | Case study | 1, in the last module | A `case-study` lesson that puts the whole subject into one real system |
 | Module quiz | 4 or 5 questions each | After the challenge lesson |
 | Projects | 6: 2 beginner, 3 intermediate, 1 advanced capstone | Exactly one capstone |

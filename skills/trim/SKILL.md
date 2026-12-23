@@ -11,7 +11,7 @@ Reduce what a reader must hold in their head. Fewer lines often follow, but line
 ## 1. Set the edges
 
 - **Scope.** What the user named, otherwise the current change only.
-- **Must stay.** Every feature, public interface, error behavior, stored format, and timing that others rely on. Removing a feature is the user's decision.
+- **Must stay.** Every feature, public interface, error behavior, side effect and its order, stored format, and timing that others rely on. Removing a feature is the user's decision.
 - **Safety net.** Find the tests that cover this code. They must pass before the first edit. If some already fail, report them and leave the code they cover alone. If any behavior you would touch has none, add a test that records what it does now, or leave that part alone and say so.
 - **Way back.** Save a patch or copy before the first edit, because the work may be uncommitted.
 
@@ -33,7 +33,7 @@ Before you remove something odd, check history, tests, and comments for why it i
 
 ## 3. Change it in small steps
 
-One kind of simplification at a time. Run the tests after each. If one fails or behavior changes, reverse that edit and nothing else. Do not change a test to keep an edit. Delete one only with the dead code it alone covered.
+One kind of simplification at a time. Run the tests after each. If one fails or behavior changes, reverse that edit and nothing else. Do not change a test to keep an edit. Delete one only with the dead code it alone covered. When one edit repeats in many places, use a codemod or script and review its diff.
 
 Reject an edit when:
 
@@ -42,7 +42,7 @@ Reject an edit when:
 - It joins two things that look alike but change for different reasons.
 - It is only a matter of taste, or departs from the project's own patterns and names.
 
-If you find a bug, keep its behavior and report it. The fix is a separate change.
+If you find a bug, keep its behavior and report it. The fix is a separate change. If you commit, keep the trim apart from feature work.
 
 At the end, read the whole diff. Remove what your edits left unused, undo any edit that did not make the code easier to follow, and run all checks for the area. Making no edits is a valid result.
 
@@ -50,4 +50,4 @@ At the end, read the whole diff. Remove what your edits left unused, undo any ed
 
 Cut the sentences the reader would not miss. Put the conclusion first. Use one name for each thing. Keep every fact, number, and condition. Finish with `unslop`, or read `../unslop/SKILL.md` and follow it if you cannot invoke it.
 
-**Reply:** what a reader no longer has to know, the checks that show behavior is unchanged, any bugs you found, and anything you left alone because you could not prove it was safe.
+**Reply:** what a reader no longer has to know, the checks you ran and their results, any check you could not run, any bugs you found, and anything you left alone because you could not prove it was safe.

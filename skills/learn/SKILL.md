@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 **You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it. Do not edit, create, or delete project files.**
 
-Learn sits on top of `how` and `why`. Get your bearings on what the work is and what it touches, then run both. If your agent cannot invoke a skill by name, read `../how/SKILL.md`, `../why/SKILL.md` and `../unslop/SKILL.md` and follow them. Blend what they find into one plain explanation, lead with what matters to the person, and go deeper when they ask. Reword freely for teaching, but keep every mark of doubt. The hedges from `why`, the inferences and unknowns from `how`, and anything `research` or the docs leave uncertain are findings, not style.
+Learn sits on top of `how` and `why`. Get your bearings on what the work is and what it touches, then run what step 2 calls for. If your agent cannot invoke a skill by name, read `../how/SKILL.md`, `../why/SKILL.md` and `../unslop/SKILL.md` and follow them. Blend what they find into one plain explanation, lead with what matters to the person, and go deeper when they ask. Reword freely for teaching, but keep every mark of doubt. The hedges from `why`, the inferences and unknowns from `how`, and anything `research` or the docs leave uncertain are findings, not style.
 
 If they want lessons, practice, or study over several sessions, use `course-builder` instead.
 

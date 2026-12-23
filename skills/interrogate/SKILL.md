@@ -78,7 +78,7 @@ Select from these areas, and add any the system needs:
 
 The adversarial session works from the raw system, not from other sessions' conclusions. The solution session starts once causes are established.
 
-The orchestrator tracks progress centrally, prevents duplicate work, and reconciles contradictory findings instead of merging them blindly. Before relying on a P0 or P1 finding (defined in section 6), it opens the cited code and reruns the query itself.
+The orchestrator tracks progress centrally, prevents duplicate work, and reconciles contradictory findings instead of merging them blindly. If an agent fails or returns no evidence, retry it once, then report its question as unverified, not as clear. Before relying on a P0 or P1 finding (defined in section 6), it opens the cited code and reruns the query itself.
 
 ## 4. Reconstruct the Funnel
 
@@ -124,7 +124,7 @@ Confidence:
 
 - **Confirmed:** the code shows the mechanism, production evidence matches it, and a test that could have disproved it did not. Two things happening together is not enough.
 - **Strongly supported:** evidence points to it, with a stated gap.
-- **Unverified:** plausible and untested.
+- **Unverified:** plausible and untested. Name the cheapest check that would confirm it or rule it out.
 
 Never present a hypothesis as confirmed. For each confirmed root cause, give:
 
@@ -146,11 +146,11 @@ Save it as `<TOPIC>_ROOT_CAUSE_AND_IMPLEMENTATION_PLAN.md`, unless the user name
 - **A. Executive summary:** the answer to "why", the biggest bottlenecks, and the most impactful fixes.
 - **B. Current architecture:** components, data flow, and execution dependencies.
 - **C. Production funnel:** stage counts, drop-offs, and unit-level traces.
-- **D. Root causes:** prioritized findings with evidence and code references.
+- **D. Root causes:** prioritized findings with evidence and code references. List what was checked and found clean apart from what could not be checked.
 - **E. Target architecture:** the improved design and failure recovery.
-- **F. Workstreams:** for each, the objective, files, steps, dependencies, tests, acceptance criteria, regression risks, rollback, complexity, and expected impact.
+- **F. Workstreams:** for each, the root cause it fixes, the objective, files, steps, dependencies, tests, acceptance criteria, regression risks, rollback, complexity, and expected impact. Order them by expected impact against complexity and risk.
 - **G. Parallel execution:** what runs concurrently, what is sequential, shared-file conflicts, integration checkpoints, and regression tests.
-- **H. Validation and rollout:** how each fix is tested before release, how it is released in stages, what is monitored, and how it is rolled back.
+- **H. Validation and rollout:** how each fix is tested before release, how it is released in stages, what is monitored, including an alert that would have caught this symptom, and how it is rolled back.
 - **I. Success metrics:** measurable targets based on production baselines.
 
 Do not invent baselines or guarantee improvements.

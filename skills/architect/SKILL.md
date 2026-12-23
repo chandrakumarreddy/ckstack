@@ -40,7 +40,7 @@ Then write three to six criteria for this task that a design can fail. Give the 
 
 Use two or three designers. Run them as separate read-only subagents when your agent supports it, at the same time, and on different models if you can. Otherwise write each design in full before you start the next.
 
-Give each one the ground sheet and a different starting point. With two designers, use the last two. At least two designs must differ in who owns the state or where a boundary sits.
+Give each one the ground sheet and a different starting point. Do not show a designer another design. With two designers, use the last two. At least two designs must differ in who owns the state or where a boundary sits.
 
 - **Smallest change.** Keep the current owners and add as little as possible.
 - **Day one.** The shape you would choose if this requirement had always existed.
@@ -55,18 +55,18 @@ Each design returns:
 5. The case it handles worst.
 6. The fact that would prove it wrong.
 
-If they come back with the same owners and boundaries, ask for one more design that must move a boundary. If that one is worse on the cases, you have real agreement. Take the simplest, and still check it as in step 4, because designers can share a false fact. If they answer different questions, the ground sheet was unclear. Fix it and run again.
+If they come back with the same owners and boundaries, ask for one more design that must move a boundary. If that one is worse on the cases, you have real agreement. Take the simplest, and still check it as in step 4, because designers can share a false fact. If they answer different questions, the ground sheet was unclear. Fix it and run again. If a designer returns nothing, run it once more. If only one design is left, write a second yourself, and report the missing one.
 
 ## 4. Choose with evidence
 
 1. Read every design from start to finish. Check its claims about existing code against the code.
 2. Run every case through every design, and write pass, fail, or special case for each. A special case for a listed case counts against the design as a fail. Use the question table in step 4 of `blueprint` to find weak points.
-3. Score each design on the criteria one at a time, and let the heaviest criterion decide between designs that pass the cases. If you can, have a reviewer who wrote none of them score them too. Where you disagree, find the fact that decides it.
+3. Score each design on the criteria one at a time, and let the heaviest criterion decide between designs that pass the cases. If you can, have a reviewer who wrote none of them score them too. If you cannot, say in the reply that only you scored them. Where you disagree, find the fact that decides it.
 4. When a choice rests on speed, a library, or an outside service, build the smallest prototype that could fail. Throw it away afterwards.
 5. Pick one as the base. When two are close, take the one whose callers need to know less.
 6. Take at most one or two ideas from the others. Redraw the base as if they had always been there, then run the cases again. Never average two designs.
 
-Whatever its score, a design is out if it breaks a fixed point, loses data, exposes data to someone who may not see it, or cannot be rolled back where the ground sheet requires it. If it reverses an earlier decision, say what has changed since. If every design is out, add the cases that ruled them out to the ground sheet and return to step 3.
+Whatever its score, a design is out if it breaks a fixed point, loses data, exposes data to someone who may not see it, or cannot be rolled back where the ground sheet requires it. If it reverses an earlier decision, say what has changed since. If every design is out, add the cases that ruled them out to the ground sheet and return to step 3. If every design is out a second time, stop and tell the user which fixed points conflict.
 
 ## 5. Write the decision
 
@@ -75,8 +75,9 @@ Keep it to one page, in the place where the project keeps design notes. If it ha
 - The shape: call sites, types, and a small diagram of owners and boundaries.
 - Three to five **rules** that keep the shape true, such as "only the ledger module writes balances". For each, name what enforces it: a type, a database constraint, a lint rule, or a test. Prefer them in that order. A rule that nothing enforces will be broken.
 - Each rejected design, with the case that ruled it out.
+- Any earlier decision this one replaces. Mark the old record as replaced and link the new one. Do not delete it.
 - Decisions that are hard to undo, and the sign that would make you reopen each one.
-- Ordered steps. Each one leaves the system working and has a check. Put the riskiest assumption first. For stored data and public interfaces, include how old and new run side by side and how to go back.
+- Ordered steps. Each one leaves the system working and has a check. Put the riskiest assumption first. For stored data and public interfaces, include how existing data is moved and checked, how old and new run side by side, and how to go back.
 
 If the user asked only for a design, stop here and wait. If the task is to build it, ask first only when a decision is hard to undo and the request did not already settle it.
 
@@ -96,7 +97,9 @@ After each step, compare the diff with the decision:
 
 When the shape changes, update the decision in the same piece of work. Finish by moving every caller you control and deleting the old path. Two ways to do one task, with no condition for removing the old one, means the work is not done.
 
-When outside callers or stored data depend on the old path, remove it in a separate, later step. First get evidence that nothing uses it, such as logs or usage counts. Until then, keep it working and write down what will allow its removal.
+When outside callers, separately deployed services, or stored data depend on the old path, or the ground sheet needs a way back to it, remove it in a separate, later step. First get evidence that nothing uses it, such as logs or usage counts. Until then, keep it working and write down what will allow its removal.
+
+Before you call it done, run every case on the ground sheet against the built system. Report the result of each, and any case you could not run.
 
 Use `parallel-swarm-execution` only after the shared types and boundaries are in place. Use `redteam` before anything that is hard to undo ships.
 

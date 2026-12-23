@@ -33,8 +33,8 @@ If a search finds nothing, change the words, not just the site. Learn the field'
 
 For each claim the conclusion depends on:
 
-1. Open the source and find the passage. A search snippet or a subagent's summary is not a source.
-2. Confirm it says what you are about to say, about the same version, place, and period. Check that it has not been corrected, withdrawn, deprecated, or replaced.
+1. Open the source and find the passage. Read around it for limits and exceptions. If it repeats another source, open the original and cite that. A search snippet or a subagent's summary is not a source.
+2. Confirm it says what you are about to say, about the same version, place, and period. Check that it has not been corrected, withdrawn, deprecated, or replaced. For a number, check what was measured and under what conditions.
 3. Look for a second source that did not get it from the first.
 4. If it can be run or calculated, run it. A ten-line experiment beats an article. Read code you found before you run it, and keep it away from real data, accounts, and live systems.
 
@@ -46,7 +46,7 @@ Grade each one:
 | Supported | Independent secondary sources agree |
 | Weak | One secondary source, or only a source that gains from the claim. If the conclusion has only this, say so and call it tentative |
 | False | A run or a primary source shows otherwise |
-| Disputed | Good sources disagree. Say who, and why |
+| Disputed | Good sources disagree. Say who and why, then which you trust more and your reason |
 | Unknown | You looked and did not find it. Say where you looked |
 
 Note who gains from a claim. A vendor's documentation can confirm what its product does. Its benchmark is Weak on its own. A paper confirms what its authors measured, not that it holds everywhere.

@@ -234,7 +234,7 @@ will really have (see `SKILL.md`, step 1). Bake that in:
 
 Use a diagram when words alone make the reader hold too much in their head: an
 execution/scheduling model, a request or data flow, a state machine, a tree or graph,
-how concurrent parts interleave. Skip diagrams for prose that's already clear — a
+how concurrent parts interleave. Beyond the one every lesson needs, skip diagrams for prose that's already clear — a
 decorative picture costs attention without adding understanding.
 
 Aim high on **visual density**: the courses learners perceive as highest-quality

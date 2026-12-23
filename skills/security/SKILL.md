@@ -44,14 +44,14 @@ For each way in, follow the value to where it is used. Record each place where i
 |---|---|
 | Who are you? | Missing sign-in, tokens that never expire or are not verified, weak password storage, no limit on attempts |
 | May you do this, to this item? | A changed identifier that opens another user's or customer's record, an owner or customer identifier taken from the request, a check only in the interface, a field the caller should not set, a query or cache key without its customer |
-| Can input become a command? | Database queries, shell commands, file paths, templates, page content, unsafe loading of objects |
+| Can input become a command? | Database queries, shell commands, file paths, templates, page content, unsafe loading of objects. A delete, move, or overwrite whose target comes from outside, with no check that the real path, links followed, is inside the allowed folder |
 | Can we be sent somewhere? | Server requests to an address the caller can influence, above all internal addresses and cloud metadata, given directly or reached through a redirect. Links that send a user to any site |
 | Can someone else's page act for the user? | Requests that change state without proof of origin, loose cross-site rules and cookies |
 | What leaks? | Secrets in code, history, logs, errors, or the browser. More fields in a reply than needed. Data unencrypted on the way or at rest |
 | Is the cryptography sound? | Old or home-made methods, fixed keys, predictable random values used for tokens, certificate checks turned off |
 | Can it be repeated, raced, or flooded? | Reused links, double spending, no limit on size, rate, or cost |
 | Whom do we trust? | Packages with known holes that this code reaches, a new package nobody examined or with a name close to a known one, versions not pinned, install scripts, unsigned messages from other services |
-| What can a build job do? | Outside code or text, such as a pull request title, run in a job that has secrets or write access. Actions not pinned to a commit. Tokens with more power than needed |
+| What can a build job do? | Outside code or text, such as a pull request title, run in a job that has secrets or write access, also when it arrives through a variable, a file, or a job called from another file. Actions not pinned to a commit. Tokens with more power than needed |
 | What can an AI model be told to do? | Outside text in a prompt, model output used as a command or shown as page content, tools with more power than the task needs, a limit that exists only in the prompt and not in code |
 | What happens on failure? | An error that lets the caller through, default passwords, debug mode, settings that are open unless someone closes them |
 
@@ -63,7 +63,7 @@ Search for secrets so that only the file and line are shown, never the value. Tr
 
 ## 4. Prove it, or call it untested
 
-For each suspect, write the attack: who the attacker is, what they send, each step it passes, and what they gain that they did not already have. Then try to disprove it. Look for a check earlier on the path, a framework that already escapes the value, or a condition an attacker cannot meet. Have a fresh reviewer try to disprove it if your agent supports one, and give it the test limits above.
+For each suspect, write the attack: who the attacker is, what they send, each step it passes, and what they gain that they did not already have. Then try to disprove it. Look for a check earlier on the path, a framework that already escapes the value, or a condition an attacker cannot meet. Count a defense only if you read it or saw it work. Do not assume the framework has one. Have a fresh reviewer try to disprove it if your agent supports one, and give it the test limits above.
 
 | Label | Evidence |
 |---|---|
@@ -78,6 +78,8 @@ When you confirm one, search the project for the same pattern.
 ## 5. Rank it
 
 Count what the attacker gains, how many people it hurts, and, unlike the other reviews, how easy it is to do.
+
+Between two ranks, take the lower one and say what would raise it.
 
 - **Blocker.** A stranger or an ordinary user can take data, money, or control, or stop the service, or a real secret is exposed.
 - **Major.** Real harm, but it needs access that ordinary users do not have, a second mistake, or a victim's help.
@@ -96,7 +98,7 @@ When you review a change, list holes that were there before it separately, as ex
 
 1. Before you change anything, write a test that runs the attack, and see it succeed.
 2. Fix it at the one place every path must pass, not only in the interface or on the path you tried. For access, that is the server code that reads or changes the record. For injection, it is where the value is used in the query, command, or page.
-3. Prefer the framework's safe way over your own filter. Accept only input known to be good. A filter for known bad input will miss some. Never write your own cryptography.
+3. Prefer the framework's safe way over your own filter. Accept only input known to be good. A filter for known bad input will miss some. Never write your own cryptography. Upgrade a package on its own, after reading what changed. Never run a forced fix for all packages.
 4. Deny by default. Give each part the least access that works.
 5. Run the same test again and see the attack blocked. Keep it, with a test that shows normal use still works. If you could not run it both ways, say that the repair is unproven.
 6. Try a variation of the attack, then the other places with the same pattern. Repair those too if it is the same small change. Otherwise list them and ask.
@@ -105,4 +107,4 @@ Keep the repair small, and do not mix it with other cleanup. Ask the user before
 
 Until the repair is live, do not describe the hole or push its attack test in a commit, branch name, ticket, pull request, or any place that others can read. The repair itself can give the hole away, so ask the user how to release it before you push.
 
-**Reply:** the verdict in the first line. Then findings, worst first, each with its rank, label, `file:line`, attack, gain, and repair. Then the untested suspects, what you covered, and what you did not.
+**Reply:** the verdict in the first line. Then findings, worst first, each with its rank, label, `file:line` of the way in and of the harm, attack, gain, and repair. Then the untested suspects, what you covered, and what you did not.

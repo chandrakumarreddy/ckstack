@@ -106,7 +106,7 @@ a client. Write each `interviewAngle` for that talk, and leave the word "intervi
 **Facts.** With no sources given, look up official documentation or another primary source
 for every fact that could be wrong or out of date: versions, APIs, numbers, dates, claims
 about behavior. Ingest the ones you use, as in step 0. If you cannot check a claim, cut it or
-mark it unverified in the lesson.
+mark it unverified in the lesson. Cite or link only a page you opened in this session.
 
 **Language.** Write the course in the language the learner asks for, or the language they
 wrote the request in. For anything but English set `language` in `course.json` to its tag
@@ -124,7 +124,7 @@ could be a 20-minute primer or a semester, so pin down the angle before generati
 Size the course to the topic, starting from the reference course's shape (6 modules of four
 or five lessons, each ending in a challenge). As rough guidance: 3–6 modules, 3–6 lessons per module,
 each lesson 1,300 to 2,300 words of prose, about 8 to 10 minutes. Narrow topics get fewer, denser modules; broad ones
-get more. Don't pad to hit a number — a tight 3-module course beats a bloated 6.
+get more. Don't pad to hit a number — a tight 3-module course beats a bloated 6. If the learner gave a time budget or a length, fit the lessons to it and say what you left out. State project hours separately.
 
 ### 2. Design the outline first
 
@@ -197,7 +197,7 @@ http(s) URL; never put a local path in the manifest.
 Write the course to a `courses/` directory **in the user's current working
 directory** — i.e. `./courses/<slug>/` relative to where the session was invoked, *not*
 inside the skill's own directory. (The skill dir holds only the tooling and references;
-generated content belongs in the user's project.) Follow `references/output-format.md`
+generated content belongs in the user's project.) If `./courses/<slug>/` already exists, read it first. Change only what the user asked for, and ask before you replace a lesson or manifest. For a different course, use a new slug. Follow `references/output-format.md`
 exactly. Validate the manifest against the schema and use the frontmatter from the
 lesson template — both live under the **skill's base directory** at
 `src/course_builder/data/course.schema.json` and `src/course_builder/data/lesson-template.md`.
@@ -238,6 +238,7 @@ the lessons yourself, one at a time, gating each before the next. Every writer g
   it neither re-teaches nor runs ahead;
 - when built from sources, the `sources/<id>.md` files and the `loc` ranges assigned to that
   lesson, which it reads in full;
+- the `glossary` in `course.json`, whose terms and meanings it uses unchanged;
 - the figure ids assigned to that lesson (`s1/f007`), when the source had drawings;
 - the paths of `references/reference-course.md`, `references/diagrams/README.md`,
   `references/pedagogy.md`, `references/output-format.md`, and
@@ -251,14 +252,15 @@ A writer creates only its own lesson file. It never edits `course.json` or anoth
 **What a lesson is.** Follow the lesson anatomy and teaching approach in
 `references/pedagogy.md`: open with why it matters, build a mental model, show a worked
 example plus a contrasting or broken-then-fixed one, name the real pitfalls, and close with
-an applied question. Address the learner directly and cut filler.
+an applied question. Before that question, link the one best primary source you opened for this
+lesson. Address the learner directly and cut filler.
 
 **Make it interactive.** The learner acts every minute or two: no more than about 150 words
 of prose without a code block, visual, or widget. Widget syntax is in
 `references/output-format.md` (or run `course-builder widgets`); copy the shape of
 `courses/go-routines-for-beginners` in the skill directory.
 
-- Follow every code block with an ```output fence holding its real output. `js` blocks are
+- Follow every code block with an ```output fence holding its real output. If you could not run a block, leave out the output fence and write under the code that it was not run. `js` blocks are
   editable and run live in the browser, so prefer JS when the language is yours to choose.
 - ```quiz and ```fill go right after the idea they test. ```check is for open "predict /
   why / what-if" questions.
@@ -299,6 +301,7 @@ for what no tool checks:
 - Every quiz question traces to a lesson objective in its module. Answer each one from the
   lesson text alone: the marked option is right and no other option is defensible.
 - When built from sources, each claim has a citation and matches the cited `loc`.
+- Every external link opens and supports what the text says. Remove any that does not.
 
 Rewrite any lesson that falls short, then re-run the gate.
 
@@ -335,8 +338,11 @@ This scans every `courses/<slug>/` folder, validates each `course.json` against 
 schema, and writes `courses/library.html` — a roadmap-style library with a
 "My Learning" gallery, a "Create with AI" screen, and per-course outline, lesson
 reader, interactive quizzes, a map view, and progress tracking. It also writes a
-shareable one-file bundle (`<slug>.course.json`) into each course folder. Tell the
-author the path; they double-click `library.html` to open it (it runs fully offline).
+shareable one-file bundle (`<slug>.course.json`) into each course folder.
+
+Open `library.html` in a browser. Go through the outline, one lesson of each type, a quiz, and a
+challenge, and look at every diagram for cut or overlapping text. Fix what you see and build
+again. If you cannot open it, say that the look was not checked. Then tell the author the path; they double-click `library.html` to open it (it runs fully offline).
 
 Other commands (same `--project "$SKILL_DIR"` pattern, run from the user's project):
 `uv run --project "$SKILL_DIR" course-builder validate ./courses/` checks manifests without

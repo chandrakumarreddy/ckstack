@@ -1,7 +1,7 @@
 ---
 name: security
 license: MIT
-description: Find security holes in a change, a feature, or a whole project, prove each one, and repair them if asked. Covers access control, injection, leaked secrets, packages, build jobs, and AI agents. Use for "is this secure", "security review", "check for vulnerabilities", "threat model this", "could someone get at another customer's data", "did we leak a key", or "fix this vulnerability". It never tests systems the user does not control. For ordinary bugs use code-review, and for failures without an attacker use redteam.
+description: Find security holes in a change, a feature, or a whole project, prove each one, and repair them if asked. Covers access control, injection, leaked secrets, packages, build jobs, and AI agents. Use for "is this secure", "security review", "check for vulnerabilities", "threat model this", "could someone get at another customer's data", "did we leak a key", or "fix this vulnerability". It never tests systems the user does not control. For ordinary bugs use self-review, and for failures without an attacker use redteam.
 ---
 
 # Security

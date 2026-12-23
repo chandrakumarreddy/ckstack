@@ -1,7 +1,7 @@
 ---
 name: redteam
 license: MIT
-description: Try to break a change, plan, or design before it ships, both inside the diff and in everything that depends on it, and report only failures shown by a run or an exact trace. Use for "what could this break", "try to break this", "find holes in this plan", "what could go wrong if we ship this", or before a risky merge. For an ordinary review of code use code-review, and for attackers and leaks use security.
+description: Try to break a change, plan, or design before it ships, both inside the diff and in everything that depends on it, and report only failures shown by a run or an exact trace. Use for "what could this break", "try to break this", "find holes in this plan", "what could go wrong if we ship this", or before a risky merge. For an ordinary review of code use self-review, and for attackers and leaks use security.
 ---
 
 # Redteam

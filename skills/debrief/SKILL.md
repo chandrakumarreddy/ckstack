@@ -1,7 +1,7 @@
 ---
 name: debrief
 license: MIT
-description: Bring the user up to speed in plain words, as a status update, a pull request summary, or a decision they can make from the message alone. Use for "catch me up", "where are we", "what's left", "summarize this PR", "what do you need from me", or "help me decide". It reports what is known and does not review code. To judge whether a pull request should be approved use pr-review.
+description: Bring the user up to speed in plain words, as a status update, a pull request summary, or a decision they can make from the message alone. Use for "catch me up", "where are we", "what's left", "summarize this PR", "what do you need from me", or "help me decide". It reports what is known and does not review code. To judge whether a pull request should be approved use peer-review.
 ---
 
 # Debrief

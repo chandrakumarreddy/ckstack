@@ -15,8 +15,8 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `architect` | Has independent designs compete for a large change, picks one with evidence, and keeps the code true to it. |
 | `unblock` | Finds where a "can't be done" is really enforced, and a way through if there is one. |
 | `fix` | Reproduces a bug, proves its cause, fixes it, and looks for the same bug elsewhere. |
-| `code-review` | Reviews your changes for bugs, broken project rules and missing tests before you commit or open a pull request. |
-| `pr-review` | Reviews a pull request, drafts the comments and a verdict, and posts them only when you approve. |
+| `self-review` | Reviews your changes for bugs, broken project rules and missing tests before you commit or open a pull request. |
+| `peer-review` | Reviews a pull request, drafts the comments and a verdict, and posts them only when you approve. |
 | `security` | Finds security holes, proves each one, and repairs them if you ask. |
 | `redteam` | Tries to break a change before it ships, and reports only what it can show. |
 | `prove` | Checks every requirement against the real result: PASS, FAIL or NOT VERIFIED. |
@@ -97,8 +97,8 @@ solve: move our image uploads to the new storage service
 solve: the search page takes 6 seconds, get it under 1
 solve: split the billing module without changing what it does
 solve: pick up where yesterday's session stopped
-code-review: the changes on this branch
-pr-review: the link to a pull request
+self-review: the changes on this branch
+peer-review: the link to a pull request
 security: can one customer see another customer's invoices?
 redteam: the plan for the database move
 unblock: the docs say this library can't stream responses

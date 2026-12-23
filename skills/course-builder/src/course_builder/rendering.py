@@ -46,7 +46,7 @@ def _guard_inline_json(text: str) -> str:
 # Filename prefix -> CSS font-family. Drop a woff2 named like "jetbrains-mono.woff2"
 # or "plus-jakarta-sans.woff2" into static/fonts/ and it is base64-embedded into the
 # library at build time (fully offline). Absent files just fall back to the system stack.
-_FONT_FAMILIES = (("jetbrains-mono", "JetBrains Mono"), ("inter", "Inter"))
+_FONT_FAMILIES = (("jetbrains-mono", "JetBrains Mono"), ("inter", "Inter"), ("jost", "Jost"))
 _FONT_WEIGHT = re.compile(r"-([1-9]00)-")
 
 

@@ -28,7 +28,7 @@ Before the first edit, look at the current branch and at uncommitted changes. Ch
 
 | Size | Signs | How to work |
 |---|---|---|
-| Small | One place, clear cause, easy to undo | Do step 1 in your head, make the change, run the check, read the diff, reply. Skip the skill list, the written plan, and `prove`. Read a playbook only if the work is about security. The test rule in step 4 and all of steps 5 and 6 always apply. Say what you could not verify. |
+| Small | One place, clear cause, easy to undo | Do step 1 in your head, make the change, run the check, read the diff, reply. Skip the skill list, the playbooks, the written plan, and `prove`, with two exceptions. Use `security` when the work touches sign-in, permissions, payments, secrets, or outside input. Read `playbooks/speed.md` before you add a cache. The test rule in step 4 and all of steps 5 and 6 always apply. Say what you could not verify. |
 | Medium | Several files or steps, one unknown | Short list of steps, one skill at a time |
 | Large | Many parts, several unknowns, or hard to undo | Written plan, riskiest unknown first, `redteam` before finishing |
 
@@ -51,15 +51,18 @@ Choose the smallest size that fits. Move up when a surprise shows you were wrong
 | The work is a set of tickets | `parallel-issue-execution` |
 | It works but is harder to follow than it should be | `trim` |
 | Writing sounds like a machine wrote it | `unslop` |
-| The change is risky, wide, or about to ship | `redteam` |
+| Code is written and needs a second look before a commit or a pull request | `code-review` |
+| Someone's pull request needs a review or an approval decision | `pr-review` |
+| You must know how safe something is from attack, or close a hole | `security` |
+| The change is risky, wide, or hard to undo | `redteam` |
 | You are about to say it is done | `prove` |
-| The work is done and needs a pull request, or an open one has comments or failing checks | `land` |
+| The user wants the finished work in a pull request, or their open one has comments or failing checks | `land` |
 | The same mistake has happened twice | `never-again` |
 | The user needs status, a review summary, or a decision | `debrief` |
 | The user wants to understand something | `learn` |
 | The user wants a course | `course-builder` |
 
-Use only the skills the task needs. If your agent cannot invoke a skill by name, read `../<skill>/SKILL.md` and follow it.
+Use only the skills the task needs. These are the skills in this pack. If your agent cannot invoke one by name, or has a different one with the same name, read `../<skill>/SKILL.md` and follow it.
 
 Some work needs a playbook. Read the file next to this one before you start, and follow it inside the loop in step 4.
 
@@ -67,7 +70,6 @@ Some work needs a playbook. Read the file next to this one before you start, and
 |---|---|
 | Adding a feature or new behavior | `playbooks/build.md` |
 | Something people see and use | `playbooks/interface.md` |
-| Checking how safe something is from attack | `playbooks/security.md` |
 | Writing a skill, a prompt, or instructions for agents | `playbooks/skills.md` |
 | Making something faster, smaller, or cheaper, or moving a number to a target | `playbooks/speed.md` |
 | Changing structure while behavior stays the same | `playbooks/reshape.md` |

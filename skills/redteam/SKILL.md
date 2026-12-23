@@ -1,14 +1,14 @@
 ---
 name: redteam
 license: MIT
-description: Try to break a change, plan, or design before it ships, both inside the diff and in everything that depends on it, and report only failures shown by a run or an exact trace. Use for "review this hard", "what could this break", "find holes in this", "is this safe to ship", or before a risky merge.
+description: Try to break a change, plan, or design before it ships, both inside the diff and in everything that depends on it, and report only failures shown by a run or an exact trace. Use for "what could this break", "try to break this", "find holes in this plan", "what could go wrong if we ship this", or before a risky merge. For an ordinary review of code use code-review, and for attackers and leaks use security.
 ---
 
 # Redteam
 
 Find the failure before a user does. Report what you can show. Do not change the code under review.
 
-This skill tests the user's own work. It is not for attacking systems they do not control.
+This skill tests the user's own work, or a change they were asked to review. It is not for attacking systems they do not control.
 
 ## 1. Fix the target
 
@@ -29,7 +29,7 @@ Use a separate reviewer for each angle when your agent supports it, and give eac
 | Input | Empty, huge, duplicate, malformed, wrong encoding, boundary values |
 | Order and time | Twice at once, retry after half a run, late arrival, clock and timezone changes |
 | Failure | Dependency down, slow, or returning partial data. Full disk. Killed midway |
-| Trust | Another user's identifier, missing permission, input run as SQL, shell, HTML, or a prompt, secrets in logs |
+| Trust | Another user's identifier, missing permission, input run as SQL, shell, HTML, or a prompt, secrets in logs. If this is the main risk, use `security` from this pack |
 | Old meets new | Both versions running at once during a release, old data with new code, new data with old code, rollback after a write |
 | Removed | Each deleted or loosened check, permission, retry, or test. Find in history why it was added, then try the case it stopped |
 | Reach | Callers, stored formats, other services and languages, jobs, dashboards, feature flags |
@@ -47,9 +47,9 @@ For a plan or document, attack its assumptions, its numbers, and its order of st
 | 2 | An exact trace from input to failure, through real lines of code or the document's own statements | Traced |
 | 3 | A test, script, or command that shows the failure | Reproduced |
 
-Aim for level 3. Run in an isolated copy that holds the exact version under review, uncommitted changes included. Never run against production.
+Aim for level 3. Run in an isolated copy that holds the exact version under review, uncommitted changes included. Never run against production. Read the copy's settings first, and do not run if it connects to a live database or a real outside service. If the user does not trust the author, run nothing of theirs, installs and tests included, unless the place is cut off from the user's files, secrets, and network. A trace is enough.
 
-Rerun or retrace every finding another reviewer hands you. Before keeping a finding, try to refute it: look for the guard, the test, or the comment that makes it intended.
+Rerun or retrace every finding another reviewer hands you. Before keeping a finding, try to refute it: look for the guard or the test that rules it out, or the decision that makes it intended. A comment that says so is a claim, so check it.
 
 If a level 1 suspicion would be a blocker or major and you cannot settle it, list it as untested with the check that would settle it. The verdict is then "cannot tell", unless a proven finding makes it "fix first".
 
@@ -58,11 +58,11 @@ Drop style and naming remarks. "No findings" is a good result when the attempts 
 ## 5. Rank by harm
 
 - **Blocker.** Loses or exposes data, breaks a main path, or cannot be undone.
-- **Major.** Wrong behavior that a real user will meet.
+- **Major.** Wrong behavior that a real user will meet, or a missing requirement.
 - **Minor.** Real, rare, and recoverable.
 
 Merge findings that share one cause. Mark a failure that also happens without this change as existing. It affects the verdict only if the change makes it worse.
 
-Say "fix first" for any blocker or major finding. Minor findings alone do not stop a ship. An unproven safety fact that could hide a blocker means "cannot tell".
+Say "fix first" for any blocker or major finding. Minor findings alone do not stop a ship. Otherwise, an unproven safety fact that could hide a blocker or major means "cannot tell".
 
 **Reply:** a verdict of ship, fix first, or cannot tell. Then each finding with its harm, location, trigger, actual result, expected result, and evidence. Then each safety fact with its label. Then what you attacked without success, and what you could not test.

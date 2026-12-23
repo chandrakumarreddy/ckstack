@@ -1,7 +1,7 @@
 ---
 name: debrief
 license: MIT
-description: Bring the user up to speed in plain words, as a status update, a pull request summary, or a decision they can make from the message alone. Use for "catch me up", "where are we", "what's left", "summarize this PR", "what do you need from me", or "help me decide".
+description: Bring the user up to speed in plain words, as a status update, a pull request summary, or a decision they can make from the message alone. Use for "catch me up", "where are we", "what's left", "summarize this PR", "what do you need from me", or "help me decide". It reports what is known and does not review code. To judge whether a pull request should be approved use pr-review.
 ---
 
 # Debrief
@@ -44,7 +44,7 @@ Use the real diff from the merge base. Check that every commit belongs to this c
 - **Where**, as a small table of area and what changed there. Mark where behavior changes and what is only generated, moved, or renamed. Add a diagram only when the flow between parts changed.
 - **Evidence.** What was run and what it showed.
 - **Risk.** The worst likely failure, how to undo it, and what is not verified. A revert does not restore deleted data or recall a message, so say whether the effect can be undone too.
-- **Your recommendation.** Merge, wait, or look closely at one named part. Do not say merge while a required check is failing or running, a conflict exists, a requested change is open, a required approval is missing, or a review comment has no answer. Name what is open.
+- **Your recommendation.** Merge, wait, or look closely at one named part. Do not say merge while a required check is failing or running, a conflict exists, a requested change is open, a required approval is missing, nobody has reviewed the code, or a review comment has no answer. Name what is open.
 
 ### Decision
 

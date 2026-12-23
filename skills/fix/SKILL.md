@@ -1,7 +1,7 @@
 ---
 name: fix
 license: MIT
-description: Fix a bug at its cause by reproducing it, proving the cause, changing the least code, and checking for the same bug elsewhere. Use for "fix this", a failing test, an error or stack trace, a regression, or flaky behavior. Use interrogate instead when a whole production system underperforms and the cause is unknown.
+description: Fix a bug at its cause by reproducing it, proving the cause, changing the least code, and checking for the same bug elsewhere. Use for "fix this", a failing test, an error or stack trace, a regression, or flaky behavior. Use interrogate instead when a whole production system underperforms and the cause is unknown, and security for a hole an attacker could use.
 ---
 
 # Fix
@@ -12,7 +12,7 @@ A bug is fixed when the reproduction that failed now passes, and you can explain
 
 Get the exact input, environment, and output. Then make it fail on demand in the smallest form, preferably as a test next to the project's existing ones.
 
-Run it and read the failure. It must fail for the reason that was reported, not for a typo or missing setup.
+Use a test account or a copy when the bug writes, sends, charges, or deletes. On a live system only read, unless the user approved more. Run it and read the failure. It must fail for the reason that was reported, not for a typo or missing setup.
 
 - **It is intermittent.** Loop it and record the failure rate. Then control the likely source: time, order, concurrency, randomness, shared state, or network.
 - **It fails only elsewhere.** Compare versions, configuration, data, and permissions between the two places.
@@ -48,7 +48,7 @@ Leave nearby cleanup for a separate change.
 ## 4. Prove it
 
 1. The reproduction passes. For an intermittent bug, run it enough times that the old failure rate would almost certainly have shown up.
-2. The original report passes too, with its full input, in the place the user saw it. If you cannot run that, mark it not verified.
+2. The original report passes too, with its full input, in the place the user saw it. If that is a live system and the run would write, send, charge, or delete, use a test copy of it and say so. If you cannot run that, mark it not verified.
 3. Undo only the fix, using a patch or a copy so no other work is lost. The reproduction fails again, at its old rate if the bug is intermittent. Restore the fix.
 4. The tests around the changed code pass.
 5. The reproduction stays as a regression test if it takes the same path as the real failure. If no affordable test can, say so instead of adding one that would pass with the bug present.

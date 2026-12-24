@@ -26,6 +26,7 @@ Start with **solve**. Give it any task and it sets a finish line, picks the skil
 | `rules-or-model` | Audits one module for hand-written rules a language model would handle better, and model calls that plain code should replace. |
 | `design-rounds` | Makes a page, component, slide or chart look better: three different directions, rounds scored by a blind judge, then the winner on every screen that shares the design. The original can win. |
 | `write-article` | Helps you write your own Medium articles and X posts: interviews you, outlines, critiques your draft, checks facts and draws plain figures. |
+| `blog-pr` | Writes an engineering blog post about a pull request, with its own illustrations and the details needed to publish it. |
 | `never-again` | Turns a repeated mistake into something the project prevents. |
 | `debrief` | Gives you a status, a pull request summary or a decision in plain words. |
 | `interrogate` | Investigates why a system gives missing, wrong or slow results, then writes a plan to fix it. |

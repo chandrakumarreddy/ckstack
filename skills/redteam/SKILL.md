@@ -24,7 +24,7 @@ Most changes are safe because of one or two facts, such as "nothing else reads t
 
 ## 3. Attack from separate angles
 
-Use a separate reviewer for each angle when your agent supports it, and give each one the target and the intent but not your opinion. Otherwise take the angles one at a time.
+Take the angles one at a time yourself, and do not start subagents. Use a separate reviewer for each angle only when the user asks for a deep check or for reviewers, and give each one the target and the intent but not your opinion. When you worked alone and the change is risky, end the report with one line that offers the deep check and says it costs several times more.
 
 | Angle | Try |
 |---|---|

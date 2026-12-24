@@ -25,6 +25,8 @@ projects, and a `course.json` manifest that ties it together. Everything is emit
 plain files so the author can preview it locally, edit any piece by hand, and later port
 it into a real app.
 
+**Done means:** the strict gate exits 0, every lesson has been read once after writing, and the library is built and opened. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one PASS / FAIL / NOT VERIFIED list, including any source that failed and anything not checked.
+
 The bar is **depth**, not coverage: lessons teach a mental model the learner can reason
 with, and the whole course leaves them able to *discuss the topic with an expert* — not
 just recognize terms. Thin, shallow lessons are the main failure mode; the skill, the
@@ -144,9 +146,9 @@ extends the previous module's one, e.g. "Project: Rate limiter, attempt 2") — 
 quiz follows it. Open the course with a short framing lesson that puts the learner in a
 concrete scenario. Mark design walk-throughs as `"type": "case-study"`.
 
-In an interactive session, show this outline and get a quick thumbs-up before writing
-lessons — re-shaping a skeleton is cheap, rewriting eight lessons is not. Skip the
-thumbs-up when building from sources.
+Show this outline, then go on without waiting. The author can redirect you while you write.
+Ask first only when two readings of the request would lead to different courses. Never ask
+when building from sources.
 
 ### 3. Write a quiz per module
 
@@ -318,7 +320,7 @@ for what no tool checks:
 - When built from sources, each claim has a citation and matches the cited `loc`.
 - Every external link opens and supports what the text says. Remove any that does not.
 
-Rewrite any lesson that falls short, then re-run the gate.
+Rewrite any lesson that falls short, once, then re-run the gate. Say which lessons are still weak.
 
 ### 8. Build the course library
 

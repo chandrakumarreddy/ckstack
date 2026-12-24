@@ -6,13 +6,15 @@ description: Break an existing implementation plan into independent workstreams 
 
 # Parallel Swarm Execution
 
+**Done means:** every work unit in the plan is integrated and meets its acceptance criteria, or is listed as blocked with the reason, and the full checks pass once on the integrated result. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one PASS / FAIL / NOT VERIFIED list that covers every unit.
+
 ## Objective
 
 Execute a large implementation plan as quickly as possible without sacrificing correctness, maintainability, or repository safety. Maximize useful parallelism, not the number of agents.
 
 Start immediately. Do not stop after producing a plan or task breakdown. Proceed through implementation, integration, and final validation without waiting for approval, unless a step below says to stop and ask.
 
-This does not cover pushing, deploying, changing shared or live data, messaging people, spending money, or anything else that cannot be undone. Ask before any of these, and give every agent the same limit. While you wait, continue the work that does not need the answer.
+This does not cover pushing, deploying, changing shared or live data, messaging people, spending money, or anything else that cannot be undone. Ask before any of these, unless the user or the project's rules already approved it for this work. That approval covers only the coordinating agent. No other agent may do any of them. While you wait, continue the work that does not need the answer.
 
 ## 1. Break down the existing implementation plan
 
@@ -110,6 +112,7 @@ Every agent must receive a focused task that it can act on without this conversa
 
 ### Ownership rules
 
+- An agent does only its assigned part. It never pushes, deploys, or opens a pull request, even if the user's or the project's general instructions say to carry a ticket through to a pull request.
 - Assign one owner to each file. When a shared file must change, decide who changes it and in what order.
 - An agent that needs a change in another workstream's files must stop and report it to the coordinating agent, which decides who makes the change and when.
 - Agents must not redesign shared architecture or API contracts. Decisions that affect several workstreams go to the coordinating agent.
@@ -143,7 +146,7 @@ Every agent must return a concise, evidence-based report:
 - **Blockers:** Outstanding issues.
 - **Integration notes:** Dependencies or considerations for other workstreams.
 
-Never mark a workstream completed based on its report alone. The coordinating agent must inspect the actual diff, rerun the affected tests, and check the acceptance criteria first.
+Never mark a workstream completed based on its report alone. The coordinating agent must first inspect the actual diff and check the acceptance criteria against the evidence. Rerun the affected tests before the merge only if a result is missing, unclear, or older than the last commit, because they run again after the merge.
 
 If an agent is blocked, the coordinating agent must decide whether to resolve the blocker, reassign the work, or keep the dependent work queued. Do not wait without a limit. Every few minutes, check which agents are still running. If an agent ends without a report or shows no progress, inspect its worktree before you restart it, because part of the work may be there.
 
@@ -155,7 +158,7 @@ Do not wait for every workstream to finish. Integrate each one into the integrat
 
 - Merge in dependency order. Never merge incomplete work.
 - Resolve conflicts so that the intent of both sides survives. If they contradict each other, decide from the plan and list the decision in the report.
-- Run the affected regression tests after each merge.
+- Run the affected regression tests once after each merge.
 - If a merge breaks tests, fix it before merging anything else.
 - Confirm that shared interfaces remain compatible, and tell running workstreams about any change that affects them.
 - Remove only worktrees and branches this run created, and each one only after its commits are integrated and verified. Look for uncommitted and untracked files first. If there are any, keep the worktree and list them in the report. Never force the removal.
@@ -165,7 +168,7 @@ Do not wait for every workstream to finish. Integrate each one into the integrat
 After all workstreams are integrated:
 
 1. Check every planned task and acceptance criterion against the integrated code.
-2. Run the full test suite, linting, type checks, and build.
+2. Run the full test suite, linting, type checks, and build, once.
 3. Exercise the behavior that crosses workstreams.
 4. Review the complete diff for unrelated changes.
 5. If the combined change is risky, wide, or hard to undo, run `redteam` on the complete diff and fix its blockers.

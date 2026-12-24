@@ -8,6 +8,8 @@ description: Try to break a change, plan, or design before it ships, both inside
 
 Find the failure before a user does. Report what you can show. Do not change the code under review.
 
+**Done means:** every changed line or claim in scope has been attacked, and each finding you keep is shown by a run or a trace. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one verdict and one list: findings, what held, and what you could not test.
+
 This skill tests the user's own work, or a change they were asked to review. It is not for attacking systems they do not control.
 
 ## 1. Fix the target

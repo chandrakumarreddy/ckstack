@@ -13,7 +13,9 @@ description: >-
 
 # Design rounds
 
-Make the visuals better, for up to 100 rounds. Commit each. Keep the best version until one beats it. Stop when you go in circles. The original can win.
+Make the visuals better, for up to ten rounds, or the number of rounds or the time the user gives. Commit each. Keep the best version until one beats it. Stop when you go in circles. The original can win.
+
+**Done means:** the winner beats the original in the final blind vote, or the original is kept, and every screen that shares the design has the winning look and passes `shoot.py`. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one list: each screen as pass, fail, or not checked, then what is still weak.
 
 You are a poor judge of your own work, and small steps from a generic start end in a polished generic page. So go wide before you refine, and let someone who does not know which version is new decide.
 
@@ -91,9 +93,9 @@ It prints the full path of every shuffled screenshot. Paste those paths into the
 
 - **Three losses in a row:** small changes are used up. Make one bold challenger, using the strongest idea from an unused direction. If it loses too, stop.
 - **Going in circles:** a change undoes an earlier one, or the judge's reasons repeat. Stop.
-- **Round 100.**
+- **The limit:** ten rounds, or what the user set. Say what is still weak, and offer more rounds only if the last ones were still winning.
 
-Every ten rounds, and at the end, judge the best against the original with three new judges. Position can sway them, so set the best version's letter: `blind.py ORIGINAL_DIR BEST_DIR VOTE_DIR A` for one judge, `B` for the next, `A` or `B` for the third. The majority decides. If two judges call the same thing odd, spend one more round on it. If the user calls something odd, it is odd, whatever the judges say. If the original wins, restore it and say so.
+At the end, and after every ten rounds of a longer run, judge the best against the original with three new judges. Position can sway them, so set the best version's letter: `blind.py ORIGINAL_DIR BEST_DIR VOTE_DIR A` for one judge, `B` for the next, `A` or `B` for the third. The majority decides. If two judges call the same thing odd, spend one more round on it. If the user calls something odd, it is odd, whatever the judges say. If the original wins, restore it and say so.
 
 ## 5. Carry it through
 

@@ -8,6 +8,8 @@ description: Verify that finished work meets the request by checking every requi
 
 Show that the work does what was asked. Believing it works, compiling it, and being told by a subagent that it works are not proof.
 
+**Done means:** every requirement has a verdict with evidence from this session, and, unless the user asked only for a check, failures in scope are fixed and checked again. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one PASS / FAIL / NOT VERIFIED list.
+
 ## 1. List what must be true
 
 Go back to the user's own words, not your plan, including every later correction. Where they conflict, the latest wins. Write each requirement as a check with an expected result. Include:
@@ -20,6 +22,8 @@ Go back to the user's own words, not your plan, including every later correction
 If a requirement is vague, such as "cleaner", state the observable test you chose. If there is none, it is NOT VERIFIED.
 
 ## 2. Check the real thing
+
+Match the depth to the risk. Run each check once, and count a result you already saw in this session if nothing it covers has changed since. Go deeper for a bug that is hard to reproduce or a change that is hard to undo.
 
 Use the strongest evidence you can get at a fair cost:
 
@@ -48,8 +52,8 @@ For each behavior, also try one boundary case and one failure case that its requ
 
 A check that cannot fail proves nothing.
 
-- Run the check on the old version, or break the thing on purpose in a copy. It must fail for the reason you expect, not from a setup or import error. If you must break the original, save it first, restore it, and see the check pass again.
-- To claim a fix or a gain, run old and new with the same input and settings, and show both results. For a bug, that input is the steps the user reported.
+- When a check could pass for the wrong reason, such as a test you just wrote, run it on the old version, or break the thing on purpose in a copy. It must fail for the reason you expect, not from a setup or import error. If you must break the original, save it first, restore it, and see the check pass again.
+- To claim a fix or a gain, run old and new with the same input and settings, and show both results. For a bug, that input is the steps the user reported, and a failure you already saw in this session is the old result. If nobody claims a gain, do not compare versions.
 - Confirm that the test you think ran did run. "0 tests" and "skipped" are not passes. Read the exit status and failure count, not only the last lines.
 - Confirm that you are looking at the new version, not a cache or an old process. Then confirm that the user will be too: files already built and copies already installed stay old until someone updates them.
 - If a result is surprisingly good, or a check fails, confirm that the measurement is right before you act on it.

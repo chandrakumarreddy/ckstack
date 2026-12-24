@@ -35,11 +35,11 @@ Run the same requests again with fresh agents that have the text. Do not tell th
 - **Does it hold under pressure?** For a rule that matters, add a hurry, a sunk cost, or a user who says to skip it.
 - **Did it get better?** Use checks that can be run. For matters of judgment, have someone who does not know which version is which compare the two.
 
-Run each request more than once, because results vary. If the results are the same with and without the text, it does not earn its place.
+Results vary, so run a request again when its result is close or surprising, and run all of them more than once when a wrong result would do harm. If the results are the same with and without the text, it does not earn its place.
 
 ## 4. Correct the cause
 
-For each failure, find the line that caused it or the line that is missing. Change one thing, then run every request again except those set aside, because a repair for one can break another. Correct the general reason and not the single example, or the text will fit only your tests. Before you add a line, try to make an existing one clearer or to remove one. Never drop or weaken a safety rule, an approval step, or a promise to the user to make the text shorter or to pass a request.
+For each failure, find the line that caused it or the line that is missing. Change one thing, then run again the requests that the change can affect. Run every request, except those set aside, once more when the text is final, because a repair for one can break another. Correct the general reason and not the single example, or the text will fit only your tests. Before you add a line, try to make an existing one clearer or to remove one. Never drop or weaken a safety rule, an approval step, or a promise to the user to make the text shorter or to pass a request.
 
 When every request passes and a round changes nothing, run the ones you set aside. If one fails, correct the general reason, run all of them again, and set a new one aside for the next check. Then read the whole text once as a stranger. Check that its header is valid for the tools that load it, that every link and file it names exists, that every list or readme describing it still matches, and that it says nothing twice. Run every script and command as a reader would paste it: from another folder, and in both bash and zsh.
 

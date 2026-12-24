@@ -51,7 +51,7 @@ Reading the code is not a check. Run it in a real browser or device.
 4. Force each state from section 2. Slow the network, return an error, empty the list, and use long content.
 5. Read the browser's console and network log. There should be no new errors, failed requests, or repeated calls.
 6. Run the project's accessibility check if it has one. It finds only some of the problems.
-7. Compare with the design or the neighboring screens, side by side. Fix what you see and look again.
+7. Compare with the design or the neighboring screens, side by side. Fix what you see and look again at what you changed. Then have someone who has not seen it, such as a fresh subagent, criticize the screenshots once. Stop after two rounds and say what is still weak.
 
 Check a shared component everywhere it is used, because a change there reaches screens you did not open.
 

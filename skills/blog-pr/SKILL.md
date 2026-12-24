@@ -9,6 +9,8 @@ model: sonnet
 
 # Blog a pull request
 
+**Done means:** the post and its illustrations are saved, every claim, name, and number in the post matches the pull request, and each illustration has been checked. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one PASS / FAIL / NOT VERIFIED list.
+
 ## Context
 Collect this first. `<pr>` is the PR number or URL the user gave. Leave it out to use the PR for the current branch.
 
@@ -19,22 +21,14 @@ Collect this first. `<pr>` is the PR number or URL the user gave. Leave it out t
 
 If there is no such PR, say so and ask which one to use.
 
-## Ask where to save (FIRST — before writing anything)
-Before generating the post or illustrations, ask the user where to save the
-output, and wait for their answer. Present these options:
+## Where to save
+Save to the directory the user names, and create it with `mkdir -p` if needed. If they
+name none, use `blog/` when the project has one, and `drafts/` otherwise. Do not stop to
+ask. Say which one you used.
 
-- **`blog/` (default)** — the pipeline's watched directory; pushing triggers
-  the build + feed. Choose this for anything meant to publish.
-- **A custom directory** — ask for the path (e.g. `drafts/`, `docs/posts/`).
-  Use exactly what they give, creating it with `mkdir -p` if needed.
-- **Draft / not for publishing** — save to `drafts/` so it stays out of the
-  feed (the publishing pipeline only globs `blog/*.md`).
-
-Treat the chosen directory as `<dir>` for the rest of this skill. If the user
-gives a PR argument but no save preference and doesn't respond, default to
-`blog/`. Note: only posts under `blog/` are picked up by the feed — if they
-pick anywhere else, say so explicitly so they aren't surprised when it doesn't
-syndicate.
+Treat that directory as `<dir>` for the rest of this skill. Only posts under `blog/` are
+picked up by the feed, and pushing them publishes them. Do not commit or push unless the
+user asks. If you saved anywhere else, say that the post will not appear in the feed.
 
 ## Slug (clean, URL-facing)
 Derive a short, descriptive, kebab-case `<slug>` from the post topic — NOT the
@@ -211,7 +205,12 @@ Illustration style:
    `![descriptive alt text](assets/<slug>/hero.svg)`
    Write genuine, descriptive `alt` text for every image (what the diagram
    shows, not "hero image") — it's both an accessibility and SEO requirement.
-5. Print the post path and the list of generated SVG paths when done. Also print
+5. Treat this as a first draft. Check every claim, name, number, and snippet against
+   the diff. If you can start a subagent, have a fresh one read the post and the
+   diagrams as a demanding engineer would. Fix what it gets right, once.
+6. Render each SVG and look at it for cut or overlapping text. If you cannot, say
+   that its look is not verified and ask the user to look.
+7. Print the post path and the list of generated SVG paths when done. Also print
    the chosen `category` so it's easy to confirm it matches a front-end filter
    option. If saved outside `blog/`, remind the user it won't appear in the feed
    until moved.

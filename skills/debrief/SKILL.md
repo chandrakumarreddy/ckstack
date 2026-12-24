@@ -8,6 +8,8 @@ description: Bring the user up to speed in plain words, as a status update, a pu
 
 The reader has been away and has forgotten the details. They should know where things stand in ten seconds and what is needed from them in thirty.
 
+**Done means:** every status was read from its source just now, and every item that waits on the reader is listed with your pick. While you gather, do not stop unless a missing login or access blocks you. Finish with one list of what waits on the reader, or say that nothing does.
+
 ## Gather before you write
 
 Read the current state: the branch, the pull request, checks, conflicts, review comments, running jobs, and open questions. Do not change code, post, merge, or start jobs while you gather.

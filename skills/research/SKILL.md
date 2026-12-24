@@ -8,6 +8,8 @@ description: Answer a question from primary sources, with every important claim 
 
 Give the user an answer they can act on and check. Sources that repeat each other are one source.
 
+**Done means:** every part of the question is answered or marked unknown, and you opened the source for each claim the answer depends on. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one answer, then one list of what is confirmed, disputed, or unknown.
+
 ## 1. Pin the question
 
 Write the decision this answer feeds, and what answer would change it. If no decision depends on it, keep the effort small and answer briefly.
@@ -38,6 +40,8 @@ For each claim the conclusion depends on:
 3. Look for a second source that did not get it from the first.
 4. If it can be run or calculated, run it. A ten-line experiment beats an article. Read code you found before you run it, and keep it away from real data, accounts, and live systems.
 
+Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses.
+
 Grade each one:
 
 | Grade | Meaning |
@@ -53,6 +57,8 @@ Note who gains from a claim. A vendor's documentation can confirm what its produ
 
 ## 4. Conclude
 
+- The reader sees only your final answer, not your research. Anything you found and left out is lost to them, so include what matters.
+- Say where your sources do not match up.
 - Answer the question that was asked, with one recommendation when a choice is involved.
 - Name the fact that would change the answer.
 - Keep your inferences apart from what sources state.

@@ -8,6 +8,8 @@ description: Settle the shape of a large, contested, or hard-to-undo change by h
 
 A design is finished when the code that follows it needs no workarounds. Choose the shape with evidence, then stay until it is built.
 
+**Done means:** the chosen design passes every case on the ground sheet, and, when the task includes building it, the built system passes them too. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one pass/fail list of the cases, then the decisions that are hard to undo.
+
 ## 1. Check it needs this
 
 | Situation | Do |

@@ -9,6 +9,8 @@ disable-model-invocation: true
 
 Scan the text for the AI patterns below, then rewrite. Preserve meaning and match the intended tone.
 
+**Done means:** no listed pattern remains where removing it helps, and every fact, number, and condition has survived. Do not stop in between unless the meaning of a passage is unclear. Finish with the edited text, then one list of claims you cut or could not support.
+
 - Do not edit code, commands, identifiers, file paths, links, quotations, or legal text.
 - Never invent a source, number, or fact to satisfy a rule.
 - If a rule makes a sentence less clear, leave the sentence.

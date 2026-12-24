@@ -8,6 +8,8 @@ description: Audit one module for decisions made by the wrong tool, either hand-
 
 Find where a module uses rules for judgment, or a model for exact work. Do not edit unless the user asks.
 
+**Done means:** every decision in the module is judged, with evidence for each change you suggest. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one table: change or keep, with the reason.
+
 **Take one module.** Use the one the user named. If they named none, rank the modules by likely gain and audit the top one. Give the others one line each. Learn who calls it, how often, how fast it must be, and what a wrong answer costs.
 
 **Judge each decision, not each file.** Include the code before and after every model call. Rules that repair or overrule a model's answer, and several calls where one would do, are findings too.

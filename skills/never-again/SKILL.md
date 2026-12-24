@@ -8,6 +8,8 @@ description: Turn a repeated mistake into something the project itself prevents,
 
 A written rule works only when somebody reads it. Change the project so that the mistake is hard to make, or fails loudly.
 
+**Done means:** the guard fails on the real mistake, stays quiet on correct code, and runs without anyone remembering it. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one PASS / FAIL / NOT VERIFIED list of those three, then what still gets past it.
+
 ## 1. Collect the evidence
 
 If the mistake is still doing harm, stop it and repair the damage first, with `fix` for a bug. Ask before you change a live system.

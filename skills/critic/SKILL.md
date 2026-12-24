@@ -1,12 +1,14 @@
 ---
 name: critic
 license: MIT
-description: Critique one whole feature or module in depth with a blind critic, covering every edge case, then fix what it proves and repeat with a new critic until a round finds nothing. Use for "run a critic on this feature", "tear this module apart and fix it", "find and fix every edge case", or "harden this module". For a diff use self-review, for a risky change about to ship use redteam, and for attackers use security.
+description: Critique one whole feature or module in depth with a blind critic, covering every edge case, then fix what it proves and check the fixes with a new critic, for two rounds by default. Use for "run a critic on this feature", "tear this module apart and fix it", "find and fix every edge case", or "harden this module". For a diff use self-review, for a risky change about to ship use redteam, and for attackers use security.
 ---
 
 # Critic
 
 Fixing is part of this skill. If the user asked only for a critique or a report, do sections 1 to 3 once and change nothing.
+
+**Done means:** every confirmed finding is fixed with a test that passes, or listed as open with the reason, and the module's tests pass. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one list: each finding, its result, and what is still weak or untried.
 
 ## 1. Set the target
 
@@ -58,7 +60,7 @@ Merge findings with one cause. Rank them: **blocker** loses or exposes data or b
 
 ## 4. Fix all of them
 
-Fix every confirmed finding, minor ones included, worst first. For each cause, write a test that fails, fix the cause with the smallest change, and see the test pass. If the project has no way to test it, use a check you can repeat before and after, and say so. Then look for the same mistake elsewhere in the module. After each group of fixes, run the module's tests and the tests of anything else that uses the code you changed. The critic's rule on live databases and outside services holds for every test you run.
+Fix every confirmed finding, minor ones included, worst first. For each cause, write a test that fails, fix the cause with the smallest change, and see the test pass. If the project has no way to test it, use a check you can repeat before and after, and say so. Then look for the same mistake elsewhere in the module. While you fix, run only the tests for what you changed. After the last fix of a round, run the module's tests and the tests of anything else that uses the code you changed, once. The critic's rule on live databases and outside services holds for every test you run.
 
 Keep the user's uncommitted work. Do not commit unless asked. Do not fix by weakening a test, swallowing an error, or guarding against something that cannot happen.
 
@@ -68,8 +70,8 @@ Ask first when the fix would change a public contract, break an existing test th
 
 Send a **new** critic at the current code. Do not tell it what was found or fixed. Add to the brief only behavior shown to be intended, with its source, decisions waiting for the user, and findings you stopped fixing. None of these counts as new. A finding that comes back after its first fix does.
 
-Stop when a round confirms nothing new and left nothing untried that could be tried. If lines were left untried, send a critic for those.
+Run two rounds by default. Go past that only when the user asks, or when the last round confirmed a blocker or a major. Stop sooner when a round confirms nothing new and left nothing untried that could be tried. If lines were left untried, send a critic for those.
 
-When the same finding returns after two fixes, stop fixing it, report it as open, and go on with the rest. Stop early and tell the user when the fixes keep causing new blockers or majors. After five rounds, fix what the last one confirmed, then stop and say that those fixes had no fresh critic.
+When the same finding returns after two fixes, stop fixing it, report it as open, and go on with the rest. Stop early and tell the user when the fixes keep causing new blockers or majors. Never run more than five rounds. After your last round, fix what it confirmed, then stop and say that those fixes had no fresh critic.
 
 **Reply:** the verdict. **Not solid** if any blocker or major is open, if a waiting decision or an untried case is likely to hide one, or if no later round checked the last blocker or major fixes. **Solid except for the open items** if only minor findings, other decisions, or other untried cases remain. Otherwise **solid**. Then the number of findings confirmed in each round. Then each finding: rank, `file:line`, what triggers it, and the fix with its test, or the smallest fix if you changed nothing. Then decisions for the user, what you dropped as intended and why, and what was not tried.

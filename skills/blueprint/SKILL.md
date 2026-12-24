@@ -8,6 +8,8 @@ description: Design the types, boundaries, and call sites of a change before wri
 
 Choose a shape that makes the code after it obvious. Skip this skill when the project already has a pattern that fits. Follow that pattern.
 
+**Done means:** two different shapes have been run through every listed case, and one is chosen for a stated reason. For a review, the existing design has been judged on those cases. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one pass/fail list of the cases, then the decisions for the user.
+
 **Reviewing an existing design?** Do step 1, list the cases from step 2, check the design's claims against the code, and judge it with step 4. Draw another shape only if a repair cannot save this one.
 
 ## 1. Learn the ground

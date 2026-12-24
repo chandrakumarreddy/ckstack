@@ -9,6 +9,8 @@ disable-model-invocation: true
 
 Explore the codebase to answer "how does X work?" questions.
 
+**Done means:** the question is answered from the code you read, with file references for each claim it depends on. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with the explanation, then anything you could not confirm.
+
 Do not change any files. If the question is why it was built this way, use `why`.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.

@@ -35,7 +35,7 @@ If the pin fails, undo the step. Do not change the pin to match the new code.
 
 ## 5. Prove nothing changed
 
-Run the old and new versions on the same real inputs and compare the outputs. Explain every difference. When that is not possible, run the main paths by hand and say which paths you did not run.
+Where the tests from step 1 do not cover the behavior, or the change is hard to undo, run the old and new versions on the same real inputs and compare the outputs. Explain every difference. When that is not possible, run the main paths by hand and say which paths you did not run.
 
 Search again for the old names. Then read the diff. If it did not remove what step 2 promised, say so and recommend whether to undo it. Let the user decide.
 

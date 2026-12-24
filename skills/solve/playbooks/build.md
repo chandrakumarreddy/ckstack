@@ -8,7 +8,7 @@ Write the behaviors as examples: given this, when that happens, then this result
 
 Read the nearest feature that already works and its tests. Reuse its structure, helpers, and test style. Look for something in the project that already does part of the job before you write or install anything.
 
-Run the existing tests before you change anything, and note what already fails.
+Run the tests around the change before you edit anything, and note what already fails.
 
 Agree where the tests will stand: the public entry point a caller really uses, such as a function, command, request, or screen. If the change needs a new boundary, type, or API, use `blueprint` first.
 
@@ -22,7 +22,7 @@ Pick the smallest behavior that goes all the way through, from the real entry to
 2. **Watch it fail** for the reason you expect. A typing error or a missing import is not that reason. If it passes at once, the behavior exists or the test checks nothing. Find out which.
 3. **Write the least code that passes it.** Add no option, layer, or case that no test or requirement needs.
 4. **Run it, the tests around it, and the type check or build.** Fix the code, not the test. Change a test only when the requirement it states has changed, and say so.
-5. **Tidy** the code while the tests are green, then run them again. Change behavior or structure, never both in one step.
+5. **Tidy** the code while the tests are green. If you changed anything, run those tests again. Change behavior or structure, never both in one step.
 
 Do not write all the tests first. Each one should use what the last one taught you. Commit at each green step if you are committing.
 
@@ -41,7 +41,7 @@ Not worth a test: a change of text or styling, plain configuration, generated co
 ## 5. Finish the feature
 
 - Run the whole path as a user would, outside the tests.
-- Run the full set of tests, types, lint, and the build. Compare with the failures you noted at the start.
+- Run the full set of tests, types, lint, and the build once, or leave the full suite to CI where the project does. If something you did not note at the start fails, check whether it also fails without your change.
 - If old data, old clients, or saved settings exist, check that they still work.
 - If the work is only partly ready, keep it out of users' reach: behind a switch that is off by default, or not connected to any entry point yet. Make sure the system works without it.
 - Remove debug output, unused code, and anything no behavior needed.

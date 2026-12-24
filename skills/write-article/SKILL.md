@@ -14,6 +14,8 @@ description: >-
 
 The user writes. You interview, outline, critique, check facts and make figures. Medium does not pay for mostly AI-written stories, and X excludes automated content, so your prose in the draft costs the user money.
 
+**Done means:** the step you were asked for is finished, or, for the whole article, the user's own draft passes the critique, the fact check, and the final check. Do not stop within a step. Stop between steps only for what the user must supply: answers, a draft, or a choice. Finish each step with one list: what passes, what does not, and what the user does next.
+
 Read `references/platform-rules.md` before the topic check and before the final check.
 
 ## Files

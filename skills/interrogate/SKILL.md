@@ -6,6 +6,8 @@ description: Run an evidence-driven root-cause investigation of a production sys
 
 # Interrogate: Full-System Root-Cause Investigation
 
+**Done means:** the gap is explained by causes with evidence, any remainder is marked unexplained, and the plan is saved. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Implementing always waits for the user's approval. Finish with one list of causes, each marked confirmed, strongly supported, or unverified.
+
 ## Objective
 
 Explain a gap between what a system should produce and what it does produce, find every significant cause, and deliver an evidence-backed plan to close it.
@@ -57,9 +59,9 @@ Find when the symptom began, or show that it was always there. List what changed
 
 First do what could settle the question alone: read the recent errors, check the recent changes against the symptom, and trace one failed unit end to end. If the result explains the whole gap and meets the bar for Confirmed in section 6, skip the sessions and go to section 6. In the checklist, mark every item that covers only skipped work not applicable.
 
-Otherwise run independent sessions concurrently, one for each area still in doubt, each with its own swarm of specialized agents. The upper scale, for a large system with most areas in doubt, is 8-10 sessions with about 10 agents each. Tell the user the planned size and why before you launch more than a few sessions. Respect runtime concurrency limits, and never spawn an agent without a specific question.
+Otherwise run independent sessions concurrently, one for each area still in doubt, each with its own swarm of specialized agents. Use the fewest sessions that can answer the open questions, often one to three, and add one only when the evidence points to an area nobody covers. Eight to ten sessions is the limit, for a large system with most areas in doubt. Tell the user the planned size and why before you launch more than a few sessions. Respect runtime concurrency limits, and never spawn an agent without a specific question.
 
-Give every agent one question, the relevant context, the evidence required, and the expected output. Every session challenges assumptions instead of confirming the initial hypothesis.
+Give every agent one question, the relevant context, the evidence required, and the expected output. Tell it to keep each tool output small: narrow search terms, only the lines it needs, and a wider look only if the first one misses. You see only its final answer, so it must include everything that matters. Every session challenges assumptions instead of confirming the initial hypothesis.
 
 Select from these areas, and add any the system needs:
 
@@ -107,7 +109,7 @@ Do not rely on sampled logs alone. State whether log retention allows a complete
 
 ## 5. Validate with Controlled Experiments
 
-Do not recommend a change on intuition. Where feasible, compare current and alternative behavior on representative cases, changing one variable at a time: a threshold, limit, prompt, model, query strategy, or concurrency setting.
+Do not recommend a change on intuition. Run an experiment when a recommendation depends on something the evidence does not settle. Skip it when the evidence already does. In an experiment, compare current and alternative behavior on representative cases, changing one variable at a time: a threshold, limit, prompt, model, query strategy, or concurrency setting.
 
 Measure what matters to the problem, such as recall, precision, completion rate, error rate, latency, and cost per successful unit. Keep experiments isolated from production and reproducible. Get approval before any experiment with significant cost.
 

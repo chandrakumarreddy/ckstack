@@ -8,6 +8,8 @@ description: Test a claimed limit by finding exactly where it is enforced, then 
 
 "It can't be done" is a claim. Find out who enforces it and where before you accept it or fight it.
 
+**Done means:** the limit is traced to what enforces it, and either a permitted way through has worked in a small experiment or the limit is shown to be real. Do not stop in between unless you need a decision from the user, a missing login or access, or an approval that this skill or the project asks for. Finish with one list: what you tried, what happened, and the way you recommend.
+
 ## 1. State the claim
 
 Write one line: what we want, the result it serves, what stops it in its exact words, and who says so. The blocked step may not be the only way to that result.

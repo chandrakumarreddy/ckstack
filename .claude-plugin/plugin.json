@@ -1,6 +1,6 @@
 {
   "name": "ckstack",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Skills that take any task to a checked result: scope, research, design, fix, review and verify. Also builds offline courses, explains code, finds root causes, and executes plans in parallel.",
   "license": "MIT",
   "keywords": [
